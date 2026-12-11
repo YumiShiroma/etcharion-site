@@ -73,10 +73,13 @@ has no published package and the page says that too.
 
 ## Design
 
-The site follows the program's chrome: near-black canvas, 1 px rules, 4 px
+The site follows the program's chrome: a fixed left rail like the program's
+dock, a workspace column on the right, near-black canvas, 1 px rules, 4 px
 corners, a single amber accent, Ubuntu Light for text and Hack for numbers and
-keys. The main surfaces are panel cards with a mono header strip, matching the
-program's docks; there are no stock illustrations or soft marketing shadows. The landing page is product-first: one board crop, four jobs, two
+keys. The main surfaces are panel cards with a mono header strip; the landing
+page pairs the canvas card with a small status inspector for version, license
+and platforms. There are no stock illustrations or soft marketing shadows. Below
+1000 px the rail becomes the compact top bar. The landing page is product-first: one board crop, four jobs, two
 screenshots, one open-source strip. Build and release internals stay out of the
 product pages; the Linux source commands are inside a collapsed block on the
 Download page and the command line is collapsed on Docs.
@@ -131,7 +134,7 @@ and write the four files with the same base name.
 ```text
 src/
   assets/fonts/      Ubuntu Light and Hack subsets (WOFF2)
-  components/        header, footer, theme switch, picture, page header
+  components/        left rail, mobile header, footer, theme switch, wordmark
   content/legal/     LICENSE.txt, THIRD-PARTY.md, TRADEMARK.md
   data/              project constants, version, screenshots
   i18n/              en.ts, ru.ts, getCopy

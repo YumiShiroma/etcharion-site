@@ -111,6 +111,7 @@ export const en = {
     closerLede:
       "The layer stack and a DFM run on the sample board. Both are live captures, not mockups.",
     openEyebrow: "Open source",
+    platforms: "Platforms",
     openTitle: "Open source. Local by default.",
     openBody:
       "GPL-3.0-or-later. No account, no telemetry, no upload. Boards are opened, edited and checked on your machine.",

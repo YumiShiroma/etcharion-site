@@ -25,47 +25,66 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
 
 <Base lang={lang} slug="" title={t.meta.home.title} description={t.meta.home.description}>
   <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">{t.home.heroEyebrow}</p>
-        <h1>{t.home.heroTitle}</h1>
-        <p class="lede">{t.home.heroLede}</p>
-        <div class="btn-row hero-actions">
-          <a
-            class="btn btn-primary"
-            href={project.releases}
-            rel="noopener"
-            data-os-download
-            data-label-windows={t.home.primary}
-            data-label-linux={t.home.linuxPrimary}
-            data-label-other={t.home.otherPrimary}
-            data-href-windows={project.releases}
-            data-href-linux={`${path(lang, "download")}#linux-build`}
-            data-href-other={path(lang, "download")}
-          >
-            <span data-os-label>{t.home.primary}</span>
-            <span class="arrow" aria-hidden="true" data-os-arrow>↓</span>
-          </a>
-          <a class="btn" href={path(lang, "features")}>{t.home.secondary}</a>
+    <div class="container">
+      <div class="hero-head">
+        <div>
+          <p class="eyebrow">{t.home.heroEyebrow}</p>
+          <h1>{t.home.heroTitle}</h1>
+          <p class="lede">{t.home.heroLede}</p>
         </div>
-        <p class="hero-meta">
-          <span class="mono">{project.version}</span>
-          <span>{project.license}</span>
-          <span>Linux · Windows 10/11 x64</span>
-        </p>
+        <div class="hero-side">
+          <div class="btn-row">
+            <a
+              class="btn btn-primary"
+              href={project.releases}
+              rel="noopener"
+              data-os-download
+              data-label-windows={t.home.primary}
+              data-label-linux={t.home.linuxPrimary}
+              data-label-other={t.home.otherPrimary}
+              data-href-windows={project.releases}
+              data-href-linux={`${path(lang, "download")}#linux-build`}
+              data-href-other={path(lang, "download")}
+            >
+              <span data-os-label>{t.home.primary}</span>
+              <span class="arrow" aria-hidden="true" data-os-arrow>↓</span>
+            </a>
+            <a class="btn" href={path(lang, "features")}>{t.home.secondary}</a>
+          </div>
+        </div>
       </div>
 
-      <figure class="figure hero-figure" data-label={`CAM · ${project.sampleBoard}`}>
-        <Picture
-          file="hero-board"
-          alt={t.home.heroAlt}
-          width={1600}
-          height={1488}
-          loading="eager"
-          sizes="(max-width: 900px) 100vw, 58vw"
-        />
-        <figcaption>{t.home.heroCaption}</figcaption>
-      </figure>
+      <div class="workspace">
+        <figure class="figure hero-figure" data-label={`CAM · ${project.sampleBoard}`}>
+          <Picture
+            file="hero-board"
+            alt={t.home.heroAlt}
+            width={1600}
+            height={1488}
+            loading="eager"
+            sizes="(max-width: 1000px) 100vw, 62vw"
+          />
+          <figcaption>{t.home.heroCaption}</figcaption>
+        </figure>
+
+        <aside class="status-stack" aria-label={t.home.workEyebrow}>
+          <div class="status-card">
+            <span class="mono-label">{t.common.version}</span>
+            <strong class="value mono">{project.version}</strong>
+            <span class="status-note">{t.home.versionPrefix}</span>
+          </div>
+          <div class="status-card">
+            <span class="mono-label">{t.nav.license}</span>
+            <strong class="value mono">{project.license}</strong>
+            <span class="status-note">{t.home.openEyebrow}</span>
+          </div>
+          <div class="status-card">
+            <span class="mono-label">{t.home.platforms}</span>
+            <strong class="value">Linux · Windows</strong>
+            <span class="status-note">10/11 x64</span>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 

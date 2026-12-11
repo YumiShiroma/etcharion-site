@@ -2,6 +2,7 @@
 import type { Lang } from "../i18n";
 import { getCopy } from "../i18n";
 import { path } from "../lib/paths";
+import LangSwitch from "./LangSwitch.astro";
 import ThemeSwitcher from "./ThemeSwitcher.astro";
 import Wordmark from "./Wordmark.astro";
 
@@ -12,7 +13,6 @@ interface Props {
 
 const { lang, slug } = Astro.props;
 const t = getCopy(lang);
-const langSlug = slug === "404" ? "" : slug;
 
 const links = [
   { slug: "", label: t.nav.home },
@@ -56,26 +56,7 @@ const links = [
     </nav>
 
     <div class="header-tools">
-      <div class="lang-switch" role="group" aria-label={t.common.language}>
-        <a
-          href={path("en", langSlug)}
-          aria-current={lang === "en" ? "true" : undefined}
-          aria-label={t.common.english}
-          lang="en"
-          hreflang="en"
-        >
-          EN
-        </a>
-        <a
-          href={path("ru", langSlug)}
-          aria-current={lang === "ru" ? "true" : undefined}
-          aria-label={t.common.russian}
-          lang="ru"
-          hreflang="ru"
-        >
-          RU
-        </a>
-      </div>
+      <LangSwitch lang={lang} slug={slug} />
       <ThemeSwitcher lang={lang} />
     </div>
   </div>

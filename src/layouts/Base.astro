@@ -3,6 +3,7 @@ import type { Lang } from "../i18n";
 import { getCopy } from "../i18n";
 import { absolute, absoluteAsset, asset } from "../lib/paths";
 import SiteHeader from "../components/SiteHeader.astro";
+import SiteRail from "../components/SiteRail.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import ubuntuUrl from "../assets/fonts/Ubuntu-Light-subset.woff2?url";
 import hackUrl from "../assets/fonts/Hack-Regular-subset.woff2?url";
@@ -68,11 +69,16 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
   </head>
   <body>
     <a class="skip-link" href="#main">{t.common.skip}</a>
-    <SiteHeader lang={lang} slug={slug} />
-    <main id="main">
-      <slot />
-    </main>
-    <SiteFooter lang={lang} />
+    <div class="app-shell">
+      <SiteRail lang={lang} slug={slug} />
+      <div class="app-main">
+        <SiteHeader lang={lang} slug={slug} />
+        <main id="main">
+          <slot />
+        </main>
+        <SiteFooter lang={lang} />
+      </div>
+    </div>
     <script>
       const root = document.documentElement;
       const buttons = Array.from(

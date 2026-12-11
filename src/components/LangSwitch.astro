@@ -1,0 +1,35 @@
+---
+import type { Lang } from "../i18n";
+import { getCopy } from "../i18n";
+import { path } from "../lib/paths";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const t = getCopy(lang);
+const langSlug = slug === "404" ? "" : slug;
+---
+
+<nav class="lang-switch" role="group" aria-label={t.common.language}>
+  <a
+    href={path("en", langSlug)}
+    aria-current={lang === "en" ? "true" : undefined}
+    aria-label={t.common.english}
+    lang="en"
+    hreflang="en"
+  >
+    EN
+  </a>
+  <a
+    href={path("ru", langSlug)}
+    aria-current={lang === "ru" ? "true" : undefined}
+    aria-label={t.common.russian}
+    lang="ru"
+    hreflang="ru"
+  >
+    RU
+  </a>
+</nav>
