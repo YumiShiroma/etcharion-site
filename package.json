@@ -1,0 +1,27 @@
+{
+  "name": "etcharion-site",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "check": "npm run check:types && npm run build && npm run check:links && npm run check:spell && npm run check:contrast",
+    "check:types": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "check:links": "node scripts/check-links.mjs",
+    "check:spell": "cspell --no-progress --config cspell.json \"src/**/*.{ts,astro}\" \"README.md\" \"docs/**/*.md\"",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "sync-version": "node scripts/sync-version.mjs",
+    "serve": "npm run build && npm run preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.0",
+    "marked": "^16.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "cspell": "^9.0.0",
+    "typescript": "^5.0.0"
+  }
+}

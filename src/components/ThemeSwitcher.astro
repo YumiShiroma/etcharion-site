@@ -1,0 +1,41 @@
+---
+import type { Lang } from "../i18n";
+import { getCopy } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+---
+
+<div class="theme-switch" role="group" aria-label={t.common.theme}>
+  <button
+    type="button"
+    data-theme-value="dark"
+    aria-label={t.common.themeDark}
+    aria-pressed="true"
+    title={t.common.themeDark}
+  >
+    <span class="theme-key" aria-hidden="true">D</span>
+  </button>
+  <button
+    type="button"
+    data-theme-value="midnight"
+    aria-label={t.common.themeMidnight}
+    aria-pressed="false"
+    title={t.common.themeMidnight}
+  >
+    <span class="theme-key" aria-hidden="true">M</span>
+  </button>
+  <button
+    type="button"
+    data-theme-value="light"
+    aria-label={t.common.themeLight}
+    aria-pressed="false"
+    title={t.common.themeLight}
+  >
+    <span class="theme-key" aria-hidden="true">L</span>
+  </button>
+</div>

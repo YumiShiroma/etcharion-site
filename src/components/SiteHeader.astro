@@ -1,0 +1,84 @@
+---
+import type { Lang } from "../i18n";
+import { getCopy, otherLang } from "../i18n";
+import { asset, path } from "../lib/paths";
+import ThemeSwitcher from "./ThemeSwitcher.astro";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const t = getCopy(lang);
+const other = otherLang(lang);
+const langSlug = slug === "404" ? "" : slug;
+
+const links = [
+  { slug: "", label: t.nav.home },
+  { slug: "features", label: t.nav.features },
+  { slug: "screenshots", label: t.nav.screenshots },
+  { slug: "download", label: t.nav.download },
+  { slug: "docs", label: t.nav.docs },
+  { slug: "changelog", label: t.nav.changelog },
+  { slug: "license", label: t.nav.license },
+];
+---
+
+<header class="site-header" data-menu="closed">
+  <div class="container header-inner">
+    <a class="brand" href={path(lang)} aria-label={`Etcharion — ${t.nav.home}`}>
+      <img src={asset("logo/etcharion-mark.svg")} alt="" width="28" height="28" />
+      <span>Etcharion</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label={t.common.openMenu}
+      data-label-open={t.common.openMenu}
+      data-label-close={t.common.closeMenu}
+    >
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label={t.common.primaryNav}>
+      {
+        links.map((link) => (
+          <a
+            href={path(lang, link.slug)}
+            aria-current={slug === link.slug ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label={t.common.language}>
+        <a
+          href={path(lang, langSlug)}
+          aria-current={lang === "en" ? "true" : undefined}
+          aria-label={t.common.english}
+          lang="en"
+          hreflang="en"
+        >
+          EN
+        </a>
+        <a
+          href={path(other, langSlug)}
+          aria-current={lang === "ru" ? "true" : undefined}
+          aria-label={t.common.russian}
+          lang="ru"
+          hreflang="ru"
+        >
+          RU
+        </a>
+      </div>
+      <ThemeSwitcher lang={lang} />
+    </div>
+  </div>
+</header>

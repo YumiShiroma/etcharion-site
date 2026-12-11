@@ -1,0 +1,42 @@
+---
+import { asset } from "../lib/paths";
+
+interface Props {
+  file: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  loading?: "eager" | "lazy";
+  sizes?: string;
+  class?: string;
+}
+
+const {
+  file,
+  alt,
+  width = 1600,
+  height = 858,
+  loading = "lazy",
+  sizes = "(max-width: 720px) 100vw, (max-width: 1160px) 92vw, 1100px",
+  class: className,
+} = Astro.props;
+
+const avif = (size: number) => asset(`images/${file}-${size}.avif`);
+const webp = (size: number) => asset(`images/${file}-${size}.webp`);
+const avifSet = `${avif(800)} 800w, ${avif(1600)} 1600w`;
+const webpSet = `${webp(800)} 800w, ${webp(1600)} 1600w`;
+---
+
+<picture class={className}>
+  <source type="image/avif" srcset={avifSet} sizes={sizes} />
+  <source type="image/webp" srcset={webpSet} sizes={sizes} />
+  <img
+    src={webp(1600)}
+    width={width}
+    height={height}
+    alt={alt}
+    loading={loading}
+    decoding="async"
+    fetchpriority={loading === "eager" ? "high" : "auto"}
+  />
+</picture>

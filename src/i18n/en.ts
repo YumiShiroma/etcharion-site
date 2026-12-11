@@ -1,0 +1,605 @@
+export const en = {
+  meta: {
+    siteName: "Etcharion",
+    home: {
+      title: "Etcharion — open-source CAM/DFM workstation for PCB fabrication",
+      description:
+        "Import Gerber, Excellon, ODB++ and IPC-2581. Review the layer stack, run DFM against a fabricator profile, panelize and prepare a stencil. Linux and Windows.",
+    },
+    features: {
+      title: "Features — Etcharion",
+      description:
+        "Viewer and layers, DFM profiles, reports, panelization, stencil, apertures, import and export, and the in-app Help.",
+    },
+    screenshots: {
+      title: "Screenshots — Etcharion",
+      description:
+        "Live captures of Etcharion on the sample PCB: CAM view, DFM report, panel, stencil, export, reports, apertures and Help.",
+    },
+    download: {
+      title: "Download — Etcharion",
+      description:
+        "Windows 10/11 x64 installer and portable zip, Linux build instructions, requirements and first-launch checks.",
+    },
+    docs: {
+      title: "Documentation — Etcharion",
+      description:
+        "A short quick start, the in-app Help, DFM, panel and stencil workflows, command-line tools and troubleshooting.",
+    },
+    changelog: {
+      title: "Changelog — Etcharion",
+      description:
+        "Selected public-safe entries from the development log: themes, DFM, panel, stencil, reports and performance.",
+    },
+    license: {
+      title: "License — Etcharion",
+      description:
+        "Etcharion is free software under GPL-3.0-or-later. The full license, the trademark policy and third-party notices.",
+    },
+    thirdParty: {
+      title: "Third-party notices — Etcharion",
+      description:
+        "Every bundled font, icon and logo with its license and copyright, and the reproduced non-GPL terms.",
+    },
+    notFound: {
+      title: "Page not found — Etcharion",
+      description: "That page is not on the board.",
+    },
+  },
+  nav: {
+    home: "Home",
+    features: "Features",
+    screenshots: "Screenshots",
+    download: "Download",
+    docs: "Docs",
+    changelog: "Changelog",
+    license: "License",
+  },
+  common: {
+    language: "Language",
+    theme: "Theme",
+    themeDark: "Dark",
+    themeMidnight: "Midnight",
+    themeLight: "Light",
+    menu: "Menu",
+    primaryNav: "Primary navigation",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    skip: "Skip to content",
+    source: "Source",
+    issues: "Issues",
+    releases: "Releases",
+    version: "Version",
+    developmentBuild: "Development build",
+    readMore: "Read more",
+    backHome: "Back to the home page",
+    english: "English",
+    russian: "Russian",
+    onThisPage: "On this page",
+  },
+  footer: {
+    blurb:
+      "A native CAM/DFM workstation for PCB fabrication. Open source, local, and built from the same source on Linux and Windows.",
+    product: "Product",
+    project: "Project",
+    legal: "Legal",
+    screenshots: "Screenshots",
+    docs: "Documentation",
+    changelog: "Changelog",
+    download: "Download",
+    source: "Source code",
+    releases: "Releases",
+    issues: "Issue tracker",
+    license: "License",
+    thirdParty: "Third-party notices",
+    trademark: "Trademark policy",
+    copyright: "© 2026 Etcharion contributors.",
+    local: "No account, no telemetry. Boards are opened and checked locally.",
+    sample: "Screenshots use the sample board only.",
+  },
+  home: {
+    eyebrow: "Open-source CAM/DFM workstation",
+    title: "Open-source CAM/DFM workstation for PCB fabrication.",
+    lede:
+      "Import Gerber, Excellon, ODB++ and IPC-2581. Review the layer stack, check the board against a fabricator's capability table, panelize it, and prepare a stencil — on Linux and Windows.",
+    versionPrefix: "Development build",
+    primary: "Download for Windows",
+    secondary: "Build on Linux",
+    tertiary: "See the workflow",
+    heroAlt:
+      "Etcharion's CAM view of the sample PCB: the layer stack on the left, the board in the centre with a selected copper region, and the object inspector on the right.",
+    heroCaption: "CAM view",
+    heroNote: "15 layers, a selected copper region and the object inspector. Live capture of the sample board.",
+    what: {
+      eyebrow: "What it is",
+      title: "A CAM/DFM workstation, not a Gerber viewer.",
+      body: [
+        "Etcharion sits between the design and the fab. It reads the data a board is actually made from, keeps the layer and drill structure, and runs the checks a fabricator will run.",
+        "The result is a report you can act on before the files leave your desk: the rule, the measured value, the limit and the objects that were compared.",
+      ],
+    },
+    who: {
+      eyebrow: "Who it is for",
+      title: "Built for the handoff.",
+      items: [
+        {
+          title: "PCB designers",
+          body: "Check your own output before you send it: layer names, drill sizes, annular rings, mask and paste.",
+        },
+        {
+          title: "Manufacturing engineers",
+          body: "Turn a fabricator's capability table into a profile and run the same check on every revision.",
+        },
+        {
+          title: "Small teams",
+          body: "A native Linux and Windows tool, GPL-licensed, with no account layer and no per-seat service.",
+        },
+      ],
+    },
+    scenarios: {
+      eyebrow: "Four jobs",
+      title: "From the first file to the release package.",
+      lede:
+        "The same workspace covers review, checks, panelization and the stencil. You do not export to another tool between the steps.",
+      items: [
+        {
+          num: "01",
+          title: "Open the fabrication data",
+          body: "Gerber X2, Excellon drill and mill, ODB++ and IPC-2581. Layer stack, apertures, drill tools, parts and nets in one scene.",
+          link: "Open the layer stack",
+        },
+        {
+          num: "02",
+          title: "Run DFM against a fab profile",
+          body: "Start from a published capability table, set the limits you care about, and get findings with the measured value and the limit beside them.",
+          link: "See the DFM workflow",
+        },
+        {
+          num: "03",
+          title: "Build the panel",
+          body: "Array the board, add rails, choose V-cut, tabs or a mixed attachment, place fiducials, and keep the panel as a document.",
+          link: "See panelization",
+        },
+        {
+          num: "04",
+          title: "Prepare the stencil",
+          body: "Generate paste from the pads, set expansion and thickness, override apertures, choose a frame, and export the stencil layers.",
+          link: "See the stencil",
+        },
+      ],
+    },
+    trust: {
+      eyebrow: "What you can check",
+      title: "Claims that survive the source.",
+      items: [
+        {
+          title: "Every finding cites its rule",
+          body: "A DFM row names the rule, the measured value, the limit, the layer and the objects that were compared.",
+        },
+        {
+          title: "Profiles stay traceable",
+          body: "A template keeps the fabricator's source URL and retrieval date; a profile can be read as ordinary JSON.",
+        },
+        {
+          title: "Documents keep their own undo",
+          body: "The panel and the stencil are stored documents, not temporary views. Each has its own undo stack.",
+        },
+        {
+          title: "The board stays local",
+          body: "The program has no account layer. Boards are opened, edited and checked on your machine; a problem report opens a GitHub issue only when you ask it to.",
+        },
+      ],
+    },
+    status: {
+      eyebrow: "Status",
+      title: "An early build, named honestly.",
+      body: [
+        "The current development build is 0.0.1223-dev. 0.1.0 has not been declared. The viewer, DFM, panelization, stencil, reports, import/export and the in-app Help are in place.",
+        "Development packages are named after the stage in the project log. Expect changes between stages; the changelog lists what moved.",
+      ],
+      link: "Read the changelog",
+    },
+    cta: {
+      title: "Take the current development build.",
+      body: "Windows packages are attached to GitHub Releases. Linux builds from source with the pinned Rust toolchain.",
+      primary: "Download",
+      secondary: "Read the docs",
+    },
+  },
+  features: {
+    eyebrow: "Features",
+    title: "The whole handoff, in one workspace.",
+    lede:
+      "Eight areas that are implemented in the current build, with the screenshots taken from the running program. Nothing here is a roadmap item presented as a feature.",
+    note:
+      "Every statement below is checked against the source of 0.0.1223-dev. Where the build does not do something, the text says so.",
+    items: {
+      view: {
+        title: "Viewer and layers",
+        body:
+          "Open the data a board is fabricated from and keep its structure. The layer stack, the drill tools and the object details stay in one scene.",
+        bullets: [
+          "Gerber RS-274X/X2/X3 and Excellon drill and mill open into one board.",
+          "ODB++ jobs and IPC-2581 documents carry their own layers and nets.",
+          "Layer stack with type, side, colour, visibility and object counts.",
+          "Selection filter across layers, apertures, drill, parts, nets and findings.",
+          "Object inspector: type, position, net, layer, side, D-code, shape, size and polarity.",
+          "Measure, grid or object snap, D-code labels, part references and fit.",
+        ],
+      },
+      dfm: {
+        title: "DFM and profiles",
+        body:
+          "A profile is a set of limits, not a black box. Templates keep the fabricator's source, so a number can be traced to the table it came from.",
+        bullets: [
+          "Profiles are built from a published capability table; the template keeps its source URL and retrieval date.",
+          "Rules cover trace width, spacing, copper to edge, drill range, annular ring, mask, silkscreen, paste, hole spacing, via and microvia limits.",
+          "Net-aware checks: extract connectivity or import an IPC-D-356A netlist; touching copper on the same net is not a short.",
+          "Each finding names the rule, measured value, limit, layer and compared objects; a waiver keeps the reason.",
+          "Findings are marked on the board; the checklist filters errors, warnings and information.",
+          "A stale report is marked after an edit; run the check again when the board moves.",
+        ],
+      },
+      reports: {
+        title: "Reports",
+        body:
+          "The appendix tables answer the questions that are not about drawing. A report is a table over a layer scope, not a screenshot.",
+        bullets: [
+          "Six tabs: D-codes, BOM, netlist, part centroids, NC tools and test points.",
+          "The test points tab says extraction is not implemented in this build.",
+          "Layer scope, undefined-only filter and a row filter.",
+          "Save the table as CSV; print preview; print through CUPS when it is available.",
+          "D-codes, drill tools, parts and nets use the same data as the viewer.",
+        ],
+      },
+      panels: {
+        title: "Panels",
+        body:
+          "Panelization produces an ordinary board with the source layers plus the features it adds, so the result is edited and exported like any other board.",
+        bullets: [
+          "Columns, rows, gap, rail width, rail sides, ratio tolerance and rotation.",
+          "V-cut, tabs or mixed attachment; routed border; mouse-bite holes; vents.",
+          "Fiducials on top, bottom or both, with matching mask openings.",
+          "The cell follows the board outline, not the drawing bounds.",
+          "The panel is stored as a document with its own undo and saved beside the board.",
+        ],
+      },
+      stencil: {
+        title: "Stencil",
+        body:
+          "Stencil is a document of its own. Entering the mode copies the board or the built panel; paste, openings, fiducials and drawing edits land in the copy.",
+        bullets: [
+          "CAM and DFM keep editing the source and never see the stencil copy.",
+          "Paste windows are generated from pads; expansion and thickness are explicit.",
+          "Recipes keep per-aperture overrides so a job can be repeated on another board.",
+          "Frame library: rectangles or Gerber frames read by reference; the frame is exported as Frame.gbr.",
+          "Collect fiducials; the pad summary flags area and aspect warnings.",
+          "The stencil has its own origin and undo stack.",
+        ],
+      },
+      apertures: {
+        title: "Apertures",
+        body:
+          "The aperture is where a Gerber becomes geometry. The editor shows the outline the renderer will use, not a separate drawing.",
+        bullets: [
+          "Aperture library and editor.",
+          "Create a code from a shape or from a Gerber; edit the D-code and preview the outline.",
+          "Apply one code to every object with it in a single undo step; add the shape to the library.",
+          "Stencil apertures use the same editor with a pad-and-opening preview.",
+        ],
+      },
+      exchange: {
+        title: "Import and export",
+        body:
+          "The import side accepts the formats a fab receives. The export side writes the same data back with explicit options.",
+        bullets: [
+          "Import Gerber, Excellon, ODB++ and IPC-2581; open .etchio projects.",
+          "Export Gerber X2, ODB++, IPC-2581, NC Drill and DXF.",
+          "Options: mm/mil, 4:4/4:5/4:6, layer/Protel/KiCad names, X2 attributes; drill zeros, one file, G85 slots; DXF units.",
+          "The CLI also writes a release package, revision diff, assembly drawing, BOM, positions, test points and OBJ/STL solids.",
+          "NC Mill is not implemented yet and says so in the export dialog.",
+        ],
+      },
+      help: {
+        title: "Help",
+        body:
+          "The program carries its own reference. It is written as a walkthrough, not a list of buttons, and it travels with the build.",
+        bullets: [
+          "F1 opens Help & shortcuts; Shift+F1 opens the shortcut reference.",
+          "16 topics with search.",
+          "The reading language can differ from the interface language with the EN/RU chips.",
+          "Topics cover the window, layers, selection, editing, apertures, panels, stencil, DFM, reports, files, origins, preferences, keyboard, limits and troubleshooting.",
+          "The long first-run guide is in docs/help-guide.md (Russian).",
+        ],
+      },
+    },
+  },
+  screenshotsPage: {
+    eyebrow: "Screenshots",
+    title: "Captured from the running program.",
+    lede:
+      "No mockups, no staged renders and no customer boards. Every frame is a live capture of the current build on the sample board.",
+    note:
+      "The sample board is sample_pcb_for_figcraft, the sample used for the project's design work. The checks are real; the profile is a published fabricator table.",
+    items: {
+      cam: {
+        caption: "CAM view",
+        alt:
+          "The CAM workspace: a 15-layer stack on the left, the sample board in the centre with one copper region selected, and an inspector on the right listing the region's layer, side and position.",
+        note: "15 layers, a selected copper region and the object inspector.",
+      },
+      dfm: {
+        caption: "DFM report",
+        alt:
+          "The DFM workspace after a run: count cards for errors and warnings, the top rules, a checklist of findings on the right, and a selected copper-to-plated-hole finding with its measured value and limit.",
+        note: "A rigid-fab profile, the checklist and a selected finding with its limit.",
+      },
+      panel: {
+        caption: "Panel",
+        alt:
+          "A 2 by 2 V-cut panel of the sample board with rails and fiducials, the Panelize controls on the left and the panel's layer stack on the right.",
+        note: "A 2 × 2 V-cut array with rails and fiducials: 135.40 × 141.40 mm.",
+      },
+      stencil: {
+        caption: "Stencil",
+        alt:
+          "The Stencil workspace: target Board or Panel, expansion and thickness fields, the aperture list, the frame card and the paste layers.",
+        note: "Paste layers, per-aperture overrides and the frame card.",
+      },
+      export: {
+        caption: "Export",
+        alt:
+          "The Export dialog with cards for Gerber X2, ODB++, IPC-2581, NC Drill and DXF, the units, precision, naming and X2 options, and the layer list.",
+        note: "Gerber X2, ODB++, IPC-2581, NC Drill and DXF with their options.",
+      },
+      help: {
+        caption: "Help",
+        alt:
+          "The Help and shortcuts window: a topic list on the left, the Getting started page in the centre, a search field and EN/RU chips at the top.",
+        note: "16 topics, search and a separate EN/RU reading language.",
+      },
+      reports: {
+        caption: "Reports",
+        alt:
+          "The Reports window on the D-codes tab: six tabs above a table of layer, D-code, shape, angle, flashes, draws and totals, with Save and Print at the bottom.",
+        note: "D-codes, BOM, netlist, centroids, NC tools and test points; CSV and print.",
+      },
+      apertures: {
+        caption: "Apertures",
+        alt:
+          "The Aperture editor: a D-code selector, shape palette, size field, and a large preview of a 4.50 mm circle on a grid.",
+        note: "A 4.50 mm circle in the aperture editor, with the shape palette and preview.",
+      },
+    },
+  },
+  download: {
+    eyebrow: "Download",
+    title: "Get the current development build.",
+    lede:
+      "Windows 10/11 x64 packages are attached to GitHub Releases. Linux builds from source with the pinned Rust toolchain.",
+    versionLabel: "Current development build",
+    versionNote:
+      "The version comes from the build. While the workspace version is the 0.0.1 placeholder, development packages are named after the stage in the project log.",
+    windows: {
+      title: "Windows 10/11 x64",
+      body:
+        "The installer and the portable zip contain the same program, LICENSE and THIRD-PARTY.md. The installer is for the current user and creates Start Menu and Desktop shortcuts; the portable copy runs from any folder.",
+      installer: "Installer",
+      installerNote: "NSIS installer for the current user.",
+      portable: "Portable",
+      portableNote: "The same program and notices; unpack anywhere.",
+      primary: "Open GitHub Releases",
+      secondary: "Portable ZIP",
+      releaseNote:
+        "The maintainer attaches both files to a GitHub release by hand. If the release list is empty, this build has not been published yet; build from source below.",
+      requirements: [
+        "Windows 10 or 11, x64.",
+        "A Vulkan-capable GPU driver. The build asks for Vulkan first and DX12 second; without either it reports that no adapter was found.",
+        "No Visual C++ redistributable is needed: the MSVC runtime is linked statically.",
+      ],
+      unblockTitle: "Unblock the zip first",
+      unblockBody:
+        "A downloaded zip carries the Mark of the Web, and Windows can block the extracted exe without a message. Right-click the zip, open Properties, tick Unblock before extracting, or run:",
+      unblockCommand: 'powershell -NoProfile -Command "Unblock-File .\\Etcharion.exe"',
+    },
+    linux: {
+      title: "Linux",
+      body:
+        "No Linux package is published yet. Build from source; the same source produces the Windows package.",
+      requirements: [
+        "Linux on X11 or Wayland.",
+        "Rust 1.100.1 (pinned in rust-toolchain.toml; MSRV 1.95).",
+        "A Vulkan 1.2 driver: Intel, AMD, NVIDIA or lavapipe.",
+        "A C linker, pkg-config, the X11/Wayland and libxkbcommon headers, and the Vulkan loader.",
+      ],
+      apt: "Debian and Ubuntu:",
+      aptCommand:
+        "sudo apt install build-essential pkg-config libxkbcommon-dev libwayland-dev libvulkan-dev mesa-vulkan-drivers",
+      clone: "Clone and run:",
+      commands: [
+        "git clone https://github.com/yumi_shiroma/etcharion.git",
+        "cd etcharion",
+        "cargo run --release --package etcharion-app",
+      ],
+      openBoard: "Open a board straight away:",
+      openCommand: "cargo run --release --package etcharion-app -- view path/to/board",
+      check: "The repository gate:",
+      checkCommand: "cargo xtask check",
+    },
+    after: {
+      title: "After the first launch",
+      steps: [
+        "Open a Gerber folder, a single Gerber or drill file, an ODB++ job, an IPC-2581 file or an .etchio project.",
+        "Press F to fit the board; F1 opens Help & shortcuts.",
+        "If no window appears, read the startup log: ~/.local/state/etcharion/startup.log on Linux, %LOCALAPPDATA%\\etcharion\\startup.log on Windows.",
+      ],
+    },
+    verify: {
+      title: "Verify the build",
+      body:
+        "The package README names the commit it was built from. The version and the adapters the program sees can be checked without opening a board:",
+      commands: ["Etcharion.exe version", "Etcharion.exe gpu-probe --list"],
+    },
+    source: {
+      title: "Source",
+      body:
+        "Etcharion is GPL-3.0-or-later. The source, the issue tracker and the release list are in the public repository; the site has its own repository.",
+      link: "Open the repository",
+    },
+  },
+  docs: {
+    eyebrow: "Documentation",
+    title: "Get to the first board, then read the Help.",
+    lede:
+      "The program ships its own reference: 16 topics, search and a separate EN/RU reading language. This page is the short path into it.",
+    quick: {
+      title: "Quick start",
+      steps: [
+        {
+          title: "Open the data",
+          body:
+            "Use File → Open, or start with `etcharion-app view <path>`. A Gerber folder, a single Gerber or drill file, an ODB++ job, an IPC-2581 file and an .etchio project all open the same way.",
+        },
+        {
+          title: "Fit and look",
+          body:
+            "Press F to fit the free area, Shift+F for the whole window. Drag or use the wheel to pan and zoom. The layer stack on the left shows type, side, colour, visibility and object counts.",
+        },
+        {
+          title: "Pick and measure",
+          body:
+            "Click an object; drag a box to add a set; Esc clears it; Tab cycles through what is under the cursor. The inspector shows the type, position, net, layer, side, D-code, shape, size and polarity. Measure is on the ribbon, with grid or object snap in the Coords card.",
+        },
+        {
+          title: "Open the Help",
+          body:
+            "F1 opens Help & shortcuts. Shift+F1 opens the shortcut reference. The EN/RU chips change the reading language of the guide; the interface language stays as set in Preferences → Look.",
+        },
+      ],
+    },
+    dfm: {
+      title: "DFM in five steps",
+      steps: [
+        "Switch to DFM.",
+        "Press New profile, choose a template, a service level, a copper foil and an IPC class, then Create.",
+        "Run DFM. The dock shows error, warning and info counts; the right column fills with the checklist.",
+        "Open a group and click a finding to keep its layer, mark the place and move the camera to it.",
+        "Waive a conscious deviation with a reason, then Check Again after an edit.",
+      ],
+      note:
+        "A profile can also be passed on the command line: etcharion dfm <path> --profile <id-or-file>. The CLI reads the same dfm-profiles.json that the window writes.",
+    },
+    panel: {
+      title: "Panel in four steps",
+      steps: [
+        "Switch to Panel.",
+        "Set columns, rows, gap, rail width, rail sides, ratio tolerance and rotation.",
+        "Choose the attachment: V-cut, tabs or mixed; set the fiducial side and the vent count.",
+        "Press Build panel. The panel is an ordinary board and is stored as a document; edit it and save it with the project.",
+      ],
+    },
+    stencil: {
+      title: "Stencil in four steps",
+      steps: [
+        "Switch to Stencil and choose the target: the source board or the built panel.",
+        "Set the expansion and the stencil thickness; generate the paste.",
+        "Override individual apertures if a pad needs it; save the recipe to repeat the job.",
+        "Choose a frame from the library or import a Gerber frame, then export the stencil layers.",
+      ],
+      note:
+        "The stencil is a copy. CAM and DFM keep editing the source; the stencil has its own edits, origin and undo stack.",
+    },
+    cli: {
+      title: "Command line",
+      body:
+        "The same binary opens the interface, exports artwork and runs the checks headlessly. These are the commands a first-time user is most likely to need:",
+      rows: [
+        ["view <path>", "Open a board in the interface."],
+        ["info <path> [--json]", "Summarize layers, objects and bounds."],
+        ["dfm <path> [--profile <id>]", "Run the checks and print the report."],
+        ["panel <path> [options]", "Array a board into a panel and write it."],
+        ["export <path> -o <dir>", "Write Gerber, ODB++, IPC-2581, NC Drill or DXF."],
+        ["release <path> -o <dir|zip>", "Write a fabrication package."],
+        ["diff <before> <after>", "Compare two revisions of a board."],
+        ["bom <path> [-o file.csv]", "Write the bill of materials."],
+        ["positions <path> [-o file.csv]", "Write pick-and-place positions."],
+        ["testpoints <path>", "List probe candidates and optionally write an IPC-D-356 netlist."],
+        ["export-3d <path> -o <file>", "Extrude the board as OBJ or STL."],
+      ],
+    },
+    more: {
+      title: "Further reading",
+      links: [
+        ["README", "Requirements, build, run and the repository layout."],
+        ["DFM guide (English)", "A practical guide to the checks and the profile fields."],
+        ["DFM guide (Russian)", "The same guide in Russian."],
+        ["Fabricator capability form", "What to ask a shop for, and how to turn the answers into a profile."],
+        ["Windows package", "The cross-build, the GPU backends and the installer."],
+        ["First-run guide (Russian)", "The long Russian first-run guide."],
+        ["Format notes", "Gerber, Excellon, ODB++, IPC-2581, IPC-D-356 and the project archive."],
+      ],
+    },
+    trouble: {
+      title: "If no window appears",
+      body:
+        "Read the startup log first. It names the step that failed, every GPU adapter the program saw and the full error. If the file does not exist, the process died before main; on Windows that is usually the loader, not the interface.",
+      linux: "Linux: ~/.local/state/etcharion/startup.log",
+      windows: "Windows: %LOCALAPPDATA%\\etcharion\\startup.log",
+    },
+  },
+  changelog: {
+    eyebrow: "Changelog",
+    title: "Selected entries from the development log.",
+    lede:
+      "Stages are the program's own. Wording is edited for the site; the entries below were chosen because they describe public behaviour, not a customer's board.",
+    note:
+      "The source of record is docs/metrics-log.md in the public repository. It is long and contains working notes; this page is the public summary.",
+    source: "Read the full log",
+  },
+  license: {
+    eyebrow: "License",
+    title: "Free software, with a trademark policy.",
+    lede:
+      "Etcharion is released under the GNU General Public License, version 3 or later. The license covers the code and the artwork; the name and logo are covered separately.",
+    summaryTitle: "In short",
+    summary: [
+      "You may use, study, modify and redistribute the program under GPL-3.0-or-later.",
+      "If you distribute a modified build, the GPL applies to that build as well.",
+      "There is no warranty, to the extent permitted by law.",
+      "The source is public; the corresponding source for a binary is the repository at the commit named in its package.",
+    ],
+    fullTitle: "The full license",
+    fullNote: "The authoritative text is reproduced below, unchanged.",
+    trademarkTitle: "Name and logo",
+    trademarkBody:
+      "The copyright license does not grant the trademark right to use the Etcharion name or logo as a badge of origin. Forks are welcome, but they must rename the product, replace the logo and application icon, and change the application identifier. The full policy is in TRADEMARK.md.",
+    trademarkLink: "Read the trademark policy",
+    thirdPartyTitle: "Third-party components",
+    thirdPartyBody:
+      "Bundled fonts, icons and the logo carry their own licenses and copyright. THIRD-PARTY.md lists every component and reproduces the non-GPL terms.",
+    thirdPartyLink: "Read the third-party notices",
+    siteTitle: "About this site",
+    siteBody:
+      "The site is static: no cookies, no analytics, no account. The screenshots are live captures of the sample board. The site source is separate from the program source.",
+    siteLink: "Site repository",
+  },
+  thirdParty: {
+    eyebrow: "Legal",
+    title: "Third-party notices",
+    lede:
+      "Every bundled font, icon and logo with its license and copyright. The non-GPL terms are reproduced in full.",
+    note:
+      "The notices below are reproduced from THIRD-PARTY.md in the public repository. The document is authoritative in English.",
+    back: "Back to the license",
+  },
+  notFound: {
+    eyebrow: "404",
+    title: "That page is not on the board.",
+    body:
+      "The link may be old, or the page may have moved with a stage. The home page and the documentation are the shortest way back.",
+    home: "Go home",
+    docs: "Open the documentation",
+  },
+};
+
+export type Copy = typeof en;

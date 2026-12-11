@@ -1,0 +1,75 @@
+---
+import type { Lang } from "../i18n";
+import { getCopy } from "../i18n";
+import { project } from "../data/project";
+import { asset, path } from "../lib/paths";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+
+const product = [
+  { slug: "features", label: t.nav.features },
+  { slug: "screenshots", label: t.nav.screenshots },
+  { slug: "download", label: t.nav.download },
+  { slug: "docs", label: t.nav.docs },
+];
+
+const legal = [
+  { slug: "license", label: t.footer.license },
+  { slug: "third-party", label: t.footer.thirdParty },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href={path(lang)}>
+          <img src={asset("logo/etcharion-mark.svg")} alt="" width="28" height="28" />
+          <span>Etcharion</span>
+        </a>
+        <p>{t.footer.blurb}</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>{t.footer.product}</h3>
+        {
+          product.map((link) => (
+            <a href={path(lang, link.slug)}>{link.label}</a>
+          ))
+        }
+      </div>
+
+      <div class="footer-col">
+        <h3>{t.footer.project}</h3>
+        <a href={project.repo} rel="noopener">{t.footer.source}</a>
+        <a href={project.releases} rel="noopener">{t.footer.releases}</a>
+        <a href={project.issues} rel="noopener">{t.footer.issues}</a>
+        <a href={path(lang, "changelog")}>{t.footer.changelog}</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>{t.footer.legal}</h3>
+        {
+          legal.map((link) => (
+            <a href={path(lang, link.slug)}>{link.label}</a>
+          ))
+        }
+        <a href={`${project.repo}/blob/master/TRADEMARK.md`} rel="noopener">
+          {t.footer.trademark}
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-base">
+      <span>{t.footer.copyright}</span>
+      <span class="mono">{project.version}</span>
+      <span>{t.footer.local}</span>
+      <span>{t.footer.sample}</span>
+    </div>
+  </div>
+</footer>

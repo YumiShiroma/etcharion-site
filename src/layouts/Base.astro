@@ -1,0 +1,146 @@
+---
+import type { Lang } from "../i18n";
+import { getCopy } from "../i18n";
+import { absolute, absoluteAsset, asset } from "../lib/paths";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ubuntuUrl from "../assets/fonts/Ubuntu-Light-subset.woff2?url";
+import hackUrl from "../assets/fonts/Hack-Regular-subset.woff2?url";
+import "../styles/global.css";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { lang, slug, title, description, image = "og.jpg", noindex = false } = Astro.props;
+const t = getCopy(lang);
+const canonical = absolute(lang, slug);
+const imageUrl = absoluteAsset(image);
+const locale = lang === "en" ? "en_US" : "ru_RU";
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={absolute("en", slug)} />
+    <link rel="alternate" hreflang="ru" href={absolute("ru", slug)} />
+    <link rel="alternate" hreflang="x-default" href={absolute("en", slug)} />
+    <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate icon" href={asset("favicon-32.png")} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={asset("logo/mark-128.png")} />
+    <link rel="preload" href={ubuntuUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={hackUrl} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:locale:alternate" content={locale === "en_US" ? "ru_RU" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="theme-color" content="#070b10" />
+    <script is:inline>
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var saved = localStorage.getItem("etcharion-theme");
+          if (saved === "dark" || saved === "midnight" || saved === "light") {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.common.skip}</a>
+    <SiteHeader lang={lang} slug={slug} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+    <script>
+      const root = document.documentElement;
+      const buttons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>("[data-theme-value]"),
+      );
+
+      const themeColor = document.querySelector<HTMLMetaElement>(
+        'meta[name="theme-color"]',
+      );
+      const themeColours: Record<string, string> = {
+        dark: "#070b10",
+        midnight: "#04080e",
+        light: "#e3e9ea",
+      };
+
+      function applyTheme(theme: string) {
+        if (!["dark", "midnight", "light"].includes(theme)) return;
+        root.dataset.theme = theme;
+        themeColor?.setAttribute("content", themeColours[theme] ?? "#070b10");
+        for (const button of buttons) {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.themeValue === theme),
+          );
+        }
+        try {
+          localStorage.setItem("etcharion-theme", theme);
+        } catch (_) {}
+      }
+
+      for (const button of buttons) {
+        button.addEventListener("click", () =>
+          applyTheme(button.dataset.themeValue ?? "dark"),
+        );
+      }
+      applyTheme(root.dataset.theme || "dark");
+
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      if (header && toggle) {
+        const headerEl = header;
+        const toggleEl = toggle;
+
+        function setMenu(open: boolean) {
+          headerEl.dataset.menu = open ? "open" : "closed";
+          toggleEl.setAttribute("aria-expanded", String(open));
+          toggleEl.setAttribute(
+            "aria-label",
+            open
+              ? (toggleEl.dataset.labelClose ?? "Close menu")
+              : (toggleEl.dataset.labelOpen ?? "Open menu"),
+          );
+        }
+
+        toggleEl.addEventListener("click", () => {
+          setMenu(headerEl.dataset.menu !== "open");
+        });
+        headerEl.querySelectorAll(".site-nav a").forEach((link) => {
+          link.addEventListener("click", () => setMenu(false));
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && headerEl.dataset.menu === "open") {
+            setMenu(false);
+            toggleEl.focus();
+          }
+        });
+        setMenu(false);
+      }
+    </script>
+  </body>
+</html>

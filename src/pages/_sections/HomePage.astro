@@ -1,0 +1,160 @@
+---
+import type { Lang } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+import Picture from "../../components/Picture.astro";
+import { getCopy } from "../../i18n";
+import { project } from "../../data/project";
+import { path } from "../../lib/paths";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const scenarioLinks = [
+  `${path(lang, "features")}#view`,
+  `${path(lang, "features")}#dfm`,
+  `${path(lang, "features")}#panels`,
+  `${path(lang, "features")}#stencil`,
+];
+---
+
+<Base lang={lang} slug="" title={t.meta.home.title} description={t.meta.home.description}>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <p class="eyebrow">{t.home.eyebrow}</p>
+        <h1>{t.home.title}</h1>
+        <p class="lede">{t.home.lede}</p>
+        <div class="btn-row hero-actions">
+          <a class="btn btn-primary" href={project.releases} rel="noopener">
+            {t.home.primary} <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="btn" href={`${path(lang, "download")}#linux`}>{t.home.secondary}</a>
+          <a class="btn btn-quiet" href={path(lang, "features")}>
+            {t.home.tertiary} <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span class="mono">{t.home.versionPrefix} {project.version}</span>
+          <span>{project.license}</span>
+          <span>Linux · Windows 10/11 x64</span>
+        </div>
+      </div>
+
+      <figure class="figure hero-shot">
+        <Picture
+          file="cam-overview"
+          alt={t.home.heroAlt}
+          loading="eager"
+          sizes="(max-width: 720px) 100vw, 1160px"
+        />
+        <figcaption>
+          <span class="cap">{t.home.heroCaption}</span>
+          <span>{t.home.heroNote}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="what">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{t.home.what.eyebrow}</p>
+        <h2>{t.home.what.title}</h2>
+      </div>
+      <div class="stack">
+        {t.home.what.body.map((paragraph) => <p class="lede">{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.home.who.eyebrow}</p>
+        <h2>{t.home.who.title}</h2>
+      </div>
+      <div class="grid grid-3">
+        {
+          t.home.who.items.map((item) => (
+            <article class="card">
+              <h3>{item.title}</h3>
+              <p class="muted">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workflow">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.home.scenarios.eyebrow}</p>
+        <h2>{t.home.scenarios.title}</h2>
+        <p class="lede">{t.home.scenarios.lede}</p>
+      </div>
+      <div class="grid grid-2">
+        {
+          t.home.scenarios.items.map((item, index) => (
+            <a class="card card-link" href={scenarioLinks[index]}>
+              <span class="num">{item.num}</span>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.body}</p>
+              <span class="link">{item.link} <span aria-hidden="true">→</span></span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.home.trust.eyebrow}</p>
+        <h2>{t.home.trust.title}</h2>
+      </div>
+      <div class="grid grid-4">
+        {
+          t.home.trust.items.map((item) => (
+            <div class="fact">
+              <span class="value">{item.title}</span>
+              <span class="label">{item.body}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{t.home.status.eyebrow}</p>
+        <h2>{t.home.status.title}</h2>
+      </div>
+      <div class="stack">
+        {t.home.status.body.map((paragraph) => <p class="lede">{paragraph}</p>)}
+        <p><a href={path(lang, "changelog")}>{t.home.status.link} →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="card cta-panel">
+        <div>
+          <h2>{t.home.cta.title}</h2>
+          <p class="lede mt-1">{t.home.cta.body}</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={path(lang, "download")}>{t.home.cta.primary}</a>
+          <a class="btn" href={path(lang, "docs")}>{t.home.cta.secondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
