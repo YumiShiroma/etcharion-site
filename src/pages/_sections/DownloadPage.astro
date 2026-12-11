@@ -1,0 +1,137 @@
+---
+import type { Lang } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { getCopy } from "../../i18n";
+import { project } from "../../data/project";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+---
+
+<Base lang={lang} slug="download" title={t.meta.download.title} description={t.meta.download.description}>
+  <section class="section">
+    <div class="container">
+      <PageHeader
+        eyebrow={t.download.eyebrow}
+        title={t.download.title}
+        lede={t.download.lede}
+      />
+
+      <div class="version-card">
+        <div>
+          <span class="mono-label">{t.download.versionLabel}</span>
+          <p class="version-number mono">{project.version}</p>
+        </div>
+        <p class="muted small">{t.download.versionNote}</p>
+      </div>
+
+      <section class="download-block" id="windows">
+        <div class="download-head">
+          <h2>{t.download.windows.title}</h2>
+          <p class="lede">{t.download.windows.body}</p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card artifact">
+            <span class="mono-label">{t.download.windows.installer}</span>
+            <p class="mono artifact-file">Etcharion-{project.version}-x64-setup.exe</p>
+            <p class="muted small">{t.download.windows.installerNote}</p>
+            <a class="btn btn-primary" href={project.releases} rel="noopener">
+              {t.download.windows.primary} <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="card artifact">
+            <span class="mono-label">{t.download.windows.portable}</span>
+            <p class="mono artifact-file">Etcharion-{project.version}-x64-portable.zip</p>
+            <p class="muted small">{t.download.windows.portableNote}</p>
+            <a class="btn" href={project.releases} rel="noopener">
+              {t.download.windows.secondary} <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+
+        <p class="note mt-2">{t.download.windows.releaseNote}</p>
+
+        <div class="split mt-4">
+          <div>
+            <h3 class="mono-label">Windows</h3>
+            <ul class="bullets mt-1">
+              {t.download.windows.requirements.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div class="note warn">
+            <h3>{t.download.windows.unblockTitle}</h3>
+            <p class="mt-1">{t.download.windows.unblockBody}</p>
+            <pre class="mt-2"><code>{t.download.windows.unblockCommand}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="download-block" id="linux">
+        <div class="download-head">
+          <h2>{t.download.linux.title}</h2>
+          <p class="lede">{t.download.linux.body}</p>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3 class="mono-label">Linux</h3>
+            <ul class="bullets mt-1">
+              {t.download.linux.requirements.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div class="stack">
+            <div>
+              <p class="muted small">{t.download.linux.apt}</p>
+              <pre class="mt-1"><code>{t.download.linux.aptCommand}</code></pre>
+            </div>
+            <div>
+              <p class="muted small">{t.download.linux.clone}</p>
+              <pre class="mt-1"><code>{t.download.linux.commands.join("\n")}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 mt-3">
+          <div>
+            <p class="muted small">{t.download.linux.openBoard}</p>
+            <pre class="mt-1"><code>{t.download.linux.openCommand}</code></pre>
+          </div>
+          <div>
+            <p class="muted small">{t.download.linux.check}</p>
+            <pre class="mt-1"><code>{t.download.linux.checkCommand}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="download-block">
+        <div class="grid grid-2">
+          <div>
+            <h2>{t.download.after.title}</h2>
+            <ol class="steps mt-2">
+              {t.download.after.steps.map((step) => <li>{step}</li>)}
+            </ol>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <h3>{t.download.verify.title}</h3>
+              <p class="muted mt-1">{t.download.verify.body}</p>
+              <pre class="mt-2"><code>{t.download.verify.commands.join("\n")}</code></pre>
+            </div>
+            <div class="card">
+              <h3>{t.download.source.title}</h3>
+              <p class="muted mt-1">{t.download.source.body}</p>
+              <p class="mt-2"><a href={project.repo} rel="noopener">{t.download.source.link} →</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</Base>

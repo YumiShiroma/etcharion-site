@@ -1,0 +1,122 @@
+---
+import type { Lang } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { getCopy } from "../../i18n";
+import { project } from "../../data/project";
+import { inline } from "../../lib/text";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+
+const docLinks = [
+  `${project.repo}#readme`,
+  `${project.repo}/blob/master/docs/dfm-guide.md`,
+  `${project.repo}/blob/master/docs/dfm-guide.ru.md`,
+  `${project.repo}/blob/master/docs/fabricator-template.md`,
+  `${project.repo}/blob/master/docs/windows.md`,
+  `${project.repo}/blob/master/docs/help-guide.md`,
+  `${project.repo}/tree/master/docs/formats`,
+];
+---
+
+<Base lang={lang} slug="docs" title={t.meta.docs.title} description={t.meta.docs.description}>
+  <section class="section">
+    <div class="container">
+      <PageHeader eyebrow={t.docs.eyebrow} title={t.docs.title} lede={t.docs.lede} />
+
+      <section class="doc-block">
+        <h2>{t.docs.quick.title}</h2>
+        <div class="grid grid-2 mt-2">
+          {
+            t.docs.quick.steps.map((step, index) => (
+              <article class="card">
+                <span class="num">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p class="muted" set:html={inline(step.body)} />
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="doc-block">
+        <div class="grid grid-3">
+          <div>
+            <h2>{t.docs.dfm.title}</h2>
+            <ol class="steps mt-2">
+              {t.docs.dfm.steps.map((step) => <li set:html={inline(step)} />)}
+            </ol>
+            <p class="note mt-2" set:html={inline(t.docs.dfm.note)} />
+          </div>
+          <div>
+            <h2>{t.docs.panel.title}</h2>
+            <ol class="steps mt-2">
+              {t.docs.panel.steps.map((step) => <li set:html={inline(step)} />)}
+            </ol>
+          </div>
+          <div>
+            <h2>{t.docs.stencil.title}</h2>
+            <ol class="steps mt-2">
+              {t.docs.stencil.steps.map((step) => <li set:html={inline(step)} />)}
+            </ol>
+            <p class="note mt-2" set:html={inline(t.docs.stencil.note)} />
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-block">
+        <h2>{t.docs.cli.title}</h2>
+        <p class="lede mt-1">{t.docs.cli.body}</p>
+        <div class="table-wrap mt-2">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Command</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                t.docs.cli.rows.map(([command, description]) => (
+                  <tr>
+                    <td class="mono">{command}</td>
+                    <td>{description}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-block">
+        <div class="split">
+          <div>
+            <h2>{t.docs.more.title}</h2>
+            <ul class="link-list mt-2">
+              {
+                t.docs.more.links.map(([label, description], index) => (
+                  <li>
+                    <a href={docLinks[index]}>{label}</a>
+                    <span>{description}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="note warn">
+            <h2>{t.docs.trouble.title}</h2>
+            <p class="mt-1">{t.docs.trouble.body}</p>
+            <pre class="mt-2"><code>{t.docs.trouble.linux}
+{t.docs.trouble.windows}</code></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</Base>
