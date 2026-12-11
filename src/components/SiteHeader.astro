@@ -1,8 +1,9 @@
 ---
 import type { Lang } from "../i18n";
 import { getCopy } from "../i18n";
-import { asset, path } from "../lib/paths";
+import { path } from "../lib/paths";
 import ThemeSwitcher from "./ThemeSwitcher.astro";
+import Wordmark from "./Wordmark.astro";
 
 interface Props {
   lang: Lang;
@@ -19,7 +20,6 @@ const links = [
   { slug: "screenshots", label: t.nav.screenshots },
   { slug: "download", label: t.nav.download },
   { slug: "docs", label: t.nav.docs },
-  { slug: "changelog", label: t.nav.changelog },
   { slug: "license", label: t.nav.license },
 ];
 ---
@@ -27,8 +27,7 @@ const links = [
 <header class="site-header" data-menu="closed">
   <div class="container header-inner">
     <a class="brand" href={path(lang)} aria-label={`Etcharion — ${t.nav.home}`}>
-      <img src={asset("logo/etcharion-mark.svg")} alt="" width="28" height="28" />
-      <span>Etcharion</span>
+      <Wordmark />
     </a>
 
     <button

@@ -2,20 +2,19 @@
 
 ## The job
 
-Seven content pages — home, features, screenshots, download, docs, changelog,
-license — plus third-party notices and a 404. Each has an English and a Russian
-route. The navigation, footer, language switch, theme switch, page metadata and
-image markup are the same on every page. The changelog is a curated data set,
-not a hand-written list. The output must be static, because GitHub Pages has no
-server.
+Six content pages — home, features, screenshots, download, docs, license —
+plus third-party notices and a 404. Each has an English and a Russian route.
+The navigation, footer, language switch, theme switch, page metadata and image
+markup are the same on every page. The output must be static, because GitHub
+Pages has no server.
 
 ## The options
 
 **Pure HTML + CSS.** No build step, no dependency, the smallest possible
-surface. The cost is that the chrome is copied into 18 files. A change to the
-theme switch or the download card is an 18-file edit, and the copies drift.
-The changelog and the download file names still need a generator or a manual
-update, and screenshots still need a separate conversion step. The "no tooling"
+surface. The cost is that the chrome is copied into 16 files. A change to the
+theme switch or the download card is a 16-file edit, and the copies drift.
+The download file names still need a generator or a manual update, and
+screenshots still need a separate conversion step. The "no tooling"
 claim only holds while the site is three pages and one language.
 
 **11ty.** Static, small, template-driven, good with Markdown. It would remove
@@ -51,7 +50,7 @@ route is a maintenance bug waiting to happen.
 
 ## What would change the decision
 
-If the site ever becomes a single English page with no changelog and no image
-variants, pure HTML would be simpler. If it grows a searchable documentation
+If the site ever becomes a single English page with no image variants, pure
+HTML would be simpler. If it grows a searchable documentation
 corpus, a documentation generator (Starlight or 11ty) would be a better fit
 than adding pages to this marketing shell.

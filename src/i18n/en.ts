@@ -26,11 +26,6 @@ export const en = {
       description:
         "A short quick start, the in-app Help, DFM, panel and stencil workflows, command-line tools and troubleshooting.",
     },
-    changelog: {
-      title: "Changelog — Etcharion",
-      description:
-        "Selected changes from the development cycle: themes, DFM, panel, stencil, reports and rendering.",
-    },
     license: {
       title: "License — Etcharion",
       description:
@@ -52,7 +47,6 @@ export const en = {
     screenshots: "Screenshots",
     download: "Download",
     docs: "Docs",
-    changelog: "Changelog",
     license: "License",
   },
   common: {
@@ -86,7 +80,6 @@ export const en = {
     legal: "Legal",
     screenshots: "Screenshots",
     docs: "Documentation",
-    changelog: "Changelog",
     download: "Download",
     source: "Source code",
     releases: "Releases",
@@ -120,37 +113,10 @@ export const en = {
       "GPL-3.0-or-later. No account, no telemetry, no upload. Boards are opened, edited and checked on your machine.",
     openSource: "Source code",
     openLicense: "License",
-    openChangelog: "Changelog",
     versionPrefix: "Development build",
     primary: "Download for Windows",
     secondary: "See features",
     tertiary: "See the workflow",
-    what: {
-      eyebrow: "What it is",
-      title: "A CAM/DFM workstation, not a Gerber viewer.",
-      body: [
-        "Etcharion sits between the design and the fab. It reads the data a board is actually made from, keeps the layer and drill structure, and runs the checks a fabricator will run.",
-        "The result is a report you can act on before the files leave your desk: the rule, the measured value, the limit and the objects that were compared.",
-      ],
-    },
-    who: {
-      eyebrow: "Who it is for",
-      title: "Built for the handoff.",
-      items: [
-        {
-          title: "PCB designers",
-          body: "Check your own output before you send it: layer names, drill sizes, annular rings, mask and paste.",
-        },
-        {
-          title: "Manufacturing engineers",
-          body: "Turn a fabricator's capability table into a profile and run the same check on every revision.",
-        },
-        {
-          title: "Small teams",
-          body: "A native Linux and Windows tool, GPL-licensed, with no account layer and no per-seat service.",
-        },
-      ],
-    },
     scenarios: {
       eyebrow: "Four jobs",
       title: "From the first file to the release package.",
@@ -183,51 +149,12 @@ export const en = {
         },
       ],
     },
-    trust: {
-      eyebrow: "What you can check",
-      title: "Claims that survive the source.",
-      items: [
-        {
-          title: "Every finding cites its rule",
-          body: "A DFM row names the rule, the measured value, the limit, the layer and the objects that were compared.",
-        },
-        {
-          title: "Profiles stay traceable",
-          body: "A template keeps the fabricator's source URL and retrieval date; a profile can be read as ordinary JSON.",
-        },
-        {
-          title: "Documents keep their own undo",
-          body: "The panel and the stencil are stored documents, not temporary views. Each has its own undo stack.",
-        },
-        {
-          title: "The board stays local",
-          body: "The program has no account layer. Boards are opened, edited and checked on your machine; a problem report opens a GitHub issue only when you ask it to.",
-        },
-      ],
-    },
-    status: {
-      eyebrow: "Status",
-      title: "An early build, named honestly.",
-      body: [
-        "The current development build is 0.0.1223-dev. 0.1.0 has not been declared. The viewer, DFM, panelization, stencil, reports, import/export and the in-app Help are in place.",
-        "Development packages are named after the stage in the project log. Expect changes between stages; the changelog lists what moved.",
-      ],
-      link: "Read the changelog",
-    },
-    cta: {
-      title: "Take the current development build.",
-      body: "Windows packages are attached to GitHub Releases. Linux builds from source with the pinned Rust toolchain.",
-      primary: "Download",
-      secondary: "Read the docs",
-    },
   },
   features: {
     eyebrow: "Features",
     title: "The whole handoff, in one workspace.",
     lede:
       "Eight parts of the workspace. The screenshots are from the current build.",
-    note:
-      "Every statement below is checked against the source of 0.0.1223-dev. Where the build does not do something, the text says so.",
     items: {
       view: {
         title: "Viewer and layers",
@@ -391,8 +318,6 @@ export const en = {
     title: "Download Etcharion.",
     lede: "Windows 10/11 x64. Linux builds from source.",
     versionLabel: "Development build",
-    versionNote:
-      "The version comes from the build. While the workspace version is the 0.0.1 placeholder, development packages are named after the stage in the project log.",
     windows: {
       title: "Windows 10/11 x64",
       body:
@@ -560,15 +485,6 @@ export const en = {
       linux: "Linux: ~/.local/state/etcharion/startup.log",
       windows: "Windows: %LOCALAPPDATA%\\etcharion\\startup.log",
     },
-  },
-  changelog: {
-    eyebrow: "Changelog",
-    title: "Selected entries from the development log.",
-    lede:
-      "Selected changes from the current development cycle. The stage numbers are the program's own.",
-    note:
-      "The source of record is docs/metrics-log.md in the public repository. It is long and contains working notes; this page is the public summary.",
-    source: "Read the full log",
   },
   license: {
     eyebrow: "License",

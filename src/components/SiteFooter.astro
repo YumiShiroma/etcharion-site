@@ -2,7 +2,8 @@
 import type { Lang } from "../i18n";
 import { getCopy } from "../i18n";
 import { project } from "../data/project";
-import { asset, path } from "../lib/paths";
+import { path } from "../lib/paths";
+import Wordmark from "./Wordmark.astro";
 
 interface Props {
   lang: Lang;
@@ -16,7 +17,6 @@ const links = [
   { href: path(lang, "screenshots"), label: t.nav.screenshots },
   { href: path(lang, "download"), label: t.nav.download },
   { href: path(lang, "docs"), label: t.nav.docs },
-  { href: path(lang, "changelog"), label: t.nav.changelog },
   { href: path(lang, "license"), label: t.nav.license },
   { href: project.repo, label: t.footer.source, external: true },
   { href: project.issues, label: t.footer.issues, external: true },
@@ -27,9 +27,8 @@ const links = [
   <div class="container">
     <div class="footer-main">
       <div class="footer-brand">
-        <a class="brand" href={path(lang)}>
-          <img src={asset("logo/etcharion-mark.svg")} alt="" width="24" height="24" />
-          <span>Etcharion</span>
+        <a class="brand" href={path(lang)} aria-label={`Etcharion — ${t.nav.home}`}>
+          <Wordmark />
         </a>
         <p>{t.footer.blurb}</p>
       </div>

@@ -369,9 +369,30 @@ th {
   color: var(--text);
 }
 
-.brand img {
-  width: 24px;
-  height: 24px;
+.wordmark {
+  display: block;
+}
+
+.wordmark img {
+  display: block;
+  width: auto;
+  height: 42px;
+}
+
+.wordmark .wordmark-mono {
+  display: none;
+}
+
+[data-theme="light"] .wordmark .wordmark-color {
+  display: none;
+}
+
+[data-theme="light"] .wordmark .wordmark-mono {
+  display: block;
+}
+
+.footer-brand .wordmark img {
+  height: 28px;
 }
 
 .site-nav {
@@ -1224,39 +1245,6 @@ th {
   font-size: 0.82rem;
 }
 
-/* Changelog */
-
-.log {
-  display: grid;
-  gap: 0;
-  border-top: 1px solid var(--line);
-}
-
-.log-entry {
-  display: grid;
-  gap: 0.25rem 2rem;
-  padding-block: 1.1rem;
-  border-bottom: 1px solid var(--line);
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-}
-
-.log-entry .stage {
-  color: var(--accent);
-  font-family: "Hack", monospace;
-  font-size: 0.76rem;
-}
-
-.log-entry h3 {
-  margin-bottom: 0.25rem;
-  font-size: 1rem;
-}
-
-.log-entry p {
-  max-width: 72ch;
-  color: var(--text-2);
-  font-size: 0.9rem;
-}
-
 /* License */
 
 .license-details {
@@ -1523,6 +1511,14 @@ th {
 }
 
 @media (max-width: 560px) {
+  .wordmark img {
+    height: 34px;
+  }
+
+  .footer-brand .wordmark img {
+    height: 26px;
+  }
+
   .container,
   .container-narrow {
     width: min(100% - 1.5rem, 1280px);

@@ -7,9 +7,9 @@ English and Russian.
 ## Stack
 
 **Astro 7, static output.** The one-page decision record is
-[`docs/stack.md`](docs/stack.md). In short: seven content pages in two
-languages plus a curated changelog need a shared layout and a data layer, while
-the output still has to be plain HTML/CSS for GitHub Pages. Astro gives that
+[`docs/stack.md`](docs/stack.md). In short: six content pages in two
+languages need a shared layout and a data layer, while the output still has to
+be plain HTML/CSS for GitHub Pages. Astro gives that
 without shipping a client framework; the only JavaScript is the theme switch
 and the mobile menu.
 
@@ -85,9 +85,6 @@ Download page and the command line is collapsed on Docs.
 - Screenshots are live captures of `~/bin/etcharion` on
   `sample_pcb_for_figcraft` only. No mockups, no staged renders, no customer
   boards, no customer names or paths.
-- The changelog is a curated public-safe subset of
-  `docs/metrics-log.md`. Stage numbers are the program's; wording is edited.
-  Entries that name a customer board, a path or a private count are not copied.
 - `src/content/legal/` contains `LICENSE.txt`, `THIRD-PARTY.md` and
   `TRADEMARK.md` copied verbatim from the public program repository at commit
   `ed24d7f1`. The site renders the first two; the trademark policy is linked
@@ -135,7 +132,7 @@ src/
   assets/fonts/      Ubuntu Light and Hack subsets (WOFF2)
   components/        header, footer, theme switch, picture, page header
   content/legal/     LICENSE.txt, THIRD-PARTY.md, TRADEMARK.md
-  data/              project constants, version, screenshots, changelog
+  data/              project constants, version, screenshots
   i18n/              en.ts, ru.ts, getCopy
   layouts/Base.astro document shell, meta, theme bootstrap
   lib/               paths, inline code
