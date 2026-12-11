@@ -1,0 +1,54 @@
+---
+import type { Lang } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { getCopy } from "../../i18n";
+import { changelog } from "../../data/changelog";
+import { project } from "../../data/project";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+---
+
+<Base
+  lang={lang}
+  slug="changelog"
+  title={t.meta.changelog.title}
+  description={t.meta.changelog.description}
+>
+  <section class="section">
+    <div class="container">
+      <PageHeader
+        eyebrow={t.changelog.eyebrow}
+        title={t.changelog.title}
+        lede={t.changelog.lede}
+        note={t.changelog.note}
+      />
+
+      <div class="log">
+        {
+          changelog.map((entry) => (
+            <article class="log-entry">
+              <span class="stage">{entry.stage}</span>
+              <div>
+                <h3>{entry.title[lang]}</h3>
+                <p>{entry.body[lang]}</p>
+                <p class="tag">{entry.tag}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="mt-3">
+        <a href={`${project.repo}/blob/master/docs/metrics-log.md`} rel="noopener">
+          {t.changelog.source} →
+        </a>
+      </p>
+    </div>
+  </section>
+</Base>

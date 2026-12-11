@@ -1,0 +1,33 @@
+---
+import type { Lang } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+import { getCopy } from "../../i18n";
+import { path } from "../../lib/paths";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+---
+
+<Base
+  lang={lang}
+  slug="404"
+  title={t.meta.notFound.title}
+  description={t.meta.notFound.description}
+  noindex
+>
+  <section class="section">
+    <div class="container-narrow">
+      <p class="eyebrow">{t.notFound.eyebrow}</p>
+      <h1>{t.notFound.title}</h1>
+      <p class="lede mt-2">{t.notFound.body}</p>
+      <div class="btn-row mt-3">
+        <a class="btn btn-primary" href={path(lang)}>{t.notFound.home}</a>
+        <a class="btn" href={path(lang, "docs")}>{t.notFound.docs}</a>
+      </div>
+    </div>
+  </section>
+</Base>
