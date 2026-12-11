@@ -1,0 +1,69 @@
+---
+import type { Lang } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Picture from "../../components/Picture.astro";
+import { getCopy } from "../../i18n";
+import { screenshots } from "../../data/screenshots";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const ids = ["view", "dfm", "reports", "panels", "stencil", "apertures", "exchange", "help"] as const;
+const imageByFeature = {
+  view: "cam",
+  dfm: "dfm",
+  reports: "reports",
+  panels: "panel",
+  stencil: "stencil",
+  apertures: "apertures",
+  exchange: "export",
+  help: "help",
+} as const;
+---
+
+<Base lang={lang} slug="features" title={t.meta.features.title} description={t.meta.features.description}>
+  <section class="section">
+    <div class="container">
+      <PageHeader
+        eyebrow={t.features.eyebrow}
+        title={t.features.title}
+        lede={t.features.lede}
+        note={t.features.note}
+      />
+
+      <div class="feature-list">
+        {
+          ids.map((id, index) => {
+            const item = t.features.items[id];
+            const imageId = imageByFeature[id];
+            const image = t.screenshotsPage.items[imageId];
+            const file = screenshots.find((shot) => shot.id === imageId)!;
+            return (
+              <section class="feature" id={id}>
+                <div class="feature-copy">
+                  <p class="mono-label">{String(index + 1).padStart(2, "0")} / {id}</p>
+                  <h2>{item.title}</h2>
+                  <p class="lede">{item.body}</p>
+                  <ul class="bullets">
+                    {item.bullets.map((bullet) => <li>{bullet}</li>)}
+                  </ul>
+                </div>
+                <figure class="figure">
+                  <Picture file={file.file} alt={image.alt} width={file.width} height={file.height} />
+                  <figcaption>
+                    <span class="cap">{image.caption}</span>
+                    <span>{image.note}</span>
+                  </figcaption>
+                </figure>
+              </section>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</Base>
