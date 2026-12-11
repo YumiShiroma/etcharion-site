@@ -75,7 +75,8 @@ has no published package and the page says that too.
 
 The site follows the program's chrome: near-black canvas, 1 px rules, 4 px
 corners, a single amber accent, Ubuntu Light for text and Hack for numbers and
-keys. The landing page is product-first: one board crop, four jobs, two
+keys. The main surfaces are panel cards with a mono header strip, matching the
+program's docks; there are no stock illustrations or soft marketing shadows. The landing page is product-first: one board crop, four jobs, two
 screenshots, one open-source strip. Build and release internals stay out of the
 product pages; the Linux source commands are inside a collapsed block on the
 Download page and the command line is collapsed on Docs.

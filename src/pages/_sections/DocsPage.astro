@@ -55,19 +55,19 @@ const moreLinks = t.docs.more.links.slice(0, 4);
 
   <section class="section-tight">
     <div class="container grid grid-3">
-      <div>
+      <div class="workflow-card">
         <h2>{t.docs.dfm.title}</h2>
         <ol class="steps mt-2">
           {t.docs.dfm.steps.map((step) => <li set:html={inline(step)} />)}
         </ol>
       </div>
-      <div>
+      <div class="workflow-card">
         <h2>{t.docs.panel.title}</h2>
         <ol class="steps mt-2">
           {t.docs.panel.steps.map((step) => <li set:html={inline(step)} />)}
         </ol>
       </div>
-      <div>
+      <div class="workflow-card">
         <h2>{t.docs.stencil.title}</h2>
         <ol class="steps mt-2">
           {t.docs.stencil.steps.map((step) => <li set:html={inline(step)} />)}

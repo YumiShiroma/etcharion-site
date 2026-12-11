@@ -34,7 +34,7 @@ const t = getCopy(lang);
           screenshots.map((shot) => {
             const item = t.screenshotsPage.items[shot.id];
             return (
-              <figure class="figure">
+              <figure class="figure" data-label={item.caption}>
                 <a
                   class="figure-link"
                   href={asset(`images/${shot.file}-1600.webp`)}

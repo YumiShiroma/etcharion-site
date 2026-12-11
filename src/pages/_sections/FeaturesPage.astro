@@ -42,16 +42,15 @@ const imageByFeature = {
             const image = t.screenshotsPage.items[imageId];
             const file = screenshots.find((shot) => shot.id === imageId)!;
             return (
-              <section class="feature" id={id}>
+              <section class="feature" id={id} data-label={`${String(index + 1).padStart(2, "0")} / ${item.title}`}>
                 <div class="feature-copy">
-                  <p class="mono-label">{String(index + 1).padStart(2, "0")} / {item.title}</p>
                   <h2>{item.title}</h2>
                   <p class="lede">{item.body}</p>
                   <ul class="bullets">
                     {item.bullets.slice(0, 3).map((bullet) => <li>{bullet}</li>)}
                   </ul>
                 </div>
-                <figure class="figure">
+                <figure class="figure" data-label={image.caption}>
                   <Picture file={file.file} alt={image.alt} width={file.width} height={file.height} />
                   <figcaption>
                     <span class="cap">{image.caption}</span>

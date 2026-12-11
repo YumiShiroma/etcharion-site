@@ -64,6 +64,7 @@ const textPairs = [
   ["text-2", "row-alt"],
   ["text-2", "hover"],
   ["text-2", "press"],
+  ["text-2", "row-alt"],
   ["text-3", "bg"],
   ["text-3", "panel"],
   ["text-3", "field"],

@@ -55,7 +55,7 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
         </p>
       </div>
 
-      <figure class="hero-figure">
+      <figure class="figure hero-figure" data-label={`CAM · ${project.sampleBoard}`}>
         <Picture
           file="hero-board"
           alt={t.home.heroAlt}
@@ -107,7 +107,7 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
       </div>
 
       <div class="grid grid-2">
-        <figure class="figure">
+        <figure class="figure" data-label={t.screenshotsPage.items.cam.caption}>
           <Picture
             file={camShot.file}
             alt={t.screenshotsPage.items.cam.alt}
@@ -119,7 +119,7 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
             <span>{t.screenshotsPage.items.cam.note}</span>
           </figcaption>
         </figure>
-        <figure class="figure">
+        <figure class="figure" data-label={t.screenshotsPage.items.dfm.caption}>
           <Picture
             file={dfmShot.file}
             alt={t.screenshotsPage.items.dfm.alt}
