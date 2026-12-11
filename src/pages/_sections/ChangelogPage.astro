@@ -26,18 +26,20 @@ const t = getCopy(lang);
         eyebrow={t.changelog.eyebrow}
         title={t.changelog.title}
         lede={t.changelog.lede}
-        note={t.changelog.note}
       />
 
       <div class="log">
         {
-          changelog.map((entry) => (
+          changelog
+            .filter((entry) =>
+              ["0.0.1222", "0.0.1218", "0.0.1213", "0.0.1207", "0.0.1206", "0.0.1201", "0.0.1180", "0.0.1174"].includes(entry.stage),
+            )
+            .map((entry) => (
             <article class="log-entry">
               <span class="stage">{entry.stage}</span>
               <div>
                 <h3>{entry.title[lang]}</h3>
                 <p>{entry.body[lang]}</p>
-                <p class="tag">{entry.tag}</p>
               </div>
             </article>
           ))

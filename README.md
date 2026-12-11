@@ -71,6 +71,15 @@ program. The maintainer attaches both files to a release by hand; if the
 release list is empty the page says so and points at the source build. Linux
 has no published package and the page says that too.
 
+## Design
+
+The site follows the program's chrome: near-black canvas, 1 px rules, 4 px
+corners, a single amber accent, Ubuntu Light for text and Hack for numbers and
+keys. The landing page is product-first: one board crop, four jobs, two
+screenshots, one open-source strip. Build and release internals stay out of the
+product pages; the Linux source commands are inside a collapsed block on the
+Download page and the command line is collapsed on Docs.
+
 ## Content rules
 
 - Screenshots are live captures of `~/bin/etcharion` on
@@ -96,14 +105,16 @@ installer and the portable zip; the Download page says so.
 ## Screenshot pipeline
 
 The screenshots were captured at 1920 × 1080 from the running program, with the
-bottom status line cropped so no local path appears. Each frame is stored as
-1600 × 858 and 800 × 429 WebP and AVIF; the `Picture` component serves AVIF
-first, WebP second, with width, height, `srcset` and `sizes`.
+bottom status line cropped so no local path appears. Gallery frames are stored as
+1600 × 858 and 800 × 429 WebP and AVIF; the landing hero is a tighter crop at
+1600 × 1488 and 800 × 744. The `Picture` component serves AVIF first, WebP
+second, with width, height, `srcset` and `sizes`.
 
 Used in the site:
 
 | File | What it shows |
 | --- | --- |
+| `hero-board` | Tight crop of the CAM canvas for the landing page |
 | `cam-overview` | CAM view with a selected copper region and the inspector |
 | `dfm-report` | DFM report against a rigid-fab profile |
 | `panel-2x2` | 2 × 2 V-cut panel with rails and fiducials |

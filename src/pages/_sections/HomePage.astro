@@ -5,6 +5,7 @@ import Picture from "../../components/Picture.astro";
 import { getCopy } from "../../i18n";
 import { project } from "../../data/project";
 import { path } from "../../lib/paths";
+import { screenshots } from "../../data/screenshots";
 
 interface Props {
   lang: Lang;
@@ -18,92 +19,61 @@ const scenarioLinks = [
   `${path(lang, "features")}#panels`,
   `${path(lang, "features")}#stencil`,
 ];
+const camShot = screenshots.find((shot) => shot.id === "cam")!;
+const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
 ---
 
 <Base lang={lang} slug="" title={t.meta.home.title} description={t.meta.home.description}>
   <section class="hero">
-    <div class="container">
+    <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">{t.home.eyebrow}</p>
-        <h1>{t.home.title}</h1>
-        <p class="lede">{t.home.lede}</p>
+        <p class="eyebrow">{t.home.heroEyebrow}</p>
+        <h1>{t.home.heroTitle}</h1>
+        <p class="lede">{t.home.heroLede}</p>
         <div class="btn-row hero-actions">
           <a class="btn btn-primary" href={project.releases} rel="noopener">
             {t.home.primary} <span class="arrow" aria-hidden="true">↓</span>
           </a>
-          <a class="btn" href={`${path(lang, "download")}#linux`}>{t.home.secondary}</a>
-          <a class="btn btn-quiet" href={path(lang, "features")}>
-            {t.home.tertiary} <span class="arrow" aria-hidden="true">→</span>
-          </a>
+          <a class="btn" href={path(lang, "features")}>{t.home.secondary}</a>
         </div>
-        <div class="hero-meta">
-          <span class="mono">{t.home.versionPrefix} {project.version}</span>
+        <p class="hero-meta">
+          <span class="mono">{project.version}</span>
           <span>{project.license}</span>
           <span>Linux · Windows 10/11 x64</span>
-        </div>
+        </p>
       </div>
 
-      <figure class="figure hero-shot">
+      <figure class="hero-figure">
         <Picture
-          file="cam-overview"
+          file="hero-board"
           alt={t.home.heroAlt}
+          width={1600}
+          height={1488}
           loading="eager"
-          sizes="(max-width: 720px) 100vw, 1160px"
+          sizes="(max-width: 900px) 100vw, 58vw"
         />
-        <figcaption>
-          <span class="cap">{t.home.heroCaption}</span>
-          <span>{t.home.heroNote}</span>
-        </figcaption>
+        <figcaption>sample_pcb_for_figcraft · 15 layers</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section" id="what">
-    <div class="container split">
-      <div>
-        <p class="eyebrow">{t.home.what.eyebrow}</p>
-        <h2>{t.home.what.title}</h2>
-      </div>
-      <div class="stack">
-        {t.home.what.body.map((paragraph) => <p class="lede">{paragraph}</p>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section-tight">
+  <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">{t.home.who.eyebrow}</p>
-        <h2>{t.home.who.title}</h2>
+        <div>
+          <p class="eyebrow">Workflow</p>
+          <h2>{t.home.workTitle}</h2>
+        </div>
+        <p class="lede">{t.home.workLede}</p>
       </div>
-      <div class="grid grid-3">
-        {
-          t.home.who.items.map((item) => (
-            <article class="card">
-              <h3>{item.title}</h3>
-              <p class="muted">{item.body}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="workflow">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">{t.home.scenarios.eyebrow}</p>
-        <h2>{t.home.scenarios.title}</h2>
-        <p class="lede">{t.home.scenarios.lede}</p>
-      </div>
-      <div class="grid grid-2">
+      <div class="jobs">
         {
           t.home.scenarios.items.map((item, index) => (
-            <a class="card card-link" href={scenarioLinks[index]}>
+            <a class="job" href={scenarioLinks[index]}>
               <span class="num">{item.num}</span>
               <h3>{item.title}</h3>
-              <p class="muted">{item.body}</p>
-              <span class="link">{item.link} <span aria-hidden="true">→</span></span>
+              <p>{item.body}</p>
             </a>
           ))
         }
@@ -111,21 +81,44 @@ const scenarioLinks = [
     </div>
   </section>
 
-  <section class="section-tight">
+  <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">{t.home.trust.eyebrow}</p>
-        <h2>{t.home.trust.title}</h2>
+        <div>
+          <p class="eyebrow">Screenshots</p>
+          <h2>{t.home.closerTitle}</h2>
+        </div>
+        <div>
+          <p class="lede">{t.home.closerLede}</p>
+          <p class="mt-2"><a href={path(lang, "screenshots")}>{t.nav.screenshots} →</a></p>
+        </div>
       </div>
-      <div class="grid grid-4">
-        {
-          t.home.trust.items.map((item) => (
-            <div class="fact">
-              <span class="value">{item.title}</span>
-              <span class="label">{item.body}</span>
-            </div>
-          ))
-        }
+
+      <div class="grid grid-2">
+        <figure class="figure">
+          <Picture
+            file={camShot.file}
+            alt={t.screenshotsPage.items.cam.alt}
+            width={camShot.width}
+            height={camShot.height}
+          />
+          <figcaption>
+            <span class="cap">{t.screenshotsPage.items.cam.caption}</span>
+            <span>{t.screenshotsPage.items.cam.note}</span>
+          </figcaption>
+        </figure>
+        <figure class="figure">
+          <Picture
+            file={dfmShot.file}
+            alt={t.screenshotsPage.items.dfm.alt}
+            width={dfmShot.width}
+            height={dfmShot.height}
+          />
+          <figcaption>
+            <span class="cap">{t.screenshotsPage.items.dfm.caption}</span>
+            <span>{t.screenshotsPage.items.dfm.note}</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -133,26 +126,15 @@ const scenarioLinks = [
   <section class="section">
     <div class="container split">
       <div>
-        <p class="eyebrow">{t.home.status.eyebrow}</p>
-        <h2>{t.home.status.title}</h2>
+        <p class="eyebrow">Open source</p>
+        <h2>{t.home.openTitle}</h2>
       </div>
-      <div class="stack">
-        {t.home.status.body.map((paragraph) => <p class="lede">{paragraph}</p>)}
-        <p><a href={path(lang, "changelog")}>{t.home.status.link} →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="container">
-      <div class="card cta-panel">
-        <div>
-          <h2>{t.home.cta.title}</h2>
-          <p class="lede mt-1">{t.home.cta.body}</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href={path(lang, "download")}>{t.home.cta.primary}</a>
-          <a class="btn" href={path(lang, "docs")}>{t.home.cta.secondary}</a>
+      <div>
+        <p class="lede">{t.home.openBody}</p>
+        <div class="btn-row mt-3">
+          <a class="btn" href={project.repo} rel="noopener">{t.home.openSource}</a>
+          <a class="btn" href={path(lang, "license")}>{t.home.openLicense}</a>
+          <a class="btn btn-quiet" href={path(lang, "changelog")}>{t.home.openChangelog}</a>
         </div>
       </div>
     </div>

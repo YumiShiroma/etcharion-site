@@ -29,7 +29,7 @@ export const en = {
     changelog: {
       title: "Changelog — Etcharion",
       description:
-        "Selected public-safe entries from the development log: themes, DFM, panel, stencil, reports and performance.",
+        "Selected changes from the development cycle: themes, DFM, panel, stencil, reports and rendering.",
     },
     license: {
       title: "License — Etcharion",
@@ -63,6 +63,7 @@ export const en = {
     themeLight: "Light",
     menu: "Menu",
     primaryNav: "Primary navigation",
+    footerNav: "Footer navigation",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     skip: "Skip to content",
@@ -79,7 +80,7 @@ export const en = {
   },
   footer: {
     blurb:
-      "A native CAM/DFM workstation for PCB fabrication. Open source, local, and built from the same source on Linux and Windows.",
+      "A native CAM/DFM workstation for PCB fabrication. Open source, local, Linux and Windows.",
     product: "Product",
     project: "Project",
     legal: "Legal",
@@ -98,18 +99,32 @@ export const en = {
     sample: "Screenshots use the sample board only.",
   },
   home: {
-    eyebrow: "Open-source CAM/DFM workstation",
-    title: "Open-source CAM/DFM workstation for PCB fabrication.",
+    eyebrow: "Open source · CAM / DFM",
+    title: "The CAM/DFM workstation for PCB fabrication.",
     lede:
-      "Import Gerber, Excellon, ODB++ and IPC-2581. Review the layer stack, check the board against a fabricator's capability table, panelize it, and prepare a stencil — on Linux and Windows.",
+      "Import, inspect, check and panelize PCB fabrication data. For PCB designers and manufacturing engineers, on Linux and Windows.",
+    heroEyebrow: "Open source · CAM / DFM",
+    heroTitle: "The CAM/DFM workstation for PCB fabrication.",
+    heroLede:
+      "Import, inspect, check and panelize PCB fabrication data. For PCB designers and manufacturing engineers, on Linux and Windows.",
+    heroAlt:
+      "The sample PCB on the canvas: copper, silkscreen and the board outline on a dark grid.",
+    workTitle: "One workspace, four jobs.",
+    workLede:
+      "Review, check, panelize and prepare the stencil without leaving the tool.",
+    closerTitle: "A closer look.",
+    closerLede:
+      "The layer stack and a DFM run on the sample board. Both are live captures, not mockups.",
+    openTitle: "Open source. Local by default.",
+    openBody:
+      "GPL-3.0-or-later. No account, no telemetry, no upload. Boards are opened, edited and checked on your machine.",
+    openSource: "Source code",
+    openLicense: "License",
+    openChangelog: "Changelog",
     versionPrefix: "Development build",
     primary: "Download for Windows",
-    secondary: "Build on Linux",
+    secondary: "See features",
     tertiary: "See the workflow",
-    heroAlt:
-      "Etcharion's CAM view of the sample PCB: the layer stack on the left, the board in the centre with a selected copper region, and the object inspector on the right.",
-    heroCaption: "CAM view",
-    heroNote: "15 layers, a selected copper region and the object inspector. Live capture of the sample board.",
     what: {
       eyebrow: "What it is",
       title: "A CAM/DFM workstation, not a Gerber viewer.",
@@ -210,7 +225,7 @@ export const en = {
     eyebrow: "Features",
     title: "The whole handoff, in one workspace.",
     lede:
-      "Eight areas that are implemented in the current build, with the screenshots taken from the running program. Nothing here is a roadmap item presented as a feature.",
+      "Eight parts of the workspace. The screenshots are from the current build.",
     note:
       "Every statement below is checked against the source of 0.0.1223-dev. Where the build does not do something, the text says so.",
     items: {
@@ -246,9 +261,8 @@ export const en = {
           "The appendix tables answer the questions that are not about drawing. A report is a table over a layer scope, not a screenshot.",
         bullets: [
           "Six tabs: D-codes, BOM, netlist, part centroids, NC tools and test points.",
-          "The test points tab says extraction is not implemented in this build.",
           "Layer scope, undefined-only filter and a row filter.",
-          "Save the table as CSV; print preview; print through CUPS when it is available.",
+          "Save as CSV; print preview; print through CUPS when available.",
           "D-codes, drill tools, parts and nets use the same data as the viewer.",
         ],
       },
@@ -362,7 +376,7 @@ export const en = {
         caption: "Reports",
         alt:
           "The Reports window on the D-codes tab: six tabs above a table of layer, D-code, shape, angle, flashes, draws and totals, with Save and Print at the bottom.",
-        note: "D-codes, BOM, netlist, centroids, NC tools and test points; CSV and print.",
+        note: "D-codes, BOM, netlist, centroids and NC tools; CSV and print.",
       },
       apertures: {
         caption: "Apertures",
@@ -374,10 +388,9 @@ export const en = {
   },
   download: {
     eyebrow: "Download",
-    title: "Get the current development build.",
-    lede:
-      "Windows 10/11 x64 packages are attached to GitHub Releases. Linux builds from source with the pinned Rust toolchain.",
-    versionLabel: "Current development build",
+    title: "Download Etcharion.",
+    lede: "Windows 10/11 x64. Linux builds from source.",
+    versionLabel: "Development build",
     versionNote:
       "The version comes from the build. While the workspace version is the 0.0.1 placeholder, development packages are named after the stage in the project log.",
     windows: {
@@ -385,13 +398,13 @@ export const en = {
       body:
         "The installer and the portable zip contain the same program, LICENSE and THIRD-PARTY.md. The installer is for the current user and creates Start Menu and Desktop shortcuts; the portable copy runs from any folder.",
       installer: "Installer",
-      installerNote: "NSIS installer for the current user.",
+      installerNote: "Installer for the current user.",
       portable: "Portable",
       portableNote: "The same program and notices; unpack anywhere.",
       primary: "Open GitHub Releases",
       secondary: "Portable ZIP",
       releaseNote:
-        "The maintainer attaches both files to a GitHub release by hand. If the release list is empty, this build has not been published yet; build from source below.",
+        "Both files are on the latest GitHub release. If the list is empty, build from source below.",
       requirements: [
         "Windows 10 or 11, x64.",
         "A Vulkan-capable GPU driver. The build asks for Vulkan first and DX12 second; without either it reports that no adapter was found.",
@@ -405,7 +418,8 @@ export const en = {
     linux: {
       title: "Linux",
       body:
-        "No Linux package is published yet. Build from source; the same source produces the Windows package.",
+        "Build from source with the pinned Rust toolchain. The same source produces the Windows package.",
+      buildLink: "Build from source on Linux",
       requirements: [
         "Linux on X11 or Wayland.",
         "Rust 1.100.1 (pinned in rust-toolchain.toml; MSRV 1.95).",
@@ -427,7 +441,7 @@ export const en = {
       checkCommand: "cargo xtask check",
     },
     after: {
-      title: "After the first launch",
+      title: "First launch",
       steps: [
         "Open a Gerber folder, a single Gerber or drill file, an ODB++ job, an IPC-2581 file or an .etchio project.",
         "Press F to fit the board; F1 opens Help & shortcuts.",
@@ -551,7 +565,7 @@ export const en = {
     eyebrow: "Changelog",
     title: "Selected entries from the development log.",
     lede:
-      "Stages are the program's own. Wording is edited for the site; the entries below were chosen because they describe public behaviour, not a customer's board.",
+      "Selected changes from the current development cycle. The stage numbers are the program's own.",
     note:
       "The source of record is docs/metrics-log.md in the public repository. It is long and contains working notes; this page is the public summary.",
     source: "Read the full log",
