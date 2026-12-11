@@ -44,7 +44,7 @@ const imageByFeature = {
             return (
               <section class="feature" id={id}>
                 <div class="feature-copy">
-                  <p class="mono-label">{String(index + 1).padStart(2, "0")} / {id}</p>
+                  <p class="mono-label">{String(index + 1).padStart(2, "0")} / {item.title}</p>
                   <h2>{item.title}</h2>
                   <p class="lede">{item.body}</p>
                   <ul class="bullets">

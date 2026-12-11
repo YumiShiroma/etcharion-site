@@ -10,8 +10,8 @@ English and Russian.
 [`docs/stack.md`](docs/stack.md). In short: six content pages in two
 languages need a shared layout and a data layer, while the output still has to
 be plain HTML/CSS for GitHub Pages. Astro gives that
-without shipping a client framework; the only JavaScript is the theme switch
-and the mobile menu.
+without shipping a client framework; the only JavaScript is the theme switch,
+the mobile menu and the OS label on the download button.
 
 ## Commands
 
@@ -34,7 +34,7 @@ npm run check     # types, build, links, spelling, contrast
 - `cspell` — English spelling; Russian text is ignored by the Cyrillic
   pattern in `cspell.json`.
 - `scripts/check-contrast.mjs` — WCAG AA for the text pairs the pages use in
-  all three themes.
+  both site themes.
 
 ## Deployment
 
@@ -145,8 +145,9 @@ public/              fonts, images, logo, favicon, og.jpg
 
 ## Accessibility
 
-- Three palettes copied from the program: Dark, Midnight and Light. The switch
-  is keyboard reachable and stores the choice in `localStorage`.
+- Two palettes on the site: Dark (the default) and Light, from the program's
+  Dark and Light tokens. The switch is keyboard reachable and stores the choice
+  in `localStorage`.
 - The document has a skip link, one `h1` per page, visible focus rings, a
   keyboard-operable mobile menu (`Escape` closes it) and `aria-current` on the
   active navigation item.

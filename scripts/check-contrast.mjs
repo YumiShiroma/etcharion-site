@@ -48,7 +48,6 @@ function contrast(a, b) {
 
 const themes = {
   dark: tokens(block("dark")),
-  midnight: tokens(block("midnight")),
   light: tokens(block("light")),
 };
 

@@ -26,8 +26,8 @@ needs.
 components, a typed frontmatter boundary, content data in TypeScript, and a
 built-in image pipeline. A page is a component, so the header, footer and
 metadata are written once. The build emits plain HTML/CSS and a few kilobytes
-of JavaScript for the theme switch and the mobile menu. GitHub Pages serves the
-result without a Node runtime.
+of JavaScript for the theme switch, the mobile menu and the OS label on the
+download button. GitHub Pages serves the result without a Node runtime.
 
 ## Decision
 
@@ -41,7 +41,8 @@ route is a maintenance bug waiting to happen.
 - Astro's version moves; the lockfile pins it. The site uses stable features:
   file routes, `.astro` components, `import.meta.env.BASE_URL` and inline
   scripts.
-- The theme switch and menu are small inline scripts, not a hydrated island.
+- The theme switch, menu and OS label are small inline scripts, not a hydrated
+  island.
   This keeps the page usable without JavaScript: the default is Dark, and the
   navigation is plain links.
 - The checks are plain Node scripts over the built output, not Astro plugins.

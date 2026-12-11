@@ -53,7 +53,6 @@ export const en = {
     language: "Language",
     theme: "Theme",
     themeDark: "Dark",
-    themeMidnight: "Midnight",
     themeLight: "Light",
     menu: "Menu",
     primaryNav: "Primary navigation",
@@ -102,12 +101,16 @@ export const en = {
       "Import, inspect, check and panelize PCB fabrication data. For PCB designers and manufacturing engineers, on Linux and Windows.",
     heroAlt:
       "The sample PCB on the canvas: copper, silkscreen and the board outline on a dark grid.",
+    heroCaption: "sample_pcb_for_figcraft · 15 layers",
+    workEyebrow: "Workflow",
     workTitle: "One workspace, four jobs.",
     workLede:
       "Review, check, panelize and prepare the stencil without leaving the tool.",
+    screenshotsEyebrow: "Screenshots",
     closerTitle: "A closer look.",
     closerLede:
       "The layer stack and a DFM run on the sample board. Both are live captures, not mockups.",
+    openEyebrow: "Open source",
     openTitle: "Open source. Local by default.",
     openBody:
       "GPL-3.0-or-later. No account, no telemetry, no upload. Boards are opened, edited and checked on your machine.",
@@ -115,6 +118,8 @@ export const en = {
     openLicense: "License",
     versionPrefix: "Development build",
     primary: "Download for Windows",
+    linuxPrimary: "Build on Linux",
+    otherPrimary: "Download",
     secondary: "See features",
     tertiary: "See the workflow",
     scenarios: {
@@ -257,6 +262,7 @@ export const en = {
   },
   screenshotsPage: {
     eyebrow: "Screenshots",
+    openFull: "Open the full image",
     title: "Captured from the running program.",
     lede:
       "No mockups, no staged renders and no customer boards. Every frame is a live capture of the current build on the sample board.",
@@ -392,6 +398,7 @@ export const en = {
     lede:
       "The program ships its own reference: 16 topics, search and a separate EN/RU reading language. This page is the short path into it.",
     quick: {
+      eyebrow: "Quick start",
       title: "Quick start",
       steps: [
         {
@@ -450,6 +457,8 @@ export const en = {
     },
     cli: {
       title: "Command line",
+      command: "Command",
+      what: "What it does",
       body:
         "The same binary opens the interface, exports artwork and runs the checks headlessly. These are the commands a first-time user is most likely to need:",
       rows: [
@@ -498,6 +507,9 @@ export const en = {
       "There is no warranty, to the extent permitted by law.",
       "The source is public; the corresponding source for a binary is the repository at the commit named in its package.",
     ],
+    siteLabel: "Site",
+    programLabel: "Program",
+    fullSummary: "GNU General Public License, version 3",
     fullTitle: "The full license",
     fullNote: "The authoritative text is reproduced below, unchanged.",
     trademarkTitle: "Name and logo",

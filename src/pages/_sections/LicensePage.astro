@@ -50,7 +50,7 @@ const t = getCopy(lang);
         <h2>{t.license.fullTitle}</h2>
         <p class="muted mt-1">{t.license.fullNote}</p>
         <details class="license-details mt-2">
-          <summary>GNU General Public License, version 3</summary>
+          <summary>{t.license.fullSummary}</summary>
           <pre class="license-text"><code>{licenseText}</code></pre>
         </details>
       </section>
@@ -62,11 +62,11 @@ const t = getCopy(lang);
             <p class="lede mt-1">{t.license.siteBody}</p>
           </div>
           <div class="card">
-            <p class="mono-label">Site</p>
+            <p class="mono-label">{t.license.siteLabel}</p>
             <p class="mt-1">
               <a href={project.siteRepo} rel="noopener">{t.license.siteLink} →</a>
             </p>
-            <p class="mono-label mt-3">Program</p>
+            <p class="mono-label mt-3">{t.license.programLabel}</p>
             <p class="mt-1">
               <a href={project.repo} rel="noopener">{t.download.source.link} →</a>
             </p>

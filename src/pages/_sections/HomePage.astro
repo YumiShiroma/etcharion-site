@@ -31,8 +31,20 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
         <h1>{t.home.heroTitle}</h1>
         <p class="lede">{t.home.heroLede}</p>
         <div class="btn-row hero-actions">
-          <a class="btn btn-primary" href={project.releases} rel="noopener">
-            {t.home.primary} <span class="arrow" aria-hidden="true">↓</span>
+          <a
+            class="btn btn-primary"
+            href={project.releases}
+            rel="noopener"
+            data-os-download
+            data-label-windows={t.home.primary}
+            data-label-linux={t.home.linuxPrimary}
+            data-label-other={t.home.otherPrimary}
+            data-href-windows={project.releases}
+            data-href-linux={`${path(lang, "download")}#linux-build`}
+            data-href-other={path(lang, "download")}
+          >
+            <span data-os-label>{t.home.primary}</span>
+            <span class="arrow" aria-hidden="true" data-os-arrow>↓</span>
           </a>
           <a class="btn" href={path(lang, "features")}>{t.home.secondary}</a>
         </div>
@@ -52,7 +64,7 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
           loading="eager"
           sizes="(max-width: 900px) 100vw, 58vw"
         />
-        <figcaption>sample_pcb_for_figcraft · 15 layers</figcaption>
+        <figcaption>{t.home.heroCaption}</figcaption>
       </figure>
     </div>
   </section>
@@ -61,7 +73,7 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Workflow</p>
+          <p class="eyebrow">{t.home.workEyebrow}</p>
           <h2>{t.home.workTitle}</h2>
         </div>
         <p class="lede">{t.home.workLede}</p>
@@ -85,7 +97,7 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Screenshots</p>
+          <p class="eyebrow">{t.home.screenshotsEyebrow}</p>
           <h2>{t.home.closerTitle}</h2>
         </div>
         <div>
@@ -126,7 +138,7 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
   <section class="section">
     <div class="container split">
       <div>
-        <p class="eyebrow">Open source</p>
+        <p class="eyebrow">{t.home.openEyebrow}</p>
         <h2>{t.home.openTitle}</h2>
       </div>
       <div>

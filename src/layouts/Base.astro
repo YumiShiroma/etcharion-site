@@ -59,7 +59,7 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
         document.documentElement.classList.add("js");
         try {
           var saved = localStorage.getItem("etcharion-theme");
-          if (saved === "dark" || saved === "midnight" || saved === "light") {
+          if (saved === "dark" || saved === "light") {
             document.documentElement.dataset.theme = saved;
           }
         } catch (_) {}
@@ -84,12 +84,11 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
       );
       const themeColours: Record<string, string> = {
         dark: "#070b10",
-        midnight: "#04080e",
         light: "#e3e9ea",
       };
 
       function applyTheme(theme: string) {
-        if (!["dark", "midnight", "light"].includes(theme)) return;
+        if (!["dark", "light"].includes(theme)) return;
         root.dataset.theme = theme;
         themeColor?.setAttribute("content", themeColours[theme] ?? "#070b10");
         for (const button of buttons) {
@@ -109,6 +108,34 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
         );
       }
       applyTheme(root.dataset.theme || "dark");
+
+      const osButton = document.querySelector<HTMLAnchorElement>("[data-os-download]");
+      if (osButton) {
+        const platform =
+          (navigator as Navigator & { userAgentData?: { platform?: string } })
+            .userAgentData?.platform ??
+          navigator.platform ??
+          "";
+        const probe = `${navigator.userAgent} ${platform}`;
+        const key = /Windows|Win32|Win64/i.test(probe)
+          ? "windows"
+          : /Linux|X11/i.test(probe) && !/Android/i.test(probe)
+            ? "linux"
+            : "other";
+        const suffix = key[0].toUpperCase() + key.slice(1);
+        const label = osButton.dataset[`label${suffix}`];
+        const href = osButton.dataset[`href${suffix}`];
+        const labelEl = osButton.querySelector("[data-os-label]");
+        const arrowEl = osButton.querySelector("[data-os-arrow]");
+        if (label && labelEl) labelEl.textContent = label;
+        if (href) osButton.href = href;
+        if (arrowEl) arrowEl.textContent = key === "windows" ? "↓" : "→";
+      }
+
+      if (window.location.hash === "#linux-build") {
+        const build = document.getElementById("linux-build");
+        if (build instanceof HTMLDetailsElement) build.open = true;
+      }
 
       const header = document.querySelector<HTMLElement>(".site-header");
       const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
