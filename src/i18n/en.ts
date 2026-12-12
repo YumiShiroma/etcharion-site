@@ -96,7 +96,7 @@ export const en = {
     lede:
       "Import, inspect, check and panelize PCB fabrication data. For PCB designers and manufacturing engineers, on Linux and Windows.",
     heroEyebrow: "Open source · CAM / DFM",
-    heroTitle: "CAM/DFM workstation for PCB fabrication.",
+    heroTitle: "Open source CAM/DFM workstation for PCB fabrication.",
     heroLede:
       "Import, inspect, check and panelize PCB fabrication data. For PCB designers and manufacturing engineers, on Linux and Windows.",
     heroAlt:
