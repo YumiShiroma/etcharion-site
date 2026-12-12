@@ -2,6 +2,7 @@
 import type { Lang } from "../../i18n";
 import Base from "../../layouts/Base.astro";
 import Picture from "../../components/Picture.astro";
+import Wordmark from "../../components/Wordmark.astro";
 import { getCopy } from "../../i18n";
 import { project } from "../../data/project";
 import { asset, path } from "../../lib/paths";
@@ -31,6 +32,7 @@ const t = getCopy(lang);
       />
     </div>
     <div class="hero-copy">
+      <div class="hero-brand"><Wordmark /></div>
       <h1>{t.home.heroTitle}</h1>
       <p class="lede">{t.home.heroLede}</p>
       <div class="actions">
@@ -153,15 +155,26 @@ const t = getCopy(lang);
 
   <section class="download" id="download">
     <span class="no">{t.v12.releaseNo}</span>
-    <div>
-      <h2>{t.download.eyebrow}</h2>
-      <p class="meta">{project.version} · {project.license} · Linux / Windows 10/11 x64</p>
-    </div>
-    <div class="links">
-      <a class="primary" href={path(lang, "download")}>{t.download.windows.installer} ↓</a>
-      <a href={path(lang, "download")}>{t.download.windows.portable} ↓</a>
-      <a href={`${path(lang, "download")}#linux`}>{t.download.linux.buildLink} →</a>
-      <a href={path(lang, "docs")}>{t.nav.docs} →</a>
+    <div class="download-main">
+      <div>
+        <h2>{t.download.eyebrow}</h2>
+        <p class="lede">{t.v12.releaseLede}</p>
+        <p class="meta">{project.version} · {project.license} · Linux / Windows 10/11 x64</p>
+      </div>
+      <div class="download-actions">
+        <a class="primary" href={path(lang, "download")}>
+          <span>{t.download.windows.installer}</span><span aria-hidden="true">↓</span>
+        </a>
+        <a href={path(lang, "download")}>
+          <span>{t.download.windows.portable}</span><span aria-hidden="true">↓</span>
+        </a>
+        <a href={`${path(lang, "download")}#linux`}>
+          <span>{t.download.linux.buildLink}</span><span aria-hidden="true">→</span>
+        </a>
+        <a href={path(lang, "docs")}>
+          <span>{t.nav.docs}</span><span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </section>
 

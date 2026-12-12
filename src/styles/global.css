@@ -71,6 +71,16 @@ h3 {
   margin-inline: auto;
 }
 
+.brand-mark {
+  display: block;
+}
+
+.brand-mark img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
 .wordmark {
   display: block;
 }
@@ -352,6 +362,14 @@ body {
   z-index: 1;
   grid-column: 1 / span 9;
   padding-left: clamp(1rem, 4vw, 4rem);
+}
+
+.hero-brand {
+  margin-bottom: clamp(1.4rem, 3vw, 2.6rem);
+}
+
+.hero-brand .wordmark img {
+  height: clamp(72px, 12vw, 160px);
 }
 
 h1 {
@@ -729,36 +747,67 @@ html.reveal-ready [data-reveal].is-visible {
 
 .download {
   display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  grid-template-columns: 5rem minmax(0, 1fr);
   gap: 2rem;
-  align-items: end;
+  align-items: start;
   padding: clamp(4rem, 8vw, 8rem) clamp(1rem, 4vw, 4rem);
   border-bottom: 1px solid var(--line);
 }
 
+.download-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  align-items: end;
+}
+
 .download h2 {
   max-width: 8ch;
-  font-size: clamp(4rem, 10vw, 10rem);
+  font-size: clamp(4rem, 9vw, 9rem);
   line-height: 0.82;
   letter-spacing: -0.06em;
 }
 
-.download .links {
-  display: grid;
-  gap: 0.7rem;
-  justify-items: end;
-  padding-bottom: 0.7rem;
-  font-size: 0.9rem;
+.download .lede {
+  max-width: 36ch;
+  margin-top: 1.4rem;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
-.download .links a {
+.download-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.download-actions a {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
   color: var(--muted);
+  font-size: 0.92rem;
   text-decoration: none;
 }
 
-.download .links a.primary {
+.download-actions a:nth-child(odd) {
+  padding-right: 1.4rem;
+  border-right: 1px solid var(--line);
+}
+
+.download-actions a:nth-child(even) {
+  padding-left: 1.4rem;
+}
+
+.download-actions a.primary {
   color: var(--text);
-  border-bottom: 1px solid var(--accent);
+}
+
+.download-actions a span:last-child {
+  color: var(--accent);
 }
 
 .download .links .meta {
@@ -1130,8 +1179,27 @@ footer {
   .docs-columns {
     grid-template-columns: 1fr;
   }
-  .download .links {
-    justify-items: start;
+  .download {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .download-main {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .download-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .download-actions a:nth-child(odd) {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .download-actions a:nth-child(even) {
+    padding-left: 0;
   }
 }
 
@@ -1248,6 +1316,16 @@ footer {
   background: var(--panel);
 }
 
+.theme-switch svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
 .theme-switch button {
   display: grid;
   width: 24px;
@@ -1319,6 +1397,10 @@ footer {
 
   .top .wordmark img {
     height: 30px;
+  }
+
+  .brand-mark img {
+    height: 34px;
   }
 
   .menu-toggle {

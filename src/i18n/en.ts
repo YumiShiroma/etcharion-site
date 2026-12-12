@@ -208,6 +208,8 @@ export const en = {
       { no: "FLAT", name: "Flatpak", body: "Flatpak from Flathub; the sandbox uses the same Vulkan driver." },
     ],
     releaseNo: "04 / Release",
+    releaseLede:
+      "Windows 10/11 x64 and Linux. Installer, portable archive or a build from source.",
     firstRelease: "First release · source now",
     credit: "KiCad demos",
   },

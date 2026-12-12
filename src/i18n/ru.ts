@@ -210,6 +210,8 @@ export const ru: Copy = {
       { no: "FLAT", name: "Flatpak", body: "Flatpak из Flathub; песочница использует тот же драйвер Vulkan." },
     ],
     releaseNo: "04 / Релиз",
+    releaseLede:
+      "Windows 10/11 x64 и Linux. Установщик, портативный архив или сборка из исходников.",
     firstRelease: "Первый релиз · исходники сейчас",
     credit: "KiCad demos",
   },

@@ -1,10 +1,9 @@
 ---
 import type { Lang } from "../i18n";
 import { getCopy } from "../i18n";
-import { path } from "../lib/paths";
+import { asset, path } from "../lib/paths";
 import LangSwitch from "./LangSwitch.astro";
 import ThemeSwitcher from "./ThemeSwitcher.astro";
-import Wordmark from "./Wordmark.astro";
 
 interface Props {
   lang: Lang;
@@ -15,6 +14,7 @@ const { lang, slug } = Astro.props;
 const t = getCopy(lang);
 
 const links = [
+  { slug: "", label: t.nav.home },
   { slug: "download", label: t.nav.download },
   { slug: "docs", label: t.nav.docs },
   { slug: "legal", label: t.nav.license },
@@ -22,8 +22,8 @@ const links = [
 ---
 
 <header class="top" data-menu="closed">
-  <a class="wordmark" href={path(lang)} aria-label={`Etcharion — ${t.nav.home}`}>
-    <Wordmark />
+  <a class="brand-mark" href={path(lang)} aria-label={`Etcharion — ${t.nav.home}`}>
+    <img src={asset("logo/etcharion-mark.svg")} alt="" width="512" height="512" />
   </a>
 
   <nav class="top-nav" id="top-nav" aria-label={t.common.primaryNav}>
