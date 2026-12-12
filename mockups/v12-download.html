@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>12 — Monolith — Download</title>
+    <link rel="stylesheet" href="monolith.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="wordmark" href="v12.html" aria-label="Etcharion"><img src="../public/logo/etcharion-wordmark.svg" alt="Etcharion" /></a>
+      <span class="status"><b>Download</b> · 0.0.1223-dev · Windows 10/11 x64</span>
+      <nav aria-label="Primary">
+        <a href="v12-download.html" aria-current="page">Download</a>
+        <a href="v12-docs.html">Docs</a>
+        <a href="v12-legal.html">Legal</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-head">
+        <p class="no">01 / Release</p>
+        <h1>Download Etcharion.</h1>
+        <p class="lede">Windows 10/11 x64 packages. Linux builds from source. The current development build is 0.0.1223-dev.</p>
+      </div>
+
+      <section class="page-body">
+        <div class="download-list">
+          <div class="download-row">
+            <span class="no">Setup</span>
+            <div><h3>Windows installer</h3><p class="mono">Etcharion-0.0.1223-dev-x64-setup.exe</p><p>Installer for the current user. Start Menu and Desktop shortcuts.</p></div>
+            <a href="#">Open GitHub Releases ↓</a>
+          </div>
+          <div class="download-row">
+            <span class="no">ZIP</span>
+            <div><h3>Windows portable</h3><p class="mono">Etcharion-0.0.1223-dev-x64-portable.zip</p><p>The same program and notices. Unpack anywhere.</p></div>
+            <a href="#">Open GitHub Releases ↓</a>
+          </div>
+          <div class="download-row">
+            <span class="no">Linux</span>
+            <div><h3>Build from source</h3><p>Rust 1.100.1, Vulkan 1.2, X11 or Wayland. The same source produces the Windows package.</p></div>
+            <a href="#linux">Read the steps ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-body">
+        <div class="split">
+          <span class="no">02 / Requirements</span>
+          <div>
+            <h2>Windows 10/11 x64.</h2>
+            <ul>
+              <li>A Vulkan-capable GPU driver. Vulkan first, DX12 second.</li>
+              <li>No Visual C++ redistributable: the MSVC runtime is linked statically.</li>
+              <li>Unblock the downloaded zip before extracting it.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Linux.</h2>
+            <ul>
+              <li>Rust 1.100.1 pinned in <span class="mono">rust-toolchain.toml</span>; MSRV 1.95.</li>
+              <li>Vulkan 1.2: Intel, AMD, NVIDIA or lavapipe.</li>
+              <li>C linker, pkg-config, X11/Wayland and libxkbcommon headers, Vulkan loader.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-body" id="linux">
+        <div class="split">
+          <span class="no">03 / Source</span>
+          <div>
+            <h2>Build on Linux.</h2>
+            <p>Debian and Ubuntu:</p>
+            <pre style="margin:1rem 0 0;padding:1rem;border:1px solid var(--line);background:#0b0b0b;color:var(--muted);font-family:'Hack',monospace;font-size:.72rem;white-space:pre-wrap">sudo apt install build-essential pkg-config libxkbcommon-dev libwayland-dev libvulkan-dev mesa-vulkan-drivers</pre>
+          </div>
+          <div>
+            <p>Clone and run:</p>
+            <pre style="margin:1rem 0 0;padding:1rem;border:1px solid var(--line);background:#0b0b0b;color:var(--muted);font-family:'Hack',monospace;font-size:.72rem;white-space:pre-wrap">git clone https://github.com/yumi_shiroma/etcharion.git
+cd etcharion
+cargo run --release --package etcharion-app</pre>
+            <p style="margin-top:1rem">Open a board directly:</p>
+            <pre style="margin:.6rem 0 0;padding:1rem;border:1px solid var(--line);background:#0b0b0b;color:var(--muted);font-family:'Hack',monospace;font-size:.72rem;white-space:pre-wrap">cargo run --release --package etcharion-app -- view path/to/board</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-body">
+        <div class="split">
+          <span class="no">04 / First launch</span>
+          <div>
+            <h2>Open a board. Press F1.</h2>
+            <ul>
+              <li>Open a Gerber folder, an ODB++ job, an IPC-2581 file or an <span class="mono">.etchio</span> project.</li>
+              <li>Press <span class="mono">F</span> to fit the board; <span class="mono">F1</span> opens Help.</li>
+              <li>If no window appears, read the startup log: <span class="mono">~/.local/state/etcharion/startup.log</span> on Linux, <span class="mono">%LOCALAPPDATA%\etcharion\startup.log</span> on Windows.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>If the zip is blocked.</h2>
+            <p>Windows can block an extracted exe without a message. Right-click the zip, open Properties, tick Unblock before extracting, or run:</p>
+            <pre style="margin:1rem 0 0;padding:1rem;border:1px solid var(--line);background:#0b0b0b;color:var(--muted);font-family:'Hack',monospace;font-size:.72rem;white-space:pre-wrap">powershell -NoProfile -Command "Unblock-File .\Etcharion.exe"</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot">
+        <span>© 2026 Etcharion contributors · GPL-3.0-or-later</span>
+        <span><a href="v12.html">Home</a> · <a href="v12-download.html">Download</a> · <a href="v12-docs.html">Docs</a> · <a href="v12-legal.html">Legal</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

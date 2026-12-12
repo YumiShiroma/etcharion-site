@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>12 — Monolith — Docs</title>
+    <link rel="stylesheet" href="monolith.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="wordmark" href="v12.html" aria-label="Etcharion"><img src="../public/logo/etcharion-wordmark.svg" alt="Etcharion" /></a>
+      <span class="status"><b>Documentation</b> · 16 topics · F1 in the app</span>
+      <nav aria-label="Primary">
+        <a href="v12-download.html">Download</a>
+        <a href="v12-docs.html" aria-current="page">Docs</a>
+        <a href="v12-legal.html">Legal</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-head">
+        <p class="no">02 / Documentation</p>
+        <h1>Start with one board.</h1>
+        <p class="lede">The program ships its own reference: 16 topics, search and a separate EN/RU reading language. This page is the short path into it.</p>
+      </div>
+
+      <section class="page-body">
+        <div class="split">
+          <span class="no">01 / Quick start</span>
+          <div>
+            <h2>Open, fit, inspect.</h2>
+            <div class="rows" style="margin-top:1.4rem">
+              <div class="row"><span class="num">01</span><div><b>Open the data</b><span>File → Open, or <span class="mono">etcharion-app view &lt;path&gt;</span>. Gerber, Excellon, ODB++, IPC-2581 or an .etchio project.</span></div></div>
+              <div class="row"><span class="num">02</span><div><b>Fit and look</b><span>F fits the free area, Shift+F the whole window. Drag or use the wheel to pan and zoom.</span></div></div>
+              <div class="row"><span class="num">03</span><div><b>Pick and measure</b><span>Click an object, drag a box, Esc clears, Tab cycles. The inspector shows type, position, net, layer, D-code, shape, size and polarity.</span></div></div>
+              <div class="row"><span class="num">04</span><div><b>Open Help</b><span>F1 opens Help &amp; shortcuts; Shift+F1 opens the shortcut reference. EN/RU changes the reading language only.</span></div></div>
+            </div>
+          </div>
+          <div>
+            <h2>The first check.</h2>
+            <p>Switch to DFM, press New profile, choose a template, a service level, a copper foil and an IPC class, then Create. Run DFM and read the checklist.</p>
+            <p style="margin-top:1rem">A finding carries the rule, the measured value, the limit, the layer and the objects compared. A waiver keeps the reason.</p>
+            <p style="margin-top:1.4rem"><a class="cta" href="#workflows">See the workflows <span>→</span></a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-body" id="workflows">
+        <div class="split" style="margin-bottom:2.5rem">
+          <span class="no">02 / Workflows</span>
+          <div><h2>Three jobs, five steps or less.</h2></div>
+          <div><p>DFM, panel and stencil are the three places a board stops being a drawing and becomes a fabrication document.</p></div>
+        </div>
+        <div class="docs-columns">
+          <div>
+            <h2>DFM in five steps</h2>
+            <ol>
+              <li>Switch to DFM.</li>
+              <li>New profile, choose a template, level, foil and IPC class, then Create.</li>
+              <li>Run DFM. The left dock shows errors, warnings and info; the checklist fills on the right.</li>
+              <li>Open a group and click a finding: keep its layer, mark the place, move the camera.</li>
+              <li>Waive a conscious deviation with a reason, then Check Again after an edit.</li>
+            </ol>
+          </div>
+          <div>
+            <h2>Panel in four steps</h2>
+            <ol>
+              <li>Switch to Panel.</li>
+              <li>Set columns, rows, gap, rail width, rail sides, ratio tolerance and rotation.</li>
+              <li>Choose V-cut, tabs or mixed; set fiducials and vents.</li>
+              <li>Press Build panel. The panel is an ordinary board and a stored document.</li>
+            </ol>
+          </div>
+          <div>
+            <h2>Stencil in four steps</h2>
+            <ol>
+              <li>Switch to Stencil and choose Board or Panel.</li>
+              <li>Set expansion and thickness, then Generate paste.</li>
+              <li>Override individual apertures; save the recipe.</li>
+              <li>Choose or import a frame, then export the stencil layers.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-body">
+        <div class="split">
+          <span class="no">03 / Command line</span>
+          <div>
+            <h2>Headless, when you need it.</h2>
+            <p>The same binary opens the interface, exports artwork and runs the checks without a window.</p>
+            <div class="rows" style="margin-top:1.4rem">
+              <div class="row"><span class="num">view</span><div><b>Open a board</b><span class="mono">etcharion-app view &lt;path&gt;</span></div></div>
+              <div class="row"><span class="num">dfm</span><div><b>Run the checks</b><span class="mono">etcharion dfm &lt;path&gt; --profile &lt;id&gt;</span></div></div>
+              <div class="row"><span class="num">export</span><div><b>Write artwork</b><span class="mono">etcharion export &lt;path&gt; -o &lt;dir&gt;</span></div></div>
+              <div class="row"><span class="num">release</span><div><b>Write a package</b><span class="mono">etcharion release &lt;path&gt; -o &lt;dir|zip&gt;</span></div></div>
+            </div>
+          </div>
+          <div>
+            <h2>Further reading</h2>
+            <div class="rows">
+              <div class="row"><span class="num">01</span><div><b>README</b><span>Requirements, build, run and the repository layout.</span></div></div>
+              <div class="row"><span class="num">02</span><div><b>DFM guide</b><span>A practical guide to the checks and the profile fields.</span></div></div>
+              <div class="row"><span class="num">03</span><div><b>Fabricator capability form</b><span>What to ask a shop for, and how to turn the answers into a profile.</span></div></div>
+              <div class="row"><span class="num">04</span><div><b>First-run guide</b><span>The long Russian walkthrough behind the in-app Help.</span></div></div>
+            </div>
+            <p style="margin-top:1.4rem"><a class="cta" href="#">Open the repository <span>→</span></a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-body">
+        <div class="split">
+          <span class="no">04 / If nothing opens</span>
+          <div><h2>Read the startup log.</h2></div>
+          <div>
+            <p>It names the step that failed, every GPU adapter the program saw and the full error. If the file does not exist, the process died before main; on Windows that is usually the loader, not the interface.</p>
+            <p class="mono" style="margin-top:1rem;color:var(--faint);font-size:.72rem">Linux: ~/.local/state/etcharion/startup.log<br />Windows: %LOCALAPPDATA%\etcharion\startup.log</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot">
+        <span>© 2026 Etcharion contributors · GPL-3.0-or-later</span>
+        <span><a href="v12.html">Home</a> · <a href="v12-download.html">Download</a> · <a href="v12-docs.html">Docs</a> · <a href="v12-legal.html">Legal</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
