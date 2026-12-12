@@ -1427,7 +1427,9 @@ pre {
 
 
 .legal-doc {
+  width: min(100%, 64rem);
   min-width: 0;
+  margin: 1.8rem auto 1rem;
   color: var(--muted);
   font-size: 0.86rem;
   line-height: 1.65;
