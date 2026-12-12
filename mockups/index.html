@@ -69,6 +69,16 @@
         border-color: var(--accent);
         transform: translateY(-2px);
       }
+      .card.new {
+        border-color: var(--accent-line, rgba(251, 191, 36, 0.4));
+      }
+      .badge {
+        color: var(--accent);
+        font-family: "Hack", monospace;
+        font-size: 0.58rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
       .card img {
         width: 100%;
         border-bottom: 1px solid var(--line);
@@ -129,17 +139,25 @@
     <header>
       <div class="container top">
         <a class="wordmark" href="#" aria-label="Etcharion"><img src="../public/logo/etcharion-wordmark.svg" alt="Etcharion" /></a>
-        <span class="stage">10 directions · 2026-12-12</span>
+        <span class="stage">12 directions · updated</span>
       </div>
     </header>
     <main>
       <section class="hero container">
         <p class="eyebrow">Design review</p>
-        <h1>10 directions for the Etcharion landing.</h1>
-        <p>Open a card, live with it for a minute, then tell me the number. The chosen direction gets the full site — landing, download, docs and legal — and the other nine are deleted.</p>
+        <h1>12 directions for the Etcharion landing.</h1>
+        <p>Open a card, live with it for a minute, then tell me the number. <strong>11–12 are the new reference-led direction</strong>; 01–10 are the previous set. The chosen direction gets the full site, and the rest are deleted.</p>
         <p class="note">All variants use the same content and the same live screenshots of the sample board. Links are inert in the mockups.</p>
       </section>
       <div class="container grid">
+        <a class="card new" href="v11.html">
+          <img src="previews/v11.webp" alt="Dossier mockup" />
+          <div class="card-body"><span class="num">11</span><div><h2>Dossier <span class="badge">new</span></h2><p>Huge type, floating board, technical annotations and editorial plate sequence. No cards, no panels.</p></div></div>
+        </a>
+        <a class="card new" href="v12.html">
+          <img src="previews/v12.webp" alt="Monolith mockup" />
+          <div class="card-body"><span class="num">12</span><div><h2>Monolith <span class="badge">new</span></h2><p>A single monumental screen: giant headline, full-height board, thin meta lines, one download block.</p></div></div>
+        </a>
         <a class="card" href="v01.html">
           <img src="previews/v01.webp" alt="Workspace rail mockup" />
           <div class="card-body"><span class="num">01</span><div><h2>Workspace rail</h2><p>Left rail, canvas card and a status inspector. The closest to the current app shell.</p></div></div>
@@ -183,7 +201,7 @@
       </div>
     </main>
     <footer>
-      <div class="container">Etcharion · 10 directions · sample board only · 0.0.1223-dev</div>
+      <div class="container">Etcharion · 12 directions · sample board only · 0.0.1223-dev</div>
     </footer>
   </body>
 </html>
