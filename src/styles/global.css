@@ -954,7 +954,9 @@ details[open] summary::before {
 }
 
 .license-details {
-  margin-top: 1rem;
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 1.4rem;
   border-bottom: 0;
 }
 
@@ -973,6 +975,11 @@ details[open] summary::before {
   line-height: 1.75;
 }
 
+.legal .license-text p {
+  max-width: none;
+  font-size: inherit;
+}
+
 .license-text a {
   color: var(--accent);
   text-decoration: underline;
@@ -986,12 +993,12 @@ details[open] summary::before {
 .license-text h3 {
   margin: 2.2rem 0 0;
   color: var(--text);
-  font-size: 1.05rem;
+  font-size: 1.15em;
   font-weight: 400;
   letter-spacing: -0.01em;
 }
 
-.license-text .license-title {
+.legal .license-text .license-title {
   margin-top: 0;
   color: var(--text);
   font-size: clamp(1.35rem, 2vw, 1.75rem);
@@ -1455,6 +1462,10 @@ pre {
 
 .legal-entry h2:first-child {
   margin-top: 0;
+}
+
+.legal-entries {
+  margin-top: 4rem;
 }
 
 @media (min-width: 1000px) {

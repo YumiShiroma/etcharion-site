@@ -76,18 +76,18 @@ const licenseBlocks = licenseRaw.slice(1).map((block) => {
       <div>
         <h2>{t.license.fullTitle}</h2>
         <p>{t.license.fullNote}</p>
-        <details class="license-details">
-          <summary>{t.license.fullSummary}</summary>
-          <div class="license-text">
-            <p class="license-title">{licenseTitle}<br />{licenseVersion}</p>
-            {
-              licenseBlocks.map((block) =>
-                block.heading ? <h3>{block.text}</h3> : <p set:html={block.html} />,
-              )
-            }
-          </div>
-        </details>
       </div>
+      <details class="license-details">
+        <summary>{t.license.fullSummary}</summary>
+        <div class="license-text">
+          <p class="license-title">{licenseTitle}<br />{licenseVersion}</p>
+          {
+            licenseBlocks.map((block) =>
+              block.heading ? <h3>{block.text}</h3> : <p set:html={block.html} />,
+            )
+          }
+        </div>
+      </details>
     </div>
   </section>
 
