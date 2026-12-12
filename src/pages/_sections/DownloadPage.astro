@@ -15,86 +15,97 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
 ---
 
 <Base lang={lang} slug="download" title={t.meta.download.title} description={t.meta.download.description}>
-  <div class="container page-head" data-reveal>
-    <p class="eyebrow">{t.download.eyebrow}</p>
+  <div class="page-head">
+    <p class="no">{t.download.eyebrow} / 01</p>
     <h1>{t.download.title}</h1>
     <p class="lede">{t.download.lede}</p>
-    <p class="version-line">
-      <span>{t.download.versionLabel}</span>
-      <span class="version">{project.version}</span>
-      <span>{project.license}</span>
-    </p>
   </div>
 
-  <section class="section-tight">
-    <div class="container">
-      <div class="download-options">
-        <article class="download-card" data-reveal>
-          <span class="mono-label">{t.download.windows.installer}</span>
-          <p class="mono artifact">{setup}</p>
-          <p class="muted small">{t.download.windows.installerNote}</p>
-          <a class="btn btn-primary" href={project.releases} rel="noopener">
-            {t.download.windows.primary} <span class="arrow" aria-hidden="true">↓</span>
-          </a>
-        </article>
-
-        <article class="download-card" data-reveal>
-          <span class="mono-label">{t.download.windows.portable}</span>
-          <p class="mono artifact">{portable}</p>
-          <p class="muted small">{t.download.windows.portableNote}</p>
-          <a class="btn" href={project.releases} rel="noopener">
-            {t.download.windows.secondary} <span class="arrow" aria-hidden="true">↓</span>
-          </a>
-        </article>
+  <section class="page-body">
+    <div class="section-head">
+      <span class="no">01 / {t.download.windows.eyebrow}</span>
+      <h2>{t.download.windows.title}</h2>
+      <p>{t.download.windows.body}</p>
+    </div>
+    <div class="download-list">
+      <div class="download-row">
+        <span class="no">{t.download.windows.installer}</span>
+        <div>
+          <h3>{t.download.windows.installer}</h3>
+          <p class="mono">{setup}</p>
+          <p>{t.download.windows.installerNote}</p>
+        </div>
+        <a href={project.releases} rel="noopener">{t.download.windows.primary} ↓</a>
       </div>
-      <p class="note mt-2">{t.download.windows.releaseNote}</p>
+      <div class="download-row">
+        <span class="no">{t.download.windows.portable}</span>
+        <div>
+          <h3>{t.download.windows.portable}</h3>
+          <p class="mono">{portable}</p>
+          <p>{t.download.windows.portableNote}</p>
+        </div>
+        <a href={project.releases} rel="noopener">{t.download.windows.secondary} ↓</a>
+      </div>
+    </div>
+    <p class="note-line">{t.download.windows.releaseNote}</p>
+  </section>
+
+  <section class="page-body" id="linux">
+    <div class="section-head">
+      <span class="no">02 / {t.download.linux.title}</span>
+      <h2>{t.download.linux.distroTitle}</h2>
+      <p>{t.download.linux.distroBody}</p>
+    </div>
+    <div class="download-list">
+      {
+        t.v12.distros.map((row) => (
+          <div class="download-row">
+            <span class="no">{row.no}</span>
+            <div>
+              <h3>{row.name}</h3>
+              <p>{row.body}</p>
+            </div>
+            <a href="#source">{t.v12.firstRelease} ↓</a>
+          </div>
+        ))
+      }
     </div>
   </section>
 
-  <section class="section-tight">
-    <div class="container split" data-reveal>
+  <section class="page-body" id="source">
+    <div class="split">
+      <span class="no">03 / {t.download.source.title}</span>
       <div>
-        <h2>{t.download.windows.title}</h2>
-        <ul class="bullets mt-2">
-          {t.download.windows.requirements.map((item) => <li>{item}</li>)}
-        </ul>
-      </div>
-      <div>
-        <h2>{t.download.linux.title}</h2>
-        <p class="muted mt-1">{t.download.linux.body}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="container">
-    <details class="details" id="linux-build" data-reveal>
-      <summary>{t.download.linux.buildLink}</summary>
-      <div class="details-body">
-        <ul class="bullets">
+        <h2>{t.download.linux.buildLink}</h2>
+        <p>{t.download.linux.body}</p>
+        <ul>
           {t.download.linux.requirements.map((item) => <li>{item}</li>)}
         </ul>
-        <p class="muted small mt-3">{t.download.linux.apt}</p>
-        <pre class="mt-1"><code>{t.download.linux.aptCommand}</code></pre>
-        <p class="muted small mt-3">{t.download.linux.clone}</p>
-        <pre class="mt-1"><code>{t.download.linux.commands.join("\n")}</code></pre>
-        <p class="muted small mt-3">{t.download.linux.openBoard}</p>
-        <pre class="mt-1"><code>{t.download.linux.openCommand}</code></pre>
+        <p class="mono-line">{t.download.linux.apt}</p>
+        <pre>{t.download.linux.aptCommand}</pre>
       </div>
-    </details>
+      <div>
+        <p>{t.download.linux.clone}</p>
+        <pre>{t.download.linux.commands.join("\n")}</pre>
+        <p class="mono-line">{t.download.linux.openBoard}</p>
+        <pre>{t.download.linux.openCommand}</pre>
+      </div>
+    </div>
   </section>
 
-  <section class="section-tight">
-    <div class="container split" data-reveal>
+  <section class="page-body">
+    <div class="split">
+      <span class="no">04 / {t.download.after.title}</span>
       <div>
         <h2>{t.download.after.title}</h2>
-        <ol class="steps mt-2">
+        <ol class="rows-list">
           {t.download.after.steps.map((step) => <li>{step}</li>)}
         </ol>
       </div>
-      <div class="note">
-        <p>{t.download.windows.unblockTitle}</p>
-        <p class="mt-1">{t.download.windows.unblockBody}</p>
-        <pre class="mt-2"><code>{t.download.windows.unblockCommand}</code></pre>
+      <div>
+        <h2>{t.download.windows.unblockTitle}</h2>
+        <p>{t.download.windows.unblockBody}</p>
+        <pre>{t.download.windows.unblockCommand}</pre>
       </div>
     </div>
   </section>

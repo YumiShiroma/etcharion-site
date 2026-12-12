@@ -13,231 +13,161 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getCopy(lang);
-const scenarioLinks = ["#view", "#dfm", "#panels", "#stencil"];
-const featureIds = [
-  "view",
-  "dfm",
-  "reports",
-  "panels",
-  "stencil",
-  "apertures",
-  "exchange",
-  "help",
-] as const;
 ---
 
 <Base lang={lang} slug="" title={t.meta.home.title} description={t.meta.home.description}>
   <section class="hero">
-    <div class="container">
-      <div class="hero-head">
-        <div data-reveal>
-          <p class="eyebrow">{t.home.heroEyebrow}</p>
-          <h1>{t.home.heroTitle}</h1>
-          <p class="lede">{t.home.heroLede}</p>
-          <div class="hero-tags">
-            {t.home.heroTags.map((tag) => <span>{tag}</span>)}
-          </div>
-        </div>
-        <div class="hero-side" data-reveal style="--reveal-delay: 120ms">
-          <div class="btn-row">
-            <a
-              class="btn btn-primary"
-              href={project.releases}
-              rel="noopener"
-              data-os-download
-              data-label-windows={t.home.primary}
-              data-label-linux={t.home.linuxPrimary}
-              data-label-other={t.home.otherPrimary}
-              data-href-windows={project.releases}
-              data-href-linux={`${path(lang, "download")}#linux-build`}
-              data-href-other={path(lang, "download")}
-            >
-              <span data-os-label>{t.home.primary}</span>
-              <span class="arrow" aria-hidden="true" data-os-arrow>↓</span>
-            </a>
-            <a class="btn" href="#features">{t.home.secondary}</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="workspace">
-        <figure class="figure hero-figure" data-reveal style="--reveal-delay: 180ms" data-label={`CAM · ${project.sampleBoard}`}>
-          <Picture
-            file="hero-board"
-            alt={t.home.heroAlt}
-            width={1600}
-            height={1488}
-            loading="eager"
-            sizes="(max-width: 1000px) 100vw, 62vw"
-          />
-          <div class="canvas-hud">
-            <span>{t.home.canvasLayers}</span>
-            <span>61.200 × 64.200 mm</span>
-          </div>
-          <figcaption>{t.home.heroCaption}</figcaption>
-        </figure>
-
-        <aside class="status-stack" aria-label={t.home.workEyebrow}>
-          <div class="status-card" data-reveal style="--reveal-delay: 220ms">
-            <span class="mono-label">{t.common.version}</span>
-            <strong class="value mono">{project.version}</strong>
-            <span class="status-note">{t.home.versionPrefix}</span>
-          </div>
-          <div class="status-card" data-reveal style="--reveal-delay: 280ms">
-            <span class="mono-label">{t.home.openLicense}</span>
-            <strong class="value mono">{project.license}</strong>
-            <span class="status-note">{t.home.openEyebrow}</span>
-          </div>
-          <div class="status-card" data-reveal style="--reveal-delay: 340ms">
-            <span class="mono-label">{t.home.platforms}</span>
-            <strong class="value">Linux · Windows</strong>
-            <span class="status-note">10/11 x64</span>
-          </div>
-        </aside>
+    <span class="side-label">Etcharion / CAM-DFM · open source</span>
+    <span class="corner tl">0.0.1223-dev<br />{project.license}</span>
+    <span class="corner tr">Gerber X2 · Excellon<br />ODB++ · IPC-2581</span>
+    <div class="hero-board">
+      <Picture
+        file="hero-board-clean"
+        alt={`${t.v12.credit} sample board on the canvas`}
+        width={1600}
+        height={1465}
+        loading="eager"
+        sizes="(max-width: 1000px) 100vw, 52vw"
+      />
+    </div>
+    <div class="hero-copy">
+      <h1>{t.home.heroTitle}</h1>
+      <p class="lede">{t.home.heroLede}</p>
+      <div class="actions">
+        <a
+          class="cta"
+          href={project.releases}
+          rel="noopener"
+          data-os-download
+          data-label-windows={t.home.primary}
+          data-label-linux={t.home.linuxPrimary}
+          data-label-other={t.home.otherPrimary}
+          data-href-windows={project.releases}
+          data-href-linux={`${path(lang, "download")}#linux`}
+          data-href-other={path(lang, "download")}
+        >
+          <span data-os-label>{t.home.primary}</span>
+          <span data-os-arrow aria-hidden="true">↓</span>
+        </a>
       </div>
     </div>
+    <span class="corner br">{t.v12.credit}<br />{project.sampleBoard}</span>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head" data-reveal>
+  <section class="index" id="workflow">
+    {
+      t.home.scenarios.items.map((item, index) => (
         <div>
-          <p class="eyebrow">{t.home.workEyebrow}</p>
-          <h2>{t.home.workTitle}</h2>
+          <span class="no">
+            {item.num} / {t.v12.indexWorkspaces[index]}
+          </span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
         </div>
-        <p class="lede">{t.home.workLede}</p>
-      </div>
+      ))
+    }
+  </section>
 
-      <div class="jobs">
-        {
-          t.home.scenarios.items.map((item, index) => (
-            <a
-              class="job"
-              href={scenarioLinks[index]}
-              data-reveal
-              style={`--reveal-delay: ${index * 45}ms`}
-            >
-              <span class="num">{item.num}</span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </a>
-          ))
-        }
-      </div>
+  <section class="section" id="workspaces">
+    <div class="section-head">
+      <span class="no">{t.v12.workspaces.no}</span>
+      <h2>{t.v12.workspaces.title}</h2>
+      <p>{t.v12.workspaces.lede}</p>
     </div>
+    <div class="tool-list">
+      {
+        t.v12.workspaces.rows.map((row) => (
+          <div class="tool-row">
+            <span class="num">{row.num}</span>
+            <h3>{row.title}</h3>
+            <p>{row.body}</p>
+            <span class="meta">{row.meta}</span>
+          </div>
+        ))
+      }
+    </div>
+    <p class="tools-note">{t.v12.workspaces.toolsNote}</p>
   </section>
 
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <div>
-          <p class="eyebrow">{t.features.eyebrow}</p>
-          <h2>{t.features.title}</h2>
-        </div>
-        <p class="lede">{t.features.lede}</p>
-      </div>
-
-      <div class="summary-grid">
-        {
-          featureIds.map((id, index) => {
-            const item = t.features.items[id];
-            return (
-              <article
-                class="summary-card"
-                id={id}
-                data-reveal
-                style={`--reveal-delay: ${index * 35}ms`}
+  <section class="section" id="screens">
+    <div class="section-head">
+      <span class="no">{t.v12.gallery.no}</span>
+      <h2>{t.v12.gallery.title}</h2>
+      <p>{t.v12.gallery.note}</p>
+    </div>
+    <div class="gallery">
+      {
+        screenshots.map((shot) => {
+          const item = t.screenshotsPage.items[shot.id];
+          const caption = `${item.caption} — ${t.v12.credit} / ${project.sampleBoard}`;
+          return (
+            <figure>
+              <a
+                class="shot"
+                href={asset(`images/${shot.file}-1600.webp`)}
+                data-lightbox
+                data-full={asset(`images/${shot.file}-1600.webp`)}
+                data-caption={caption}
               >
-                <span class="summary-head">
-                  <span class="num">{String(index + 1).padStart(2, "0")}</span>
-                  {item.title}
-                </span>
-                <p>{item.body}</p>
-              </article>
-            );
-          })
-        }
-      </div>
+                <Picture
+                  file={shot.file}
+                  alt={`${item.alt} (${t.v12.credit})`}
+                  width={shot.width}
+                  height={shot.height}
+                />
+              </a>
+              <figcaption>
+                <span>{item.caption}</span>
+                <span>{t.v12.credit} · {item.note}</span>
+              </figcaption>
+            </figure>
+          );
+        })
+      }
     </div>
   </section>
 
-  <section class="section" id="screenshots">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <div>
-          <p class="eyebrow">{t.screenshotsPage.eyebrow}</p>
-          <h2>{t.screenshotsPage.title}</h2>
-        </div>
-        <p class="lede">{t.screenshotsPage.lede}</p>
-      </div>
-
-      <div class="grid grid-2 gallery">
-        {
-          screenshots.map((shot, index) => {
-            const item = t.screenshotsPage.items[shot.id];
-            return (
-              <figure
-                class="figure"
-                data-label={item.caption}
-                data-reveal
-                style={`--reveal-delay: ${index * 35}ms`}
-              >
-                <a
-                  class="figure-link"
-                  href={asset(`images/${shot.file}-1600.webp`)}
-                  aria-label={`${item.caption} — ${t.screenshotsPage.openFull}`}
-                >
-                  <Picture
-                    file={shot.file}
-                    alt={item.alt}
-                    width={shot.width}
-                    height={shot.height}
-                  />
-                </a>
-                <figcaption>
-                  <span class="cap">{item.caption}</span>
-                  <span>{item.note}</span>
-                </figcaption>
-              </figure>
-            );
-          })
-        }
-      </div>
+  <section class="section" id="help">
+    <div class="section-head">
+      <span class="no">{t.v12.help.no}</span>
+      <h2>{t.v12.help.title}</h2>
+      <p>{t.v12.help.lede}</p>
     </div>
-  </section>
-
-  <section class="section" id="download">
-    <div class="container">
-      <div class="cta-panel" data-reveal>
-        <div>
-          <p class="eyebrow">{t.download.eyebrow}</p>
-          <h2>{t.download.title}</h2>
-          <p class="lede mt-1">{t.download.lede}</p>
-        </div>
-        <div class="cta-side">
-          <span class="mono">{project.version}</span>
-          <div class="btn-row">
-            <a class="btn btn-primary" href={path(lang, "download")}>{t.nav.download}</a>
-            <a class="btn" href={path(lang, "docs")}>{t.nav.docs}</a>
+    <div class="rows">
+      {
+        t.v12.help.rows.map((row) => (
+          <div class="row">
+            <span class="num">{row.num}</span>
+            <div>
+              <b>{row.title}</b>
+              <span>{row.body}</span>
+            </div>
           </div>
-        </div>
-      </div>
+        ))
+      }
+    </div>
+    <p style="margin-top: 1.4rem">
+      <a class="cta" href={path(lang, "docs")}>{t.nav.docs} <span>→</span></a>
+    </p>
+  </section>
+
+  <section class="download" id="download">
+    <span class="no">{t.v12.releaseNo}</span>
+    <div>
+      <h2>{t.download.eyebrow}</h2>
+      <p class="meta">{project.version} · {project.license} · Linux / Windows 10/11 x64</p>
+    </div>
+    <div class="links">
+      <a class="primary" href={path(lang, "download")}>{t.download.windows.installer} ↓</a>
+      <a href={path(lang, "download")}>{t.download.windows.portable} ↓</a>
+      <a href={`${path(lang, "download")}#linux`}>{t.download.linux.buildLink} →</a>
+      <a href={path(lang, "docs")}>{t.nav.docs} →</a>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container split" data-reveal>
-      <div>
-        <p class="eyebrow">{t.home.openEyebrow}</p>
-        <h2>{t.home.openTitle}</h2>
-      </div>
-      <div>
-        <p class="lede">{t.home.openBody}</p>
-        <div class="btn-row mt-3">
-          <a class="btn" href={project.repo} rel="noopener">{t.home.openSource}</a>
-          <a class="btn" href={path(lang, "legal")}>{t.home.openLicense}</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+    <button class="close" type="button">Close ×</button>
+    <img alt="" />
+    <span class="cap"></span>
+  </div>
 </Base>

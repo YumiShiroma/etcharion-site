@@ -24,81 +24,69 @@ const html = marked.parse(source) as string;
   title={t.meta.license.title}
   description={t.meta.license.description}
 >
-  <div class="container page-head" data-reveal>
-    <p class="eyebrow">{t.legal.eyebrow}</p>
+  <div class="page-head">
+    <p class="no">03 / {t.legal.eyebrow}</p>
     <h1>{t.legal.title}</h1>
     <p class="lede">{t.legal.lede}</p>
   </div>
 
-  <section class="section-tight">
-    <div class="container split" data-reveal>
+  <section class="page-body">
+    <div class="split">
+      <span class="no">01 / {t.license.summaryTitle}</span>
       <div>
-        <h2>{t.license.summaryTitle}</h2>
-        <ul class="bullets mt-2">
+        <h2>{t.license.title}</h2>
+        <ul>
           {t.license.summary.map((item) => <li>{item}</li>)}
         </ul>
       </div>
-      <div class="stack">
-        <div class="card">
-          <h3>{t.license.trademarkTitle}</h3>
-          <p class="muted mt-1">{t.license.trademarkBody}</p>
-          <p class="mt-2">
-            <a href={`${project.repo}/blob/master/TRADEMARK.md`} rel="noopener">
-              {t.license.trademarkLink} →
-            </a>
-          </p>
-        </div>
-        <div class="card">
-          <h3>{t.license.thirdPartyTitle}</h3>
-          <p class="muted mt-1">{t.license.thirdPartyBody}</p>
-          <p class="mt-2">
-            <a href="#third-party">{t.license.thirdPartyLink} →</a>
-          </p>
-        </div>
+      <div>
+        <h2>{t.license.trademarkTitle}</h2>
+        <p>{t.license.trademarkBody}</p>
+        <p style="margin-top:1rem"><a class="cta" href={`${project.repo}/blob/master/TRADEMARK.md`} rel="noopener">{t.license.trademarkLink} <span>→</span></a></p>
+        <h2 style="margin-top:2rem">{t.license.thirdPartyTitle}</h2>
+        <p>{t.license.thirdPartyBody}</p>
+        <p style="margin-top:1rem"><a class="cta" href="#third-party">{t.license.thirdPartyLink} <span>→</span></a></p>
       </div>
     </div>
   </section>
 
-  <section class="section-tight" data-reveal>
-    <div class="container">
-      <h2>{t.license.fullTitle}</h2>
-      <p class="muted mt-1">{t.license.fullNote}</p>
-      <details class="license-details mt-2">
-        <summary>{t.license.fullSummary}</summary>
-        <pre class="license-text"><code>{licenseText}</code></pre>
-      </details>
-    </div>
-  </section>
-
-  <section class="section-tight" id="third-party" data-reveal>
-    <div class="container">
-      <div class="legal-notices">
-        <h2>{t.thirdParty.title}</h2>
-        <p class="lede mt-1">{t.thirdParty.lede}</p>
-        <p class="muted small mt-1">{t.thirdParty.note}</p>
-        <details class="details mt-2">
-          <summary>{t.thirdParty.title}</summary>
-          <div class="details-body prose legal-doc" set:html={html} />
+  <section class="page-body">
+    <div class="legal">
+      <span class="no">02 / {t.license.fullEyebrow}</span>
+      <div>
+        <h2>{t.license.fullTitle}</h2>
+        <p>{t.license.fullNote}</p>
+        <details style="margin-top:1rem">
+          <summary>{t.license.fullSummary}</summary>
+          <pre>{licenseText}</pre>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="section-tight">
-    <div class="container split" data-reveal>
+  <section class="page-body" id="third-party">
+    <div class="legal">
+      <span class="no">03 / {t.thirdParty.eyebrow}</span>
       <div>
-        <h2>{t.license.siteTitle}</h2>
-        <p class="lede mt-1">{t.license.siteBody}</p>
+        <h2>{t.thirdParty.title}</h2>
+        <p>{t.thirdParty.lede}</p>
+        <p class="mono-line">{t.thirdParty.note}</p>
+        <details style="margin-top:1rem">
+          <summary>{t.thirdParty.title}</summary>
+          <div class="legal-doc" set:html={html} />
+        </details>
       </div>
-      <div class="card">
-        <p class="mono-label">{t.license.siteLabel}</p>
-        <p class="mt-1">
-          <a href={project.siteRepo} rel="noopener">{t.license.siteLink} →</a>
-        </p>
-        <p class="mono-label mt-3">{t.license.programLabel}</p>
-        <p class="mt-1">
-          <a href={project.repo} rel="noopener">{t.download.source.link} →</a>
-        </p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="split">
+      <span class="no">04 / {t.license.siteEyebrow}</span>
+      <div><h2>{t.license.siteTitle}</h2></div>
+      <div>
+        <p>{t.license.siteBody}</p>
+        <p style="margin-top:1rem"><a class="cta" href={project.siteRepo} rel="noopener">{t.license.siteLink} <span>→</span></a></p>
+        <p style="margin-top:0.7rem"><a class="cta" href={project.repo} rel="noopener">{t.download.source.link} <span>→</span></a></p>
       </div>
     </div>
   </section>

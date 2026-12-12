@@ -3,7 +3,6 @@ import type { Lang } from "../i18n";
 import { getCopy } from "../i18n";
 import { project } from "../data/project";
 import { path } from "../lib/paths";
-import Wordmark from "./Wordmark.astro";
 
 interface Props {
   lang: Lang;
@@ -22,31 +21,20 @@ const links = [
 ];
 ---
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <a class="brand" href={path(lang)} aria-label={`Etcharion — ${t.nav.home}`}>
-          <Wordmark />
-        </a>
-        <p>{t.footer.blurb}</p>
-      </div>
-
-      <nav class="footer-links" aria-label={t.common.footerNav}>
-        {
-          links.map((link) => (
+<footer>
+  <div class="foot">
+    <span>{t.footer.copyright}</span>
+    <span>
+      {
+        links.map((link, index) => (
+          <>
+            {index > 0 && " · "}
             <a href={link.href} rel={link.external ? "noopener" : undefined}>
               {link.label}
             </a>
-          ))
-        }
-      </nav>
-    </div>
-
-    <div class="footer-base">
-      <span>{t.footer.copyright}</span>
-      <span class="mono">{project.version}</span>
-      <span>{project.license}</span>
-    </div>
+          </>
+        ))
+      }
+    </span>
   </div>
 </footer>

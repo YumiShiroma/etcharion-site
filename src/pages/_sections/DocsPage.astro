@@ -25,107 +25,126 @@ const moreLinks = t.docs.more.links.slice(0, 4);
 ---
 
 <Base lang={lang} slug="docs" title={t.meta.docs.title} description={t.meta.docs.description}>
-  <div class="container page-head" data-reveal>
-    <p class="eyebrow">{t.docs.eyebrow}</p>
+  <div class="page-head">
+    <p class="no">02 / {t.docs.eyebrow}</p>
     <h1>{t.docs.title}</h1>
     <p class="lede">{t.docs.lede}</p>
   </div>
 
-  <section class="section-tight">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">{t.docs.quick.eyebrow}</p>
-          <h2>{t.docs.quick.title}</h2>
+  <section class="page-body">
+    <div class="split">
+      <span class="no">01 / {t.docs.quick.eyebrow}</span>
+      <div>
+        <h2>{t.docs.quick.title}</h2>
+        <div class="rows">
+          {
+            t.docs.quick.steps.map((step, index) => (
+              <div class="row">
+                <span class="num">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <b>{step.title}</b>
+                  <span set:html={inline(step.body)} />
+                </div>
+              </div>
+            ))
+          }
         </div>
       </div>
-      <div class="grid grid-2">
-        {
-          t.docs.quick.steps.map((step, index) => (
-            <article class="step" data-reveal style={`--reveal-delay: ${index * 45}ms`}>
-              <span class="num">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p class="muted" set:html={inline(step.body)} />
-            </article>
-          ))
-        }
+      <div>
+        <h2>{t.docs.trouble.title}</h2>
+        <p>{t.docs.trouble.body}</p>
+        <p class="mono-line">{t.docs.trouble.linux}<br />{t.docs.trouble.windows}</p>
       </div>
     </div>
   </section>
 
-  <section class="section-tight">
-    <div class="container grid grid-3">
-      <div class="workflow-card" data-reveal>
+  <section class="page-body">
+    <div class="split" style="margin-bottom: 2.5rem">
+      <span class="no">02 / Workflows</span>
+      <div><h2>{t.docs.workflows.title}</h2></div>
+      <div><p>{t.docs.dfm.note}</p></div>
+    </div>
+    <div class="docs-columns">
+      <div>
         <h2>{t.docs.dfm.title}</h2>
-        <ol class="steps mt-2">
+        <ol>
           {t.docs.dfm.steps.map((step) => <li set:html={inline(step)} />)}
         </ol>
       </div>
-      <div class="workflow-card" data-reveal>
+      <div>
         <h2>{t.docs.panel.title}</h2>
-        <ol class="steps mt-2">
+        <ol>
           {t.docs.panel.steps.map((step) => <li set:html={inline(step)} />)}
         </ol>
       </div>
-      <div class="workflow-card" data-reveal>
+      <div>
         <h2>{t.docs.stencil.title}</h2>
-        <ol class="steps mt-2">
+        <ol>
           {t.docs.stencil.steps.map((step) => <li set:html={inline(step)} />)}
         </ol>
-        <p class="note mt-2" set:html={inline(t.docs.stencil.note)} />
+        <p class="note-line">{t.docs.stencil.note}</p>
       </div>
     </div>
   </section>
 
-  <section class="container">
-    <details class="details" data-reveal>
-      <summary>{t.docs.cli.title}</summary>
-      <div class="details-body">
-        <p class="muted">{t.docs.cli.body}</p>
-        <div class="table-wrap mt-2">
-          <table class="table">
-            <thead>
-              <tr>
-                <th scope="col">{t.docs.cli.command}</th>
-                <th scope="col">{t.docs.cli.what}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                t.docs.cli.rows.map(([command, description]) => (
-                  <tr>
-                    <td class="mono">{command}</td>
-                    <td>{description}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
+  <section class="page-body">
+    <div class="split">
+      <span class="no">03 / {t.docs.cli.eyebrow}</span>
+      <div>
+        <h2>{t.docs.cli.title}</h2>
+        <p>{t.docs.cli.body}</p>
       </div>
-    </details>
+      <div>
+        <details>
+          <summary>{t.docs.cli.title}</summary>
+          <div style="overflow-x:auto">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t.docs.cli.command}</th>
+                  <th scope="col">{t.docs.cli.what}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  t.docs.cli.rows.map(([command, description]) => (
+                    <tr>
+                      <td class="mono">{command}</td>
+                      <td>{description}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
   </section>
 
-  <section class="section-tight">
-    <div class="container split" data-reveal>
-      <div>
-        <h2>{t.docs.trouble.title}</h2>
-        <p class="muted mt-1">{t.docs.trouble.body}</p>
-        <pre class="mt-2"><code>{t.docs.trouble.linux}
-{t.docs.trouble.windows}</code></pre>
-      </div>
+  <section class="page-body">
+    <div class="split">
+      <span class="no">04 / {t.docs.more.eyebrow}</span>
       <div>
         <h2>{t.docs.more.title}</h2>
-        <ul class="link-list mt-2">
+        <div class="rows">
           {
             moreLinks.map(([label, description], index) => (
-              <li>
-                <a href={docLinks[index]}>{label}</a>
-                <span>{description}</span>
-              </li>
+              <a class="row" href={docLinks[index]}>
+                <span class="num">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <b>{label}</b>
+                  <span>{description}</span>
+                </div>
+              </a>
             ))
           }
-        </ul>
+        </div>
+      </div>
+      <div>
+        <h2>{t.docs.trouble.title}</h2>
+        <p>{t.docs.trouble.body}</p>
+        <p class="mono-line">{t.docs.trouble.linux}<br />{t.docs.trouble.windows}</p>
       </div>
     </div>
   </section>

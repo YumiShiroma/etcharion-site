@@ -86,17 +86,17 @@ export const en = {
     license: "License",
     thirdParty: "Third-party notices",
     trademark: "Trademark policy",
-    copyright: "© 2026 Etcharion contributors.",
+    copyright: "© 2026 Etcharion project.",
     local: "No account, no telemetry. Boards are opened and checked locally.",
     sample: "Screenshots use the sample board only.",
   },
   home: {
     eyebrow: "Open source · CAM / DFM",
-    title: "The CAM/DFM workstation for PCB fabrication.",
+    title: "CAM/DFM workstation for PCB fabrication.",
     lede:
       "Import, inspect, check and panelize PCB fabrication data. For PCB designers and manufacturing engineers, on Linux and Windows.",
     heroEyebrow: "Open source · CAM / DFM",
-    heroTitle: "The CAM/DFM workstation for PCB fabrication.",
+    heroTitle: "CAM/DFM workstation for PCB fabrication.",
     heroLede:
       "Import, inspect, check and panelize PCB fabrication data. For PCB designers and manufacturing engineers, on Linux and Windows.",
     heroAlt:
@@ -166,6 +166,52 @@ export const en = {
       ],
     },
   },
+  v12: {
+    indexWorkspaces: ["CAM", "DFM", "PANEL", "STENCIL"],
+    workspaces: {
+      no: "01 / Workspaces",
+      title: "Four workspaces. The tools live on the ribbon.",
+      lede:
+        "CAM, DFM, Panel and Stencil are the four places a board stops being a drawing and becomes a fabrication document. Each workspace keeps its own tools and its own document.",
+      rows: [
+        { num: "01", title: "CAM", body: "Viewer, layers, apertures, selection, measure, editing, reports, import/export.", meta: "view / edit" },
+        { num: "02", title: "DFM", body: "Profiles, rules, findings, waivers, nets and connectivity.", meta: "check" },
+        { num: "03", title: "Panel", body: "Array, rails, V-cut, tabs, fiducials, vents and routing.", meta: "array" },
+        { num: "04", title: "Stencil", body: "Paste, expansion, thickness, recipes, frames, apertures and fiducials.", meta: "paste" },
+      ],
+      toolsNote:
+        "Ribbon: move, copy, mirror, trim, align, quick part, datum, measure, apertures, reports and more.",
+    },
+    gallery: {
+      no: "02 / Gallery",
+      title: "Captured from the running program.",
+      note:
+        "No mockups, no staged renders and no customer boards. The sample board is from KiCad demos; click any frame to enlarge it.",
+    },
+    help: {
+      no: "03 / In the app",
+      title: "F1 is the manual.",
+      lede:
+        "Sixteen topics, search and a separate EN/RU reading language. The shortcut reference is one key away.",
+      rows: [
+        { num: "F1", title: "Help & shortcuts", body: "Topics, walkthroughs, glossary and search." },
+        { num: "⇧F1", title: "Shortcut reference", body: "Every binding, straight from the table the program uses." },
+        { num: "EN", title: "Reading language", body: "The guide language can differ from the interface language." },
+        { num: "16", title: "Topics", body: "Window, layers, selection, editing, apertures, panels, stencil, DFM, reports, files, origins, preferences, keyboard, limits, troubleshooting." },
+      ],
+    },
+    distros: [
+      { no: "DEB", name: "Debian / Ubuntu", body: "Debian 12+, Ubuntu 24.04+ and derivatives. x86_64." },
+      { no: "RPM", name: "Fedora / RHEL / openSUSE", body: "Current Fedora, RHEL 9+ and openSUSE Leap / Tumbleweed. x86_64." },
+      { no: "AUR", name: "Arch Linux", body: "Arch and derivatives through the AUR package." },
+      { no: "APP", name: "AppImage", body: "One portable file for any modern x86_64 distribution." },
+      { no: "FLAT", name: "Flatpak", body: "Flatpak from Flathub; the sandbox uses the same Vulkan driver." },
+    ],
+    releaseNo: "04 / Release",
+    firstRelease: "First release · source now",
+    credit: "KiCad demos",
+  },
+
   features: {
     eyebrow: "Features",
     title: "The whole handoff, in one workspace.",
@@ -333,9 +379,10 @@ export const en = {
   download: {
     eyebrow: "Download",
     title: "Download Etcharion.",
-    lede: "Windows 10/11 x64. Linux builds from source.",
+    lede: "Windows 10/11 x64 and Linux. Linux packages follow the common distribution families; the current development build is 0.0.1223-dev.",
     versionLabel: "Development build",
     windows: {
+      eyebrow: "Windows",
       title: "Windows 10/11 x64",
       body:
         "The installer and the portable zip contain the same program, LICENSE and THIRD-PARTY.md. The installer is for the current user and creates Start Menu and Desktop shortcuts; the portable copy runs from any folder.",
@@ -359,6 +406,9 @@ export const en = {
     },
     linux: {
       title: "Linux",
+      distroTitle: "Packages by distribution family.",
+      distroBody:
+        "The same program, built from the same source. Distribution packages ship with the first release; AppImage and Flatpak cover the rest, and the source build works today.",
       body:
         "Build from source with the pinned Rust toolchain. The same source produces the Windows package.",
       buildLink: "Build from source on Linux",
@@ -410,7 +460,7 @@ export const en = {
       "The program ships its own reference: 16 topics, search and a separate EN/RU reading language. This page is the short path into it.",
     quick: {
       eyebrow: "Quick start",
-      title: "Quick start",
+      title: "Open, fit, inspect.",
       steps: [
         {
           title: "Open the data",
@@ -433,6 +483,9 @@ export const en = {
             "F1 opens Help & shortcuts. Shift+F1 opens the shortcut reference. The EN/RU chips change the reading language of the guide; the interface language stays as set in Preferences → Look.",
         },
       ],
+    },
+    workflows: {
+      title: "Three jobs, five steps or less.",
     },
     dfm: {
       title: "DFM in five steps",
@@ -467,7 +520,8 @@ export const en = {
         "The stencil is a copy. CAM and DFM keep editing the source; the stencil has its own edits, origin and undo stack.",
     },
     cli: {
-      title: "Command line",
+      eyebrow: "Command line",
+      title: "Headless, when you need it.",
       command: "Command",
       what: "What it does",
       body:
@@ -487,7 +541,8 @@ export const en = {
       ],
     },
     more: {
-      title: "Further reading",
+      eyebrow: "Further reading",
+      title: "Guides in the repository.",
       links: [
         ["README", "Requirements, build, run and the repository layout."],
         ["DFM guide (English)", "A practical guide to the checks and the profile fields."],
@@ -527,6 +582,7 @@ export const en = {
     siteLabel: "Site",
     programLabel: "Program",
     fullSummary: "GNU General Public License, version 3",
+    fullEyebrow: "License",
     fullTitle: "The full license",
     fullNote: "The authoritative text is reproduced below, unchanged.",
     trademarkTitle: "Name and logo",
@@ -537,13 +593,14 @@ export const en = {
     thirdPartyBody:
       "Bundled fonts, icons and the logo carry their own licenses and copyright. THIRD-PARTY.md lists every component and reproduces the non-GPL terms.",
     thirdPartyLink: "Read the third-party notices",
+    siteEyebrow: "This site",
     siteTitle: "About this site",
     siteBody:
       "The site is static: no cookies, no analytics, no account. The screenshots are live captures of the sample board. The site source is separate from the program source.",
     siteLink: "Site repository",
   },
   thirdParty: {
-    eyebrow: "Legal",
+    eyebrow: "Third party",
     title: "Third-party notices",
     lede:
       "Every bundled font, icon and logo with its license and copyright. The non-GPL terms are reproduced in full.",

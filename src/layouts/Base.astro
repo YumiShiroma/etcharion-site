@@ -2,8 +2,7 @@
 import type { Lang } from "../i18n";
 import { getCopy } from "../i18n";
 import { absolute, absoluteAsset, asset } from "../lib/paths";
-import SiteHeader from "../components/SiteHeader.astro";
-import SiteRail from "../components/SiteRail.astro";
+import TopBar from "../components/TopBar.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import ubuntuUrl from "../assets/fonts/Ubuntu-Light-subset.woff2?url";
 import hackUrl from "../assets/fonts/Hack-Regular-subset.woff2?url";
@@ -74,16 +73,12 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
   </head>
   <body>
     <a class="skip-link" href="#main">{t.common.skip}</a>
-    <div class="app-shell">
-      <SiteRail lang={lang} slug={slug} />
-      <div class="app-main">
-        <SiteHeader lang={lang} slug={slug} />
-        <main id="main">
-          <slot />
-        </main>
-        <SiteFooter lang={lang} />
-      </div>
-    </div>
+    <TopBar lang={lang} slug={slug} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+
     <script>
       const root = document.documentElement;
       const buttons = Array.from(
@@ -95,7 +90,7 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
       );
       const themeColours: Record<string, string> = {
         dark: "#070b10",
-        light: "#e3e9ea",
+        light: "#f2efe8",
       };
 
       function applyTheme(theme: string) {
@@ -149,7 +144,9 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
       }
 
       const revealItems = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-reveal]"),
+        document.querySelectorAll<HTMLElement>(
+          "[data-reveal], .section-head, .page-head, .page-body > *, .index > div, .tool-row, .gallery figure, .download-row, .legal",
+        ),
       );
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
@@ -158,6 +155,9 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
         revealItems.forEach((item) => item.classList.add("is-visible"));
       } else {
         root.classList.add("reveal-ready");
+        revealItems.forEach((item) => {
+          item.dataset.reveal = "";
+        });
         const revealObserver = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
@@ -166,12 +166,43 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
               revealObserver.unobserve(entry.target);
             }
           },
-          { rootMargin: "0px 0px -60px 0px", threshold: 0.08 },
+          { rootMargin: "0px 0px -40px 0px", threshold: 0 },
         );
         revealItems.forEach((item) => revealObserver.observe(item));
       }
 
-      const header = document.querySelector<HTMLElement>(".site-header");
+      const lightbox = document.querySelector<HTMLElement>(".lightbox");
+      const shots = Array.from(document.querySelectorAll<HTMLElement>("[data-lightbox]"));
+      if (lightbox && shots.length) {
+        const image = lightbox.querySelector<HTMLImageElement>("img");
+        const caption = lightbox.querySelector<HTMLElement>(".cap");
+        const close = () => {
+          lightbox.classList.remove("open");
+          image?.removeAttribute("src");
+          document.body.style.overflow = "";
+        };
+        for (const shot of shots) {
+          shot.addEventListener("click", (event) => {
+            event.preventDefault();
+            if (image) {
+              image.src = shot.dataset.full ?? shot.getAttribute("href") ?? "";
+              image.alt = shot.dataset.caption ?? "";
+            }
+            if (caption) caption.textContent = shot.dataset.caption ?? "";
+            lightbox.classList.add("open");
+            document.body.style.overflow = "hidden";
+          });
+        }
+        lightbox.addEventListener("click", (event) => {
+          const target = event.target as HTMLElement;
+          if (target === lightbox || target.classList.contains("close")) close();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") close();
+        });
+      }
+
+      const header = document.querySelector<HTMLElement>(".top");
       const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
       if (header && toggle) {
         const headerEl = header;
@@ -191,7 +222,7 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
         toggleEl.addEventListener("click", () => {
           setMenu(headerEl.dataset.menu !== "open");
         });
-        headerEl.querySelectorAll(".site-nav a").forEach((link) => {
+        headerEl.querySelectorAll(".top-nav a").forEach((link) => {
           link.addEventListener("click", () => setMenu(false));
         });
         document.addEventListener("keydown", (event) => {
