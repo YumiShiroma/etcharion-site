@@ -11,7 +11,8 @@ English and Russian.
 languages need a shared layout and a data layer, while the output still has to
 be plain HTML/CSS for GitHub Pages. Astro gives that
 without shipping a client framework; the only JavaScript is the theme switch,
-the mobile menu and the OS label on the download button.
+the mobile menu, the OS label on the download button and a small
+IntersectionObserver for scroll reveals.
 
 ## Commands
 
@@ -78,11 +79,14 @@ dock, a workspace column on the right, near-black canvas, 1 px rules, 4 px
 corners, a single amber accent, Ubuntu Light for text and Hack for numbers and
 keys. The main surfaces are panel cards with a mono header strip; the landing
 page pairs the canvas card with a small status inspector for version, license
-and platforms. There are no stock illustrations or soft marketing shadows. Below
-1000 px the rail becomes the compact top bar. The landing page is product-first: one board crop, four jobs, eight feature
-cards, eight screenshots, a download call to action and an open-source strip. Build and release internals stay out of the
-product pages; the Linux source commands are inside a collapsed block on the
-Download page and the command line is collapsed on Docs.
+and platforms, and adds format tags and a canvas HUD. Motion is limited to a
+scanning highlight, hover lifts and staggered reveals; there are no stock
+illustrations or soft marketing shadows. Below 1000 px the rail becomes the
+compact top bar. The landing is product-first: one board crop, four jobs, eight
+feature cards, eight screenshots, a download call to action and an open-source
+strip. Build and release internals stay out of the product pages; the Linux
+source commands are inside a collapsed block on Download and the command line
+is collapsed on Docs.
 
 ## Content rules
 
@@ -156,7 +160,7 @@ public/              fonts, images, logo, favicon, og.jpg
   keyboard-operable mobile menu (`Escape` closes it) and `aria-current` on the
   active navigation item.
 - Images carry descriptive `alt` text; decorative marks use `alt=""`.
-- Motion is not required; `prefers-reduced-motion` turns off smooth scrolling
-  and transitions.
+- Motion is not required; `prefers-reduced-motion` turns off smooth scrolling,
+  transitions and the reveal observer, and leaves every section visible.
 - `npm run check:contrast` covers the text pairs actually used; the palette
   values themselves are unchanged from `crates/ui/src/theme.rs`.

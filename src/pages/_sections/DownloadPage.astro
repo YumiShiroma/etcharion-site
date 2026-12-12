@@ -15,7 +15,7 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
 ---
 
 <Base lang={lang} slug="download" title={t.meta.download.title} description={t.meta.download.description}>
-  <div class="container page-head">
+  <div class="container page-head" data-reveal>
     <p class="eyebrow">{t.download.eyebrow}</p>
     <h1>{t.download.title}</h1>
     <p class="lede">{t.download.lede}</p>
@@ -29,7 +29,7 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
   <section class="section-tight">
     <div class="container">
       <div class="download-options">
-        <article class="download-card">
+        <article class="download-card" data-reveal>
           <span class="mono-label">{t.download.windows.installer}</span>
           <p class="mono artifact">{setup}</p>
           <p class="muted small">{t.download.windows.installerNote}</p>
@@ -38,7 +38,7 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
           </a>
         </article>
 
-        <article class="download-card">
+        <article class="download-card" data-reveal>
           <span class="mono-label">{t.download.windows.portable}</span>
           <p class="mono artifact">{portable}</p>
           <p class="muted small">{t.download.windows.portableNote}</p>
@@ -52,7 +52,7 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
   </section>
 
   <section class="section-tight">
-    <div class="container split">
+    <div class="container split" data-reveal>
       <div>
         <h2>{t.download.windows.title}</h2>
         <ul class="bullets mt-2">
@@ -67,7 +67,7 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
   </section>
 
   <section class="container">
-    <details class="details" id="linux-build">
+    <details class="details" id="linux-build" data-reveal>
       <summary>{t.download.linux.buildLink}</summary>
       <div class="details-body">
         <ul class="bullets">
@@ -84,7 +84,7 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
   </section>
 
   <section class="section-tight">
-    <div class="container split">
+    <div class="container split" data-reveal>
       <div>
         <h2>{t.download.after.title}</h2>
         <ol class="steps mt-2">

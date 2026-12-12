@@ -714,6 +714,24 @@ th {
   margin-top: 1.2rem;
 }
 
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 1.1rem;
+}
+
+.hero-tags span {
+  padding: 0.16rem 0.42rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--field);
+  color: var(--text-2);
+  font-family: "Hack", monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+}
+
 .hero-side {
   display: flex;
   justify-content: flex-end;
@@ -775,7 +793,51 @@ th {
 }
 
 .hero-figure {
+  position: relative;
   margin: 0;
+}
+
+.hero-figure picture {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.hero-figure picture::after {
+  position: absolute;
+  top: -30%;
+  right: 0;
+  left: 0;
+  height: 30%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(251, 191, 36, 0.16),
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+  animation: canvas-scan 9s linear infinite;
+}
+
+.canvas-hud {
+  position: absolute;
+  z-index: 2;
+  bottom: 3.7rem;
+  left: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  background: rgba(7, 11, 16, 0.78);
+  color: #e9eef6;
+  font-family: "Hack", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  backdrop-filter: blur(5px);
 }
 
 .hero-figure figcaption {
@@ -789,10 +851,12 @@ th {
 }
 
 .hero-figure figcaption::before {
-  width: 0.9rem;
-  height: 1px;
-  background: var(--accent);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
   content: "";
+  animation: live-pulse 2.4s ease-out infinite;
 }
 
 /* Section headings */
@@ -1636,6 +1700,77 @@ th {
 
 /* Utility */
 
+/* Motion */
+
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.job,
+.download-card,
+.figure,
+.btn .arrow,
+.rail-nav a,
+.site-nav a,
+.lang-switch a,
+.theme-switch button {
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.job:hover,
+.download-card:hover,
+.figure:hover {
+  border-color: var(--text-3);
+  transform: translateY(-2px);
+}
+
+.btn:hover .arrow {
+  transform: translateX(2px);
+}
+
+@keyframes canvas-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(430%);
+    opacity: 0;
+  }
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(72, 213, 151, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(72, 213, 151, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(72, 213, 151, 0);
+  }
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -1926,6 +2061,19 @@ th {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  html.reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-figure picture::after {
+    display: none;
+  }
+
+  .hero-figure figcaption::before {
+    animation: none;
   }
 
   *,

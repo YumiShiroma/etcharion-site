@@ -30,12 +30,15 @@ const featureIds = [
   <section class="hero">
     <div class="container">
       <div class="hero-head">
-        <div>
+        <div data-reveal>
           <p class="eyebrow">{t.home.heroEyebrow}</p>
           <h1>{t.home.heroTitle}</h1>
           <p class="lede">{t.home.heroLede}</p>
+          <div class="hero-tags">
+            {t.home.heroTags.map((tag) => <span>{tag}</span>)}
+          </div>
         </div>
-        <div class="hero-side">
+        <div class="hero-side" data-reveal style="--reveal-delay: 120ms">
           <div class="btn-row">
             <a
               class="btn btn-primary"
@@ -58,7 +61,7 @@ const featureIds = [
       </div>
 
       <div class="workspace">
-        <figure class="figure hero-figure" data-label={`CAM · ${project.sampleBoard}`}>
+        <figure class="figure hero-figure" data-reveal style="--reveal-delay: 180ms" data-label={`CAM · ${project.sampleBoard}`}>
           <Picture
             file="hero-board"
             alt={t.home.heroAlt}
@@ -67,21 +70,25 @@ const featureIds = [
             loading="eager"
             sizes="(max-width: 1000px) 100vw, 62vw"
           />
+          <div class="canvas-hud">
+            <span>{t.home.canvasLayers}</span>
+            <span>61.200 × 64.200 mm</span>
+          </div>
           <figcaption>{t.home.heroCaption}</figcaption>
         </figure>
 
         <aside class="status-stack" aria-label={t.home.workEyebrow}>
-          <div class="status-card">
+          <div class="status-card" data-reveal style="--reveal-delay: 220ms">
             <span class="mono-label">{t.common.version}</span>
             <strong class="value mono">{project.version}</strong>
             <span class="status-note">{t.home.versionPrefix}</span>
           </div>
-          <div class="status-card">
+          <div class="status-card" data-reveal style="--reveal-delay: 280ms">
             <span class="mono-label">{t.home.openLicense}</span>
             <strong class="value mono">{project.license}</strong>
             <span class="status-note">{t.home.openEyebrow}</span>
           </div>
-          <div class="status-card">
+          <div class="status-card" data-reveal style="--reveal-delay: 340ms">
             <span class="mono-label">{t.home.platforms}</span>
             <strong class="value">Linux · Windows</strong>
             <span class="status-note">10/11 x64</span>
@@ -93,7 +100,7 @@ const featureIds = [
 
   <section class="section">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <p class="eyebrow">{t.home.workEyebrow}</p>
           <h2>{t.home.workTitle}</h2>
@@ -104,7 +111,12 @@ const featureIds = [
       <div class="jobs">
         {
           t.home.scenarios.items.map((item, index) => (
-            <a class="job" href={scenarioLinks[index]}>
+            <a
+              class="job"
+              href={scenarioLinks[index]}
+              data-reveal
+              style={`--reveal-delay: ${index * 45}ms`}
+            >
               <span class="num">{item.num}</span>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
@@ -117,7 +129,7 @@ const featureIds = [
 
   <section class="section" id="features">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <p class="eyebrow">{t.features.eyebrow}</p>
           <h2>{t.features.title}</h2>
@@ -130,7 +142,12 @@ const featureIds = [
           featureIds.map((id, index) => {
             const item = t.features.items[id];
             return (
-              <article class="summary-card" id={id}>
+              <article
+                class="summary-card"
+                id={id}
+                data-reveal
+                style={`--reveal-delay: ${index * 35}ms`}
+              >
                 <span class="summary-head">
                   <span class="num">{String(index + 1).padStart(2, "0")}</span>
                   {item.title}
@@ -146,7 +163,7 @@ const featureIds = [
 
   <section class="section" id="screenshots">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <p class="eyebrow">{t.screenshotsPage.eyebrow}</p>
           <h2>{t.screenshotsPage.title}</h2>
@@ -156,10 +173,15 @@ const featureIds = [
 
       <div class="grid grid-2 gallery">
         {
-          screenshots.map((shot) => {
+          screenshots.map((shot, index) => {
             const item = t.screenshotsPage.items[shot.id];
             return (
-              <figure class="figure" data-label={item.caption}>
+              <figure
+                class="figure"
+                data-label={item.caption}
+                data-reveal
+                style={`--reveal-delay: ${index * 35}ms`}
+              >
                 <a
                   class="figure-link"
                   href={asset(`images/${shot.file}-1600.webp`)}
@@ -186,7 +208,7 @@ const featureIds = [
 
   <section class="section" id="download">
     <div class="container">
-      <div class="cta-panel">
+      <div class="cta-panel" data-reveal>
         <div>
           <p class="eyebrow">{t.download.eyebrow}</p>
           <h2>{t.download.title}</h2>
@@ -204,7 +226,7 @@ const featureIds = [
   </section>
 
   <section class="section">
-    <div class="container split">
+    <div class="container split" data-reveal>
       <div>
         <p class="eyebrow">{t.home.openEyebrow}</p>
         <h2>{t.home.openTitle}</h2>

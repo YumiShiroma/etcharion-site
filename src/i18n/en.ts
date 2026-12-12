@@ -102,6 +102,16 @@ export const en = {
     heroAlt:
       "The sample PCB on the canvas: copper, silkscreen and the board outline on a dark grid.",
     heroCaption: "sample_pcb_for_figcraft · 15 layers",
+    canvasLayers: "15 layers",
+    heroTags: [
+      "Gerber X2",
+      "Excellon",
+      "ODB++",
+      "IPC-2581",
+      "DFM",
+      "Panels",
+      "Stencil",
+    ],
     workEyebrow: "Workflow",
     workTitle: "One workspace, four jobs.",
     workLede:

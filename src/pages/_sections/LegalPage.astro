@@ -24,14 +24,14 @@ const html = marked.parse(source) as string;
   title={t.meta.license.title}
   description={t.meta.license.description}
 >
-  <div class="container page-head">
+  <div class="container page-head" data-reveal>
     <p class="eyebrow">{t.legal.eyebrow}</p>
     <h1>{t.legal.title}</h1>
     <p class="lede">{t.legal.lede}</p>
   </div>
 
   <section class="section-tight">
-    <div class="container split">
+    <div class="container split" data-reveal>
       <div>
         <h2>{t.license.summaryTitle}</h2>
         <ul class="bullets mt-2">
@@ -59,7 +59,7 @@ const html = marked.parse(source) as string;
     </div>
   </section>
 
-  <section class="section-tight">
+  <section class="section-tight" data-reveal>
     <div class="container">
       <h2>{t.license.fullTitle}</h2>
       <p class="muted mt-1">{t.license.fullNote}</p>
@@ -70,7 +70,7 @@ const html = marked.parse(source) as string;
     </div>
   </section>
 
-  <section class="section-tight" id="third-party">
+  <section class="section-tight" id="third-party" data-reveal>
     <div class="container">
       <div class="legal-notices">
         <h2>{t.thirdParty.title}</h2>
@@ -85,7 +85,7 @@ const html = marked.parse(source) as string;
   </section>
 
   <section class="section-tight">
-    <div class="container split">
+    <div class="container split" data-reveal>
       <div>
         <h2>{t.license.siteTitle}</h2>
         <p class="lede mt-1">{t.license.siteBody}</p>

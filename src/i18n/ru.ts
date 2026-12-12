@@ -104,6 +104,16 @@ export const ru: Copy = {
     heroAlt:
       "Тестовая плата на рабочем поле: медные слои, шелкография и контур платы на тёмной сетке.",
     heroCaption: "sample_pcb_for_figcraft · 15 слоёв",
+    canvasLayers: "15 слоёв",
+    heroTags: [
+      "Gerber X2",
+      "Excellon",
+      "ODB++",
+      "IPC-2581",
+      "DFM",
+      "Панели",
+      "Трафарет",
+    ],
     workEyebrow: "Процесс",
     workTitle: "Одно рабочее пространство, четыре задачи.",
     workLede:
