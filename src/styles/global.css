@@ -695,7 +695,7 @@ th {
 /* Hero */
 
 .hero {
-  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(3rem, 5vw, 4.5rem);
+  padding-block: clamp(2.8rem, 5vw, 4.5rem) clamp(2.5rem, 4vw, 3.5rem);
 }
 
 .hero-head {
@@ -800,7 +800,18 @@ th {
 .hero-figure picture {
   position: relative;
   display: block;
+  background-color: #070b10;
+  background-image:
+    linear-gradient(rgba(233, 238, 246, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 238, 246, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
   overflow: hidden;
+}
+
+.figure.hero-figure img {
+  height: clamp(280px, 42vh, 430px);
+  background: #070b10;
+  object-fit: contain;
 }
 
 .hero-figure picture::after {

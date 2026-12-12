@@ -84,9 +84,10 @@ scanning highlight, hover lifts and staggered reveals; there are no stock
 illustrations or soft marketing shadows. Below 1000 px the rail becomes the
 compact top bar. The landing is product-first: one board crop, four jobs, eight
 feature cards, eight screenshots, a download call to action and an open-source
-strip. Build and release internals stay out of the product pages; the Linux
-source commands are inside a collapsed block on Download and the command line
-is collapsed on Docs.
+strip. The hero image is capped at 42 vh and letterboxes on a dark grid, so the
+whole first block fits a 1440 × 950 viewport. Build and release internals stay
+out of the product pages; the Linux source commands are inside a collapsed block
+on Download and the command line is collapsed on Docs.
 
 ## Content rules
 
