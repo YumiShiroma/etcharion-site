@@ -891,6 +891,10 @@ html.reveal-ready [data-reveal].is-visible {
   border-bottom: 1px solid var(--line);
 }
 
+.legal > * {
+  min-width: 0;
+}
+
 .legal h2 {
   font-size: clamp(1.6rem, 3vw, 2.4rem);
 }
@@ -947,6 +951,47 @@ details[open] summary::before {
   font-size: 0.7rem;
   white-space: pre-wrap;
   overflow: auto;
+}
+
+.license-details {
+  grid-column: 1 / -1;
+  width: min(100%, 48rem);
+  margin: 1.4rem auto 0;
+  border-bottom: 0;
+}
+
+.license-details summary {
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.license-text {
+  margin: 1.8rem 0 2rem;
+  color: var(--muted);
+  font-family: "Ubuntu", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(1rem, 0.25vw + 0.94rem, 1.1rem);
+  line-height: 1.8;
+}
+
+.license-text p {
+  margin: 1.1rem 0 0;
+}
+
+.license-text h3 {
+  margin: 2.2rem 0 0;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.license-text .license-title {
+  margin-top: 0;
+  color: var(--text);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
 }
 
 footer {
@@ -1375,10 +1420,41 @@ pre {
   white-space: nowrap;
 }
 
+
 .legal-doc {
+  min-width: 0;
   color: var(--muted);
   font-size: 0.86rem;
   line-height: 1.65;
+}
+
+.legal-intro {
+  overflow-x: auto;
+}
+
+.legal-doc p,
+.legal-doc li {
+  max-width: none;
+}
+
+.legal-entry {
+  margin-bottom: 2.4rem;
+}
+
+.legal-entry h2 {
+  break-after: avoid;
+}
+
+.legal-entry h2:first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 1000px) {
+  .legal-entries {
+    columns: 2;
+    column-gap: 3rem;
+    column-rule: 1px solid var(--line);
+  }
 }
 
 .legal-doc h2,

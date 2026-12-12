@@ -15,7 +15,20 @@ const { lang } = Astro.props;
 const t = getCopy(lang);
 const body = notices.replace(/^# Third-party notices\s*\n+/, "");
 const source = body.replaceAll("](LICENSE)", `](${project.repo}/blob/master/LICENSE)`);
-const html = marked.parse(source) as string;
+const [noticeIntro, ...noticeSections] = source.split(/\n(?=## )/);
+const noticeIntroHtml = marked.parse(noticeIntro) as string;
+const noticeSectionsHtml = noticeSections.map((section) => marked.parse(section) as string);
+
+const licenseRaw = licenseText.replace(/\r\n/g, "\n").split(/\n{2,}/).map((block) => block.trim()).filter(Boolean);
+const [licenseTitle, ...licenseVersionLines] = licenseRaw[0].split("\n").map((line) => line.trim());
+const licenseVersion = licenseVersionLines.join(" ");
+const licenseBlocks = licenseRaw.slice(1).map((block) => {
+  const text = block.split("\n").map((line) => line.trim()).join(" ").replace(/\s+/g, " ").trim();
+  const heading =
+    /^(Preamble|TERMS AND CONDITIONS|END OF TERMS AND CONDITIONS|How to Apply These Terms to Your New Programs)$/.test(text) ||
+    (/^\d{1,2}\.\s+[A-Z]/.test(text) && text.length < 80);
+  return { text, heading };
+});
 ---
 
 <Base
@@ -56,11 +69,18 @@ const html = marked.parse(source) as string;
       <div>
         <h2>{t.license.fullTitle}</h2>
         <p>{t.license.fullNote}</p>
-        <details style="margin-top:1rem">
-          <summary>{t.license.fullSummary}</summary>
-          <pre>{licenseText}</pre>
-        </details>
       </div>
+      <details class="license-details">
+        <summary>{t.license.fullSummary}</summary>
+        <div class="license-text">
+          <p class="license-title">{licenseTitle}<br />{licenseVersion}</p>
+          {
+            licenseBlocks.map((block) =>
+              block.heading ? <h3>{block.text}</h3> : <p>{block.text}</p>,
+            )
+          }
+        </div>
+      </details>
     </div>
   </section>
 
@@ -73,7 +93,16 @@ const html = marked.parse(source) as string;
         <p class="mono-line">{t.thirdParty.note}</p>
         <details style="margin-top:1rem">
           <summary>{t.thirdParty.title}</summary>
-          <div class="legal-doc" set:html={html} />
+          <div class="legal-doc">
+            <div class="legal-intro" set:html={noticeIntroHtml} />
+            <div class="legal-entries">
+              {
+                noticeSectionsHtml.map((section) => (
+                  <div class="legal-entry" set:html={section} />
+                ))
+              }
+            </div>
+          </div>
         </details>
       </div>
     </div>

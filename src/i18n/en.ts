@@ -584,7 +584,7 @@ export const en = {
     fullSummary: "GNU General Public License, version 3",
     fullEyebrow: "License",
     fullTitle: "The full license",
-    fullNote: "The authoritative text is reproduced below, unchanged.",
+    fullNote: "The authoritative text is reproduced in full; only the line wrapping follows this page.",
     trademarkTitle: "Name and logo",
     trademarkBody:
       "The copyright license does not grant the trademark right to use the Etcharion name or logo as a badge of origin. Forks are welcome, but they must rename the product, replace the logo and application icon, and change the application identifier. The full policy is in TRADEMARK.md.",
