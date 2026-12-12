@@ -1439,6 +1439,7 @@ pre {
 
 .legal-entry {
   margin-bottom: 2.4rem;
+  break-inside: avoid;
 }
 
 .legal-entry h2 {
