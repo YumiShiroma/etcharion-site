@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>05 — Console</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      :root {
+        --bg: #060809;
+        --panel: #0b0f12;
+        --line: #222b31;
+        --text: #dce7ea;
+        --muted: #93a5ac;
+        --faint: #60747c;
+        --accent: #ffc83a;
+        --accent-ink: #081012;
+        --ok: #49d49a;
+      }
+      body {
+        font-family: "Hack", monospace;
+        font-size: 13px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Ubuntu", sans-serif;
+      }
+      .cmdbar {
+        border-bottom: 1px solid var(--line);
+        background: #080c0e;
+      }
+      .cmdbar .container {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-height: 46px;
+        width: min(100% - 2rem, 1280px);
+      }
+      .cmdbar .path {
+        color: var(--faint);
+        font-size: 0.68rem;
+      }
+      .cmdbar .path b {
+        color: var(--accent);
+        font-weight: 400;
+      }
+      .cmdbar nav {
+        display: flex;
+        gap: 0.2rem;
+        margin-left: auto;
+      }
+      .cmdbar nav a {
+        padding: 0.25rem 0.55rem;
+        color: var(--muted);
+        font-size: 0.66rem;
+        text-decoration: none;
+      }
+      .cmdbar nav a.active {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      .hero {
+        padding: 3rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 2rem;
+        align-items: center;
+      }
+      h1 {
+        max-width: 15ch;
+        margin: 0.8rem 0 1rem;
+        font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+        letter-spacing: -0.03em;
+      }
+      .output {
+        color: var(--muted);
+        font-size: 0.74rem;
+        line-height: 1.8;
+      }
+      .output .prompt {
+        color: var(--faint);
+      }
+      .output .ok {
+        color: var(--ok);
+      }
+      .output .accent {
+        color: var(--accent);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.4rem;
+      }
+      .btn {
+        border-radius: 0;
+        font-family: "Hack", monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .window {
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .window-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.6rem;
+        border-bottom: 1px solid var(--line);
+        background: #0e1418;
+        color: var(--faint);
+        font-size: 0.62rem;
+      }
+      .dots {
+        display: flex;
+        gap: 4px;
+        margin-right: 0.5rem;
+      }
+      .dots i {
+        display: block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #3a474e;
+      }
+      .dots i:first-child {
+        background: #a84806;
+      }
+      .window img {
+        width: 100%;
+        max-height: 56vh;
+        object-fit: contain;
+        background: #060809;
+      }
+      .window-foot {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.45rem 0.6rem;
+        border-top: 1px solid var(--line);
+        color: var(--faint);
+        font-size: 0.6rem;
+      }
+      .section {
+        padding: 2.6rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .section-title {
+        display: flex;
+        gap: 0.6rem;
+        align-items: baseline;
+        margin-bottom: 1.2rem;
+        color: var(--faint);
+        font-size: 0.68rem;
+      }
+      .section-title b {
+        color: var(--accent);
+        font-weight: 400;
+      }
+      .section-title span {
+        color: var(--text);
+        font-family: "Ubuntu", sans-serif;
+        font-size: 1.2rem;
+      }
+      .rows {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 2.5rem;
+        border-top: 1px solid var(--line);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 2.6rem 1fr;
+        gap: 0.6rem;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.72rem;
+      }
+      .row .idx {
+        color: var(--faint);
+      }
+      .row b {
+        color: var(--text);
+        font-weight: 400;
+      }
+      .row span {
+        color: var(--muted);
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+      .gallery .window img {
+        max-height: 160px;
+        object-fit: cover;
+      }
+      .gallery .window-foot {
+        font-size: 0.56rem;
+      }
+      .download {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid var(--accent);
+        padding: 1.4rem;
+        background: rgba(255, 200, 58, 0.04);
+      }
+      .download h2 {
+        margin-top: 0.3rem;
+        font-size: 1.6rem;
+      }
+      .download p {
+        margin-top: 0.3rem;
+        color: var(--muted);
+        font-size: 0.7rem;
+      }
+      footer {
+        color: var(--faint);
+        font-size: 0.6rem;
+      }
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        padding: 1rem 0;
+      }
+      .foot a {
+        color: var(--muted);
+      }
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .cmdbar nav {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .container {
+          width: min(100% - 1.5rem, 1280px);
+        }
+        .rows,
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="cmdbar">
+      <div class="container">
+        <a class="wordmark" href="#" aria-label="Etcharion"><img src="../public/logo/etcharion-wordmark.svg" alt="Etcharion" /><span class="visually-hidden">Etcharion</span></a>
+        <span class="path">~/projects/<b>sample_pcb_for_figcraft</b></span>
+        <nav aria-label="Primary">
+          <a class="active" href="#">home</a>
+          <a href="#features">features</a>
+          <a href="#gallery">gallery</a>
+          <a href="#download">download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">$ etcharion —version</p>
+            <h1>The CAM/DFM workstation for PCB fabrication.</h1>
+            <div class="output">
+              <div><span class="prompt">$</span> etcharion view sample_pcb_for_figcraft</div>
+              <div><span class="ok">15 layers</span> · 61.200 × 64.200 mm · <span class="accent">0.0.1223-dev</span></div>
+              <div><span class="prompt">#</span> import Gerber · Excellon · ODB++ · IPC-2581</div>
+              <div><span class="prompt">#</span> DFM · panel · stencil · reports · apertures</div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="#download">Download for Windows</a>
+              <a class="btn" href="#features">features --list</a>
+            </div>
+          </div>
+          <div class="window">
+            <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span><span>etcharion — CAM — sample_pcb_for_figcraft</span></div>
+            <img src="../public/images/hero-board-1600.webp" alt="Sample PCB on the canvas" />
+            <div class="window-foot"><span>● live capture</span><span>61.200 × 64.200 mm</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-title"><b>$</b><span>features --list</span><span>8 modules</span></div>
+          <div class="rows">
+            <div class="row"><span class="idx">01</span><div><b>Viewer and layers</b><br /><span>Gerber, Excellon, ODB++ and IPC-2581 in one stack.</span></div></div>
+            <div class="row"><span class="idx">02</span><div><b>DFM and profiles</b><br /><span>Checks against a fabricator capability table.</span></div></div>
+            <div class="row"><span class="idx">03</span><div><b>Reports</b><br /><span>D-codes, BOM, netlist, centroids and NC tools.</span></div></div>
+            <div class="row"><span class="idx">04</span><div><b>Panels</b><br /><span>Array, rails, V-cut or tabs, fiducials.</span></div></div>
+            <div class="row"><span class="idx">05</span><div><b>Stencil</b><br /><span>Paste, expansion, frames and aperture overrides.</span></div></div>
+            <div class="row"><span class="idx">06</span><div><b>Apertures</b><br /><span>Library and editor, from shapes or Gerber.</span></div></div>
+            <div class="row"><span class="idx">07</span><div><b>Import and export</b><br /><span>Gerber X2, ODB++, IPC-2581, NC Drill, DXF.</span></div></div>
+            <div class="row"><span class="idx">08</span><div><b>Help</b><br /><span>16 topics, search and a shortcut reference.</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="gallery">
+        <div class="container">
+          <div class="section-title"><b>$</b><span>screenshots --sample</span><span>4 frames</span></div>
+          <div class="gallery">
+            <div class="window"><div class="window-bar"><span class="dots"><i></i><i></i><i></i></span><span>CAM</span></div><img src="../public/images/cam-overview-1600.webp" alt="CAM view" /><div class="window-foot"><span>CAM view</span><span>15 layers</span></div></div>
+            <div class="window"><div class="window-bar"><span class="dots"><i></i><i></i><i></i></span><span>DFM</span></div><img src="../public/images/dfm-report-1600.webp" alt="DFM report" /><div class="window-foot"><span>DFM report</span><span>checklist</span></div></div>
+            <div class="window"><div class="window-bar"><span class="dots"><i></i><i></i><i></i></span><span>PANEL</span></div><img src="../public/images/panel-2x2-1600.webp" alt="Panel" /><div class="window-foot"><span>Panel</span><span>2 × 2</span></div></div>
+            <div class="window"><div class="window-bar"><span class="dots"><i></i><i></i><i></i></span><span>STENCIL</span></div><img src="../public/images/stencil-1600.webp" alt="Stencil" /><div class="window-foot"><span>Stencil</span><span>paste</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="download">
+        <div class="container">
+          <div class="download">
+            <div>
+              <p class="eyebrow">$ download</p>
+              <h2>Download Etcharion</h2>
+              <p>Windows 10/11 x64 · Linux from source · 0.0.1223-dev · GPL-3.0-or-later</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="#">download --windows</a>
+              <a class="btn" href="#">docs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container foot">
+        <span>© 2026 Etcharion contributors · GPL-3.0-or-later</span>
+        <span><a href="#">source</a> / <a href="#">issues</a> / <a href="#">legal</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

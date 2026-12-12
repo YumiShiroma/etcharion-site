@@ -14,6 +14,19 @@ without shipping a client framework; the only JavaScript is the theme switch,
 the mobile menu, the OS label on the download button and a small
 IntersectionObserver for scroll reveals.
 
+## Mockups
+
+Ten design directions for the landing live in `mockups/`. They are outside the
+Astro build and are served separately:
+
+```bash
+python3 -m http.server 4400
+# http://127.0.0.1:4400/mockups/
+```
+
+The chosen direction is folded into `src/`; the other nine and the `mockups/`
+folder are then deleted.
+
 ## Commands
 
 Node 22 or newer; the lockfile is committed.

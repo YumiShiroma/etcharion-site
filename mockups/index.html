@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Etcharion — 10 design directions</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      :root {
+        --bg: #070b10;
+        --panel: #11171f;
+        --line: #2a3039;
+        --text: #e9eef6;
+        --muted: #aab6c6;
+        --faint: #758294;
+        --accent: #fbbf24;
+        --accent-ink: #10161d;
+      }
+      body {
+        background:
+          radial-gradient(ellipse at 80% 0%, rgba(251, 191, 36, 0.08), transparent 45%),
+          var(--bg);
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-height: 68px;
+      }
+      .top .stage {
+        margin-left: auto;
+        color: var(--faint);
+        font-family: "Hack", monospace;
+        font-size: 0.64rem;
+      }
+      .hero {
+        padding: 4rem 0 2rem;
+      }
+      h1 {
+        max-width: 20ch;
+        margin-top: 0.8rem;
+        font-size: clamp(2.2rem, 4vw, 3.4rem);
+      }
+      .hero p {
+        max-width: 62ch;
+        margin-top: 1rem;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2rem;
+        padding-bottom: 4rem;
+      }
+      .card {
+        display: block;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--panel);
+        color: inherit;
+        text-decoration: none;
+        overflow: hidden;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+      .card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .card img {
+        width: 100%;
+        border-bottom: 1px solid var(--line);
+        background: #070b10;
+      }
+      .card-body {
+        display: grid;
+        grid-template-columns: 2.4rem 1fr;
+        gap: 0.8rem;
+        padding: 0.9rem 1rem 1rem;
+      }
+      .card-body .num {
+        color: var(--accent);
+        font-family: "Hack", monospace;
+        font-size: 0.66rem;
+      }
+      .card-body h2 {
+        margin: 0;
+        font-size: 1.15rem;
+        letter-spacing: -0.01em;
+      }
+      .card-body p {
+        margin-top: 0.3rem;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      .note {
+        margin-bottom: 2rem;
+        padding: 0.9rem 1rem;
+        border-left: 2px solid var(--accent);
+        background: rgba(251, 191, 36, 0.06);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 1.2rem 0;
+        color: var(--faint);
+        font-family: "Hack", monospace;
+        font-size: 0.62rem;
+      }
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .container {
+          width: min(100% - 1.5rem, 1200px);
+        }
+        .top .stage {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container top">
+        <a class="wordmark" href="#" aria-label="Etcharion"><img src="../public/logo/etcharion-wordmark.svg" alt="Etcharion" /></a>
+        <span class="stage">10 directions · 2026-12-12</span>
+      </div>
+    </header>
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">Design review</p>
+        <h1>10 directions for the Etcharion landing.</h1>
+        <p>Open a card, live with it for a minute, then tell me the number. The chosen direction gets the full site — landing, download, docs and legal — and the other nine are deleted.</p>
+        <p class="note">All variants use the same content and the same live screenshots of the sample board. Links are inert in the mockups.</p>
+      </section>
+      <div class="container grid">
+        <a class="card" href="v01.html">
+          <img src="previews/v01.webp" alt="Workspace rail mockup" />
+          <div class="card-body"><span class="num">01</span><div><h2>Workspace rail</h2><p>Left rail, canvas card and a status inspector. The closest to the current app shell.</p></div></div>
+        </a>
+        <a class="card" href="v02.html">
+          <img src="previews/v02.webp" alt="Editorial light mockup" />
+          <div class="card-body"><span class="num">02</span><div><h2>Editorial light</h2><p>Warm paper, large type, thin rules and a full-width board. No panels except screenshots.</p></div></div>
+        </a>
+        <a class="card" href="v03.html">
+          <img src="previews/v03.webp" alt="Split canvas mockup" />
+          <div class="card-body"><span class="num">03</span><div><h2>Split canvas</h2><p>Text on the left, board bleeding to the right edge, capability strip under the fold.</p></div></div>
+        </a>
+        <a class="card" href="v04.html">
+          <img src="previews/v04.webp" alt="Blueprint mockup" />
+          <div class="card-body"><span class="num">04</span><div><h2>Blueprint</h2><p>Drafting-sheet grid, dashed frames, module table and dimension marks around the board.</p></div></div>
+        </a>
+        <a class="card" href="v05.html">
+          <img src="previews/v05.webp" alt="Console mockup" />
+          <div class="card-body"><span class="num">05</span><div><h2>Console</h2><p>Command bar, terminal windows, mono copy and a file-path identity.</p></div></div>
+        </a>
+        <a class="card" href="v06.html">
+          <img src="previews/v06.webp" alt="Gallery first mockup" />
+          <div class="card-body"><span class="num">06</span><div><h2>Gallery first</h2><p>The board is the hero background; text sits low, screenshots become a filmstrip.</p></div></div>
+        </a>
+        <a class="card" href="v07.html">
+          <img src="previews/v07.webp" alt="Product cards mockup" />
+          <div class="card-body"><span class="num">07</span><div><h2>Product cards</h2><p>Light, centered, browser-framed screenshot and a 3 × 2 feature grid.</p></div></div>
+        </a>
+        <a class="card" href="v08.html">
+          <img src="previews/v08.webp" alt="Magazine mockup" />
+          <div class="card-body"><span class="num">08</span><div><h2>Magazine</h2><p>Warm paper, huge masthead, folio numbers, columns and plate captions.</p></div></div>
+        </a>
+        <a class="card" href="v09.html">
+          <img src="previews/v09.webp" alt="Minimal white mockup" />
+          <div class="card-body"><span class="num">09</span><div><h2>Minimal white</h2><p>Pure white, black type, no cards, very large negative space.</p></div></div>
+        </a>
+        <a class="card" href="v10.html">
+          <img src="previews/v10.webp" alt="Industrial amber mockup" />
+          <div class="card-body"><span class="num">10</span><div><h2>Industrial amber</h2><p>Amber field, thick module grid, large status numbers. The most expressive direction.</p></div></div>
+        </a>
+      </div>
+    </main>
+    <footer>
+      <div class="container">Etcharion · 10 directions · sample board only · 0.0.1223-dev</div>
+    </footer>
+  </body>
+</html>

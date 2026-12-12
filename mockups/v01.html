@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>01 — Workspace rail</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      :root {
+        --bg: #070b10;
+        --panel: #11171f;
+        --field: #0c1219;
+        --row: #151c25;
+        --hover: #1a222c;
+        --line: #2a3039;
+        --text: #e9eef6;
+        --muted: #aab6c6;
+        --faint: #758294;
+        --accent: #fbbf24;
+        --accent-soft: #302d20;
+        --accent-ink: #10161d;
+        --ok: #48d597;
+      }
+      body {
+        min-height: 100vh;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 236px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      .rail {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        padding: 1.2rem 1rem;
+        border-right: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .rail-brand {
+        display: inline-flex;
+        margin-bottom: 2rem;
+        text-decoration: none;
+      }
+      .rail-brand img {
+        height: 32px;
+      }
+      .rail-nav {
+        display: grid;
+        gap: 2px;
+      }
+      .rail-nav a {
+        display: flex;
+        gap: 0.6rem;
+        align-items: baseline;
+        padding: 0.55rem 0.6rem;
+        border-left: 2px solid transparent;
+        color: var(--muted);
+        font-size: 0.88rem;
+        text-decoration: none;
+      }
+      .rail-nav a span {
+        color: var(--faint);
+        font-family: "Hack", monospace;
+        font-size: 0.6rem;
+      }
+      .rail-nav a.active {
+        border-left-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .rail-foot {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: auto;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        color: var(--faint);
+        font-size: 0.72rem;
+      }
+      .rail-tools {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .tool {
+        display: inline-flex;
+        gap: 1px;
+        padding: 2px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: var(--field);
+      }
+      .tool b,
+      .tool a {
+        display: grid;
+        width: 24px;
+        height: 22px;
+        place-items: center;
+        color: var(--faint);
+        font-family: "Hack", monospace;
+        font-size: 0.6rem;
+        text-decoration: none;
+      }
+      .tool b {
+        border: 1px solid var(--accent);
+        border-radius: 2px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      main {
+        min-width: 0;
+      }
+      .hero {
+        padding: clamp(3rem, 6vw, 5rem) 0 3rem;
+      }
+      .hero-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+        gap: 2rem;
+        align-items: end;
+        margin-bottom: 2rem;
+      }
+      h1 {
+        max-width: 16ch;
+        margin-top: 0.8rem;
+        font-size: clamp(2.4rem, 4.3vw, 3.7rem);
+      }
+      .lede {
+        max-width: 54ch;
+        margin-top: 1.1rem;
+        color: var(--muted);
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-top: 1rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        justify-content: flex-end;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr);
+        gap: 1rem;
+      }
+      .viewport {
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+      .viewport-bar {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0.75rem;
+        border-bottom: 1px solid var(--line);
+        background: var(--row);
+        color: var(--muted);
+        font-family: "Hack", monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .viewport img {
+        width: 100%;
+        height: clamp(280px, 40vh, 420px);
+        background: #070b10;
+        object-fit: contain;
+      }
+      .viewport-foot {
+        display: flex;
+        gap: 1rem;
+        padding: 0.55rem 0.75rem;
+        border-top: 1px solid var(--line);
+        color: var(--faint);
+        font-family: "Hack", monospace;
+        font-size: 0.64rem;
+      }
+      .status {
+        display: grid;
+        gap: 1rem;
+      }
+      .status-card {
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+      .status-card span {
+        display: block;
+        padding: 0.45rem 0.7rem;
+        border-bottom: 1px solid var(--line);
+        background: var(--row);
+        color: var(--muted);
+        font-family: "Hack", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .status-card strong {
+        display: block;
+        padding: 0.75rem 0.7rem 0.1rem;
+        font-family: "Hack", monospace;
+        font-size: 0.95rem;
+        font-weight: 400;
+      }
+      .status-card em {
+        display: block;
+        padding: 0 0.7rem 0.7rem;
+        color: var(--faint);
+        font-size: 0.72rem;
+        font-style: normal;
+      }
+      .section {
+        padding: 3.5rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 2rem;
+        align-items: end;
+        margin-bottom: 1.8rem;
+      }
+      .section-head h2 {
+        max-width: 18ch;
+        margin-top: 0.6rem;
+        font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+      }
+      .section-head p {
+        max-width: 52ch;
+        color: var(--muted);
+      }
+      .jobs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+      .job {
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+      .job span {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.45rem 0.7rem;
+        border-bottom: 1px solid var(--line);
+        background: var(--row);
+        color: var(--accent);
+        font-family: "Hack", monospace;
+        font-size: 0.62rem;
+      }
+      .job span::after {
+        color: var(--faint);
+        content: "→";
+      }
+      .job h3 {
+        padding: 0.75rem 0.7rem 0.3rem;
+        font-size: 0.98rem;
+      }
+      .job p {
+        padding: 0 0.7rem 0.75rem;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .gallery .figure {
+        border-radius: 4px;
+      }
+      .gallery .figure figcaption {
+        display: flex;
+        justify-content: space-between;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: end;
+        justify-content: space-between;
+        padding: 2rem;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--accent-soft), transparent 65%), var(--panel);
+      }
+      .cta h2 {
+        margin-top: 0.6rem;
+        font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+      }
+      .cta p {
+        max-width: 52ch;
+        margin-top: 0.5rem;
+        color: var(--muted);
+      }
+      .cta-side {
+        display: grid;
+        gap: 0.7rem;
+        justify-items: start;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        color: var(--faint);
+        font-size: 0.74rem;
+      }
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 0;
+      }
+      .foot a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      @media (max-width: 1000px) {
+        .shell {
+          display: block;
+        }
+        .rail {
+          display: none;
+        }
+        .hero-head,
+        .workspace,
+        .section-head {
+          grid-template-columns: 1fr;
+        }
+        .actions {
+          justify-content: flex-start;
+        }
+        .status {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .jobs {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 700px) {
+        .container {
+          width: min(100% - 1.5rem, 1200px);
+        }
+        .status,
+        .jobs,
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        .cta {
+          align-items: start;
+        }
+        .btn {
+          width: 100%;
+        }
+        .actions,
+        .cta-side {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="rail">
+        <a class="rail-brand" href="#" aria-label="Etcharion">
+          <img src="../public/logo/etcharion-wordmark.svg" alt="Etcharion" />
+        </a>
+        <nav class="rail-nav" aria-label="Primary">
+          <a class="active" href="#"><span>01</span>Home</a>
+          <a href="#"><span>02</span>Download</a>
+          <a href="#"><span>03</span>Docs</a>
+          <a href="#"><span>04</span>Legal</a>
+        </nav>
+        <div class="rail-foot">
+          <div class="rail-tools">
+            <div class="tool"><b>D</b><a href="#">L</a></div>
+            <div class="tool"><a href="#">EN</a><a href="#">RU</a></div>
+          </div>
+          <span class="mono">0.0.1223-dev</span>
+          <span>GPL-3.0-or-later</span>
+          <span>Source code · Issue tracker</span>
+        </div>
+      </aside>
+
+      <main>
+        <section class="hero">
+          <div class="container">
+            <div class="hero-head">
+              <div>
+                <p class="eyebrow">Open source · CAM / DFM</p>
+                <h1>The CAM/DFM workstation for PCB fabrication.</h1>
+                <p class="lede">
+                  Import, inspect, check and panelize PCB fabrication data. For PCB
+                  designers and manufacturing engineers, on Linux and Windows.
+                </p>
+                <div class="tags">
+                  <span class="tag">Gerber X2</span>
+                  <span class="tag">Excellon</span>
+                  <span class="tag">ODB++</span>
+                  <span class="tag">IPC-2581</span>
+                  <span class="tag">DFM</span>
+                  <span class="tag">Panels</span>
+                  <span class="tag">Stencil</span>
+                </div>
+              </div>
+              <div class="actions">
+                <a class="btn btn-primary" href="#">Download for Windows ↓</a>
+                <a class="btn" href="#features">See features</a>
+              </div>
+            </div>
+
+            <div class="workspace">
+              <figure class="viewport">
+                <div class="viewport-bar">
+                  <span>CAM · sample_pcb_for_figcraft</span>
+                  <span>15 layers</span>
+                </div>
+                <img src="../public/images/hero-board-1600.webp" alt="Sample PCB on the canvas" />
+                <figcaption class="viewport-foot">
+                  <span>● live capture</span>
+                  <span>61.200 × 64.200 mm</span>
+                </figcaption>
+              </figure>
+              <div class="status">
+                <div class="status-card">
+                  <span>Version</span>
+                  <strong>0.0.1223-dev</strong>
+                  <em>Development build</em>
+                </div>
+                <div class="status-card">
+                  <span>License</span>
+                  <strong>GPL-3.0-or-later</strong>
+                  <em>Open source</em>
+                </div>
+                <div class="status-card">
+                  <span>Platforms</span>
+                  <strong>Linux · Windows</strong>
+                  <em>10/11 x64</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Workflow</p>
+                <h2>One workspace, four jobs.</h2>
+              </div>
+              <p>Review, check, panelize and prepare the stencil without leaving the tool.</p>
+            </div>
+            <div class="jobs">
+              <article class="job"><span>01</span><h3>Open the data</h3><p>Gerber X2, Excellon, ODB++ and IPC-2581 in one layer stack.</p></article>
+              <article class="job"><span>02</span><h3>Check the board</h3><p>DFM against a fabricator profile, with measured values and limits.</p></article>
+              <article class="job"><span>03</span><h3>Build the panel</h3><p>Array, rails, V-cut or tabs, and fiducials, stored as a document.</p></article>
+              <article class="job"><span>04</span><h3>Prepare the stencil</h3><p>Paste, expansion, frames and apertures, separate from the board.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="features">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Features</p>
+                <h2>The whole handoff, in one workspace.</h2>
+              </div>
+              <p>Viewer, DFM, reports, panels, stencil, apertures, exchange and Help.</p>
+            </div>
+            <div class="gallery">
+              <figure class="figure">
+                <img src="../public/images/cam-overview-1600.webp" alt="CAM view" />
+                <figcaption><span>CAM view</span><span>15 layers, inspector</span></figcaption>
+              </figure>
+              <figure class="figure">
+                <img src="../public/images/dfm-report-1600.webp" alt="DFM report" />
+                <figcaption><span>DFM report</span><span>Checklist and findings</span></figcaption>
+              </figure>
+              <figure class="figure">
+                <img src="../public/images/panel-2x2-1600.webp" alt="Panel" />
+                <figcaption><span>Panel</span><span>2 × 2 V-cut array</span></figcaption>
+              </figure>
+              <figure class="figure">
+                <img src="../public/images/stencil-1600.webp" alt="Stencil" />
+                <figcaption><span>Stencil</span><span>Paste and apertures</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="cta">
+              <div>
+                <p class="eyebrow">Download</p>
+                <h2>Download Etcharion.</h2>
+                <p>Windows 10/11 x64. Linux builds from source.</p>
+              </div>
+              <div class="cta-side">
+                <span class="caption">0.0.1223-dev</span>
+                <div class="actions">
+                  <a class="btn btn-primary" href="#">Download</a>
+                  <a class="btn" href="#">Docs</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          <div class="container foot">
+            <span>© 2026 Etcharion contributors. GPL-3.0-or-later.</span>
+            <span><a href="#">Source</a> · <a href="#">Issues</a> · <a href="#">Legal</a></span>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
