@@ -1,0 +1,95 @@
+---
+import type { Lang } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+import { getCopy } from "../../i18n";
+import { project } from "../../data/project";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+
+const ways = [
+  {
+    no: "01",
+    title: t.support.boosty.title,
+    body: t.support.boosty.body,
+    href: project.support.boosty,
+  },
+  {
+    no: "02",
+    title: t.support.donationAlerts.title,
+    body: t.support.donationAlerts.body,
+    href: project.support.donationAlerts,
+  },
+];
+---
+
+<Base
+  lang={lang}
+  slug="support"
+  title={t.meta.support.title}
+  description={t.meta.support.description}
+>
+  <div class="page-head">
+    <p class="no">04 / {t.support.eyebrow}</p>
+    <h1>{t.support.title}</h1>
+    <p class="lede">{t.support.lede}</p>
+  </div>
+
+  <section class="page-body">
+    <div class="split">
+      <span class="no">{t.support.whyNo}</span>
+      <div><h2>{t.support.whyTitle}</h2></div>
+      <div>
+        {t.support.whyBody.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body" id="ways">
+    <div class="section-head">
+      <span class="no">{t.support.waysNo}</span>
+      <h2>{t.support.waysTitle}</h2>
+      <p>{t.support.waysLede}</p>
+    </div>
+    <div class="support-list">
+      {
+        ways.map((way) => (
+          <div class="support-row">
+            <span class="no">{way.no}</span>
+            <div>
+              <h3>{way.title}</h3>
+              <p>{way.body}</p>
+            </div>
+            {way.href ? (
+              <a class="cta" href={way.href} rel="noopener">
+                {t.support.open} <span>→</span>
+              </a>
+            ) : (
+              <span class="support-soon">{t.support.pending}</span>
+            )}
+          </div>
+        ))
+      }
+    </div>
+    <p class="note-line">{t.support.note}</p>
+  </section>
+
+  <section class="page-body">
+    <div class="split">
+      <span class="no">{t.support.otherNo}</span>
+      <div><h2>{t.support.otherTitle}</h2></div>
+      <div>
+        <p>{t.support.otherBody}</p>
+        <p style="margin-top:1rem">
+          <a class="cta" href={project.issues} rel="noopener">
+            {t.support.otherLink} <span>→</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

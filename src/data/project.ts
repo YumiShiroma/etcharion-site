@@ -14,4 +14,9 @@ export const project = {
   license: "GPL-3.0-or-later",
   sampleBoard: "sample_pcb_for_figcraft",
   sourceCommit: "ed24d7f1",
+  support: {
+    // Fill these when the accounts are ready.
+    boosty: "",
+    donationAlerts: "",
+  },
 } as const;

@@ -36,6 +36,11 @@ export const en = {
       description:
         "Every bundled font, icon and logo with its license and copyright, and the reproduced non-GPL terms.",
     },
+    support: {
+      title: "Support — Etcharion",
+      description:
+        "Support Etcharion through Boosty or DonationAlerts, or help by reporting bugs and testing boards.",
+    },
     notFound: {
       title: "Page not found — Etcharion",
       description: "That page is not on the board.",
@@ -48,6 +53,7 @@ export const en = {
     download: "Download",
     docs: "Docs",
     license: "Legal",
+    support: "Support",
   },
   common: {
     language: "Language",
@@ -610,6 +616,37 @@ export const en = {
     note:
       "The notices below are reproduced from THIRD-PARTY.md in the public repository. The document is authoritative in English.",
     back: "Back to the license",
+  },
+  support: {
+    eyebrow: "Support",
+    title: "Keep the project moving.",
+    lede:
+      "Etcharion is free software with no paid tier. Support helps cover development time and the hardware used to test the program.",
+    whyNo: "01 / Why",
+    whyTitle: "Free software, funded by people.",
+    whyBody: [
+      "The program is GPL-3.0-or-later. There is no subscription, no account and no feature held back for a paid build.",
+      "Support is voluntary. It pays for the hours behind the viewer, the checks, the panel and the stencil tools, and for the machines they run on.",
+    ],
+    waysNo: "02 / Ways to help",
+    waysTitle: "Two places to support.",
+    waysLede: "Both services are external. Use whichever is easier.",
+    boosty: {
+      title: "Boosty",
+      body: "Recurring support and one-time payments.",
+    },
+    donationAlerts: {
+      title: "DonationAlerts",
+      body: "One-time donations, with an optional alert on stream.",
+    },
+    open: "Open",
+    pending: "Link coming soon",
+    otherNo: "03 / Other ways",
+    otherTitle: "No money? Still useful.",
+    otherBody:
+      "A reproducible bug report, a board that fails a check or a note about a fabricator profile is worth as much as a donation.",
+    otherLink: "Open the issue tracker",
+    note: "Support does not change the licence.",
   },
   notFound: {
     eyebrow: "404",
