@@ -594,10 +594,11 @@ export const en = {
       "Bundled fonts, icons and the logo carry their own licenses and copyright. THIRD-PARTY.md lists every component and reproduces the non-GPL terms.",
     thirdPartyLink: "Read the third-party notices",
     siteEyebrow: "This site",
-    siteTitle: "About this site",
+    siteHeading: "Static, local, no account.",
     siteBody:
       "The site is static: no cookies, no analytics, no account. The screenshots are live captures of the sample board. The site source is separate from the program source.",
     siteLink: "Site repository",
+    programLink: "Program repository",
   },
   thirdParty: {
     eyebrow: "Third party",

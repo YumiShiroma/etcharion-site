@@ -116,13 +116,17 @@ const licenseBlocks = licenseRaw.slice(1).map((block) => {
   </section>
 
   <section class="page-body">
-    <div class="split">
+    <div class="closing">
       <span class="no">04 / {t.license.siteEyebrow}</span>
-      <div><h2>{t.license.siteTitle}</h2></div>
-      <div>
-        <p>{t.license.siteBody}</p>
-        <p style="margin-top:1rem"><a class="cta" href={project.siteRepo} rel="noopener">{t.license.siteLink} <span>→</span></a></p>
-        <p style="margin-top:0.7rem"><a class="cta" href={project.repo} rel="noopener">{t.download.source.link} <span>→</span></a></p>
+      <div class="closing-main">
+        <h2>{t.license.siteHeading}</h2>
+        <div>
+          <p>{t.license.siteBody}</p>
+          <div class="closing-links">
+            <a class="cta" href={project.siteRepo} rel="noopener">{t.license.siteLink} <span>→</span></a>
+            <a class="cta" href={project.repo} rel="noopener">{t.license.programLink} <span>→</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

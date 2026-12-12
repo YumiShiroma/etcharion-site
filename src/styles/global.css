@@ -1476,6 +1476,55 @@ pre {
   }
 }
 
+.closing {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.closing-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.closing h2 {
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.closing p {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.closing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: 1.8rem;
+}
+
+@media (max-width: 1000px) {
+  .closing,
+  .closing-main {
+    grid-template-columns: 1fr;
+  }
+
+  .closing {
+    gap: 1rem;
+  }
+
+  .closing h2 {
+    max-width: none;
+  }
+}
+
 .legal-doc h2,
 .legal-doc h3 {
   margin-top: 1.8rem;
