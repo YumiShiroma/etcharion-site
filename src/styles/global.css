@@ -954,9 +954,7 @@ details[open] summary::before {
 }
 
 .license-details {
-  grid-column: 1 / -1;
-  width: min(100%, 48rem);
-  margin: 1.4rem auto 0;
+  margin-top: 1rem;
   border-bottom: 0;
 }
 
@@ -967,11 +965,18 @@ details[open] summary::before {
 }
 
 .license-text {
-  margin: 1.8rem 0 2rem;
+  width: min(100%, 64rem);
+  margin: 1.8rem auto 2rem;
   color: var(--muted);
   font-family: "Ubuntu", "Segoe UI", system-ui, sans-serif;
-  font-size: clamp(1rem, 0.25vw + 0.94rem, 1.1rem);
-  line-height: 1.8;
+  font-size: clamp(1.05rem, 0.45vw + 0.95rem, 1.3rem);
+  line-height: 1.75;
+}
+
+.license-text a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .license-text p {
