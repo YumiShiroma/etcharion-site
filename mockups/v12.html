@@ -9,7 +9,6 @@
   <body>
     <header class="top">
       <a class="wordmark" href="v12.html" aria-label="Etcharion"><img src="../public/logo/etcharion-wordmark.svg" alt="Etcharion" /></a>
-      <span class="status"><b>sample_pcb_for_figcraft</b> · 15 layers · 61.200 × 64.200 mm</span>
       <nav aria-label="Primary">
         <a href="v12-download.html">Download</a>
         <a href="v12-docs.html">Docs</a>
@@ -22,60 +21,94 @@
         <span class="side-label">Etcharion / CAM-DFM · open source</span>
         <span class="corner tl">0.0.1223-dev<br />GPL-3.0-or-later</span>
         <span class="corner tr">Gerber X2 · Excellon<br />ODB++ · IPC-2581</span>
-        <div class="hero-board"><img src="../public/images/hero-board-1600.webp" alt="Sample PCB on the canvas" /></div>
+        <div class="hero-board"><img src="../public/images/hero-board-clean-1600.webp" alt="KiCad demos sample board on the canvas" /></div>
         <div class="hero-copy">
-          <h1>The board, before the fab.</h1>
-          <p class="lede">A CAM/DFM workstation for PCB fabrication. Import, inspect, check and panelize the data a board is actually made from.</p>
+          <h1>CAM/DFM workstation for PCB fabrication.</h1>
+          <p class="lede">Import, inspect, check and panelize the data a board is actually made from. For PCB designers and manufacturing engineers, on Linux and Windows.</p>
           <div class="actions">
             <a class="cta" href="v12-download.html">Download for Windows <span>↓</span></a>
-            <span class="meta">Linux builds from source · F1 for Help</span>
           </div>
         </div>
-        <span class="corner br">sample plate only<br />live capture</span>
+        <span class="corner br">KiCad demos<br />sample_pcb_for_figcraft</span>
       </section>
 
       <section class="index" id="workflow">
-        <div><span class="no">01</span><h3>Open the data</h3><p>Gerber, Excellon, ODB++ and IPC-2581 in one layer stack.</p></div>
-        <div><span class="no">02</span><h3>Check the board</h3><p>DFM against a fabricator profile, with measured values and limits.</p></div>
-        <div><span class="no">03</span><h3>Build the panel</h3><p>Array, rails, V-cut or tabs, fiducials, stored as a document.</p></div>
-        <div><span class="no">04</span><h3>Prepare the stencil</h3><p>Paste, expansion, frames and apertures, separate from the board.</p></div>
+        <div><span class="no">01 / CAM</span><h3>Open the data</h3><p>Gerber, Excellon, ODB++ and IPC-2581 in one layer stack.</p></div>
+        <div><span class="no">02 / DFM</span><h3>Check the board</h3><p>DFM against a fabricator profile, with measured values and limits.</p></div>
+        <div><span class="no">03 / PANEL</span><h3>Build the panel</h3><p>Array, rails, V-cut or tabs, fiducials, stored as a document.</p></div>
+        <div><span class="no">04 / STENCIL</span><h3>Prepare the stencil</h3><p>Paste, expansion, frames and apertures, separate from the board.</p></div>
       </section>
 
-      <section class="section" id="tools">
+      <section class="section" id="workspaces">
         <div class="section-head">
-          <span class="no">01 / Tools</span>
-          <h2>Eight parts, one handoff.</h2>
-          <p>The workspace covers the whole path from the first fabrication file to the report, panel and stencil. No second tool between the steps.</p>
+          <span class="no">01 / Workspaces</span>
+          <h2>Four workspaces. The tools live on the ribbon.</h2>
+          <p>CAM, DFM, Panel and Stencil are the four places a board stops being a drawing and becomes a fabrication document. Each workspace keeps its own tools and its own document.</p>
         </div>
         <div class="tool-list">
-          <div class="tool-row"><span class="num">01</span><h3>Viewer and layers</h3><p>Gerber, Excellon, ODB++ and IPC-2581 in one layer stack. Inspector, measure, selection filter.</p><span class="meta">15 layers</span></div>
-          <div class="tool-row"><span class="num">02</span><h3>DFM and profiles</h3><p>Checks against a published fabricator table. Findings, waivers, net-aware rules.</p><span class="meta">measured / limit</span></div>
-          <div class="tool-row"><span class="num">03</span><h3>Reports</h3><p>D-codes, BOM, netlist, centroids and NC tools. CSV, print preview, CUPS.</p><span class="meta">6 tabs</span></div>
-          <div class="tool-row"><span class="num">04</span><h3>Panels</h3><p>Array, rails, V-cut or tabs, fiducials, vents. Stored as a document with its own undo.</p><span class="meta">2 × 2</span></div>
-          <div class="tool-row"><span class="num">05</span><h3>Stencil</h3><p>Paste, expansion, thickness, recipes, frames and aperture overrides. Separate from the board.</p><span class="meta">frames / apertures</span></div>
-          <div class="tool-row"><span class="num">06</span><h3>Apertures</h3><p>Library and editor. Create from a shape or from Gerber, apply to every object in one step.</p><span class="meta">D-codes</span></div>
-          <div class="tool-row"><span class="num">07</span><h3>Import and export</h3><p>Gerber X2, ODB++, IPC-2581, NC Drill and DXF. mm/mil, precision, names, X2.</p><span class="meta">one package</span></div>
-          <div class="tool-row"><span class="num">08</span><h3>Help</h3><p>16 topics, search and a shortcut reference. F1 opens it inside the program.</p><span class="meta">F1 / Shift+F1</span></div>
+          <div class="tool-row"><span class="num">01</span><h3>CAM</h3><p>Viewer, layers, apertures, selection, measure, editing, reports, import/export.</p><span class="meta">view / edit</span></div>
+          <div class="tool-row"><span class="num">02</span><h3>DFM</h3><p>Profiles, rules, findings, waivers, nets and connectivity.</p><span class="meta">check</span></div>
+          <div class="tool-row"><span class="num">03</span><h3>Panel</h3><p>Array, rails, V-cut, tabs, fiducials, vents and routing.</p><span class="meta">array</span></div>
+          <div class="tool-row"><span class="num">04</span><h3>Stencil</h3><p>Paste, expansion, thickness, recipes, frames, apertures and fiducials.</p><span class="meta">paste</span></div>
         </div>
+        <p class="tools-note">Ribbon: move, copy, mirror, trim, align, quick part, datum, measure, apertures, reports and more.</p>
       </section>
 
-      <section class="section" id="plates">
+      <section class="section" id="screens">
         <div class="section-head">
-          <span class="no">02 / Plates</span>
+          <span class="no">02 / Gallery</span>
           <h2>Captured from the running program.</h2>
-          <p>No mockups, no staged renders and no customer boards. Every plate is a live capture of the sample board.</p>
+          <p>No mockups, no staged renders and no customer boards. The sample board is from KiCad demos; click any frame to enlarge it.</p>
         </div>
-        <div class="plates">
-          <figure class="plate"><span class="no">Plate 01</span><div><img src="../public/images/cam-overview-1600.webp" alt="CAM view" /><figcaption><span>CAM view</span><span>15 layers / inspector</span></figcaption></div></figure>
-          <figure class="plate"><span class="no">Plate 02</span><div><img src="../public/images/dfm-report-1600.webp" alt="DFM report" /><figcaption><span>DFM report</span><span>checklist / finding</span></figcaption></div></figure>
-          <figure class="plate"><span class="no">Plate 03</span><div><img src="../public/images/panel-2x2-1600.webp" alt="Panel" /><figcaption><span>Panel</span><span>2 × 2 V-cut array</span></figcaption></div></figure>
-          <figure class="plate"><span class="no">Plate 04</span><div><img src="../public/images/stencil-1600.webp" alt="Stencil" /><figcaption><span>Stencil</span><span>paste / apertures</span></figcaption></div></figure>
-        </div>
-        <div class="plate-grid">
-          <figure><img src="../public/images/export-1600.webp" alt="Export dialog" /><figcaption>Export</figcaption></figure>
-          <figure><img src="../public/images/help-1600.webp" alt="Help window" /><figcaption>Help</figcaption></figure>
-          <figure><img src="../public/images/reports-1600.webp" alt="Reports window" /><figcaption>Reports</figcaption></figure>
-          <figure><img src="../public/images/apertures-1600.webp" alt="Aperture editor" /><figcaption>Apertures</figcaption></figure>
+        <div class="gallery">
+          <figure>
+            <a class="shot" href="../public/images/cam-overview-1600.webp" data-lightbox data-full="../public/images/cam-overview-1600.webp" data-caption="CAM view — KiCad demos / sample_pcb_for_figcraft">
+              <img src="../public/images/cam-overview-1600.webp" alt="CAM view of the KiCad demos sample board" />
+            </a>
+            <figcaption><span>CAM view</span><span>KiCad demos · 15 layers</span></figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="../public/images/dfm-report-1600.webp" data-lightbox data-full="../public/images/dfm-report-1600.webp" data-caption="DFM report — KiCad demos / sample_pcb_for_figcraft">
+              <img src="../public/images/dfm-report-1600.webp" alt="DFM report on the KiCad demos sample board" />
+            </a>
+            <figcaption><span>DFM report</span><span>KiCad demos · checklist</span></figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="../public/images/panel-2x2-1600.webp" data-lightbox data-full="../public/images/panel-2x2-1600.webp" data-caption="2 × 2 V-cut panel — KiCad demos / sample_pcb_for_figcraft">
+              <img src="../public/images/panel-2x2-1600.webp" alt="2 by 2 V-cut panel of the KiCad demos sample board" />
+            </a>
+            <figcaption><span>Panel</span><span>KiCad demos · 2 × 2</span></figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="../public/images/stencil-1600.webp" data-lightbox data-full="../public/images/stencil-1600.webp" data-caption="Stencil — KiCad demos / sample_pcb_for_figcraft">
+              <img src="../public/images/stencil-1600.webp" alt="Stencil workspace on the KiCad demos sample board" />
+            </a>
+            <figcaption><span>Stencil</span><span>KiCad demos · paste</span></figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="../public/images/export-1600.webp" data-lightbox data-full="../public/images/export-1600.webp" data-caption="Export dialog — KiCad demos / sample_pcb_for_figcraft">
+              <img src="../public/images/export-1600.webp" alt="Export dialog" />
+            </a>
+            <figcaption><span>Export</span><span>KiCad demos · formats</span></figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="../public/images/help-1600.webp" data-lightbox data-full="../public/images/help-1600.webp" data-caption="Help — KiCad demos / sample_pcb_for_figcraft">
+              <img src="../public/images/help-1600.webp" alt="Help and shortcuts window" />
+            </a>
+            <figcaption><span>Help</span><span>KiCad demos · 16 topics</span></figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="../public/images/reports-1600.webp" data-lightbox data-full="../public/images/reports-1600.webp" data-caption="Reports — KiCad demos / sample_pcb_for_figcraft">
+              <img src="../public/images/reports-1600.webp" alt="Reports window" />
+            </a>
+            <figcaption><span>Reports</span><span>KiCad demos · D-codes</span></figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="../public/images/apertures-1600.webp" data-lightbox data-full="../public/images/apertures-1600.webp" data-caption="Aperture editor — KiCad demos / sample_pcb_for_figcraft">
+              <img src="../public/images/apertures-1600.webp" alt="Aperture editor" />
+            </a>
+            <figcaption><span>Apertures</span><span>KiCad demos · editor</span></figcaption>
+          </figure>
         </div>
       </section>
 
@@ -91,7 +124,7 @@
           <div class="row"><span class="num">EN</span><div><b>Reading language</b><span>The guide language can differ from the interface language.</span></div></div>
           <div class="row"><span class="num">16</span><div><b>Topics</b><span>Window, layers, selection, editing, apertures, panels, stencil, DFM, reports, files, origins, preferences, keyboard, limits, troubleshooting.</span></div></div>
         </div>
-        <p class="meta" style="margin-top: 1.4rem"><a class="cta" href="v12-docs.html">Open the documentation <span>→</span></a></p>
+        <p style="margin-top: 1.4rem"><a class="cta" href="v12-docs.html">Open the documentation <span>→</span></a></p>
       </section>
 
       <section class="download" id="download">
@@ -109,11 +142,18 @@
       </section>
     </main>
 
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+      <button class="close" type="button">Close ×</button>
+      <img alt="" />
+      <span class="cap"></span>
+    </div>
+
     <footer>
       <div class="foot">
-        <span>© 2026 Etcharion contributors · GPL-3.0-or-later</span>
+        <span>© 2026 Etcharion project · GPL-3.0-or-later</span>
         <span><a href="v12.html">Home</a> · <a href="v12-download.html">Download</a> · <a href="v12-docs.html">Docs</a> · <a href="v12-legal.html">Legal</a> · <a href="#">Source</a></span>
       </div>
     </footer>
+    <script src="monolith.js"></script>
   </body>
 </html>
