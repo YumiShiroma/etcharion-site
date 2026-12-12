@@ -135,7 +135,7 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
         const arrowEl = osButton.querySelector("[data-os-arrow]");
         if (label && labelEl) labelEl.textContent = label;
         if (href) osButton.href = href;
-        if (arrowEl) arrowEl.textContent = key === "windows" ? "↓" : "→";
+        if (arrowEl) arrowEl.textContent = "→";
       }
 
       if (window.location.hash === "#linux-build") {
