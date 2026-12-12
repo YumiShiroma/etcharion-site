@@ -27,7 +27,7 @@ export const en = {
         "A short quick start, the in-app Help, DFM, panel and stencil workflows, command-line tools and troubleshooting.",
     },
     license: {
-      title: "License — Etcharion",
+      title: "Legal — Etcharion",
       description:
         "Etcharion is free software under GPL-3.0-or-later. The full license, the trademark policy and third-party notices.",
     },
@@ -47,7 +47,7 @@ export const en = {
     screenshots: "Screenshots",
     download: "Download",
     docs: "Docs",
-    license: "License",
+    license: "Legal",
   },
   common: {
     language: "Language",
@@ -496,8 +496,14 @@ export const en = {
       windows: "Windows: %LOCALAPPDATA%\\etcharion\\startup.log",
     },
   },
+  legal: {
+    eyebrow: "Legal",
+    title: "License and third-party notices.",
+    lede:
+      "Etcharion is GPL-3.0-or-later. The name and logo have their own policy; the bundled fonts, icons and artwork are listed below.",
+  },
   license: {
-    eyebrow: "License",
+    eyebrow: "Legal",
     title: "Free software, with a trademark policy.",
     lede:
       "Etcharion is released under the GNU General Public License, version 3 or later. The license covers the code and the artwork; the name and logo are covered separately.",

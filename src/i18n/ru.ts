@@ -29,7 +29,7 @@ export const ru: Copy = {
         "Короткий быстрый старт, встроенная справка, DFM, панель, трафарет, командная строка и решение проблем.",
     },
     license: {
-      title: "Лицензия — Etcharion",
+      title: "Правовая информация — Etcharion",
       description:
         "Etcharion распространяется по GPL-3.0-or-later. Полный текст лицензии, политика товарного знака и третьи стороны.",
     },
@@ -49,7 +49,7 @@ export const ru: Copy = {
     screenshots: "Скриншоты",
     download: "Скачать",
     docs: "Документация",
-    license: "Лицензия",
+    license: "Правовая информация",
   },
   common: {
     language: "Язык",
@@ -498,8 +498,14 @@ export const ru: Copy = {
       windows: "Windows: %LOCALAPPDATA%\\etcharion\\startup.log",
     },
   },
+  legal: {
+    eyebrow: "Правовая информация",
+    title: "Лицензия и уведомления третьих сторон.",
+    lede:
+      "Etcharion распространяется по GPL-3.0-or-later. Имя и логотип регулируются отдельно; встроенные шрифты, иконки и графика перечислены ниже.",
+  },
   license: {
-    eyebrow: "Лицензия",
+    eyebrow: "Правовая информация",
     title: "Свободное ПО и политика товарного знака.",
     lede:
       "Etcharion распространяется по GNU General Public License версии 3 или новее. Лицензия покрывает код и графику; имя и логотип регулируются отдельно.",

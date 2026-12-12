@@ -4,7 +4,7 @@ import Base from "../../layouts/Base.astro";
 import Picture from "../../components/Picture.astro";
 import { getCopy } from "../../i18n";
 import { project } from "../../data/project";
-import { path } from "../../lib/paths";
+import { asset, path } from "../../lib/paths";
 import { screenshots } from "../../data/screenshots";
 
 interface Props {
@@ -13,14 +13,17 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getCopy(lang);
-const scenarioLinks = [
-  `${path(lang, "features")}#view`,
-  `${path(lang, "features")}#dfm`,
-  `${path(lang, "features")}#panels`,
-  `${path(lang, "features")}#stencil`,
-];
-const camShot = screenshots.find((shot) => shot.id === "cam")!;
-const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
+const scenarioLinks = ["#view", "#dfm", "#panels", "#stencil"];
+const featureIds = [
+  "view",
+  "dfm",
+  "reports",
+  "panels",
+  "stencil",
+  "apertures",
+  "exchange",
+  "help",
+] as const;
 ---
 
 <Base lang={lang} slug="" title={t.meta.home.title} description={t.meta.home.description}>
@@ -49,7 +52,7 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
               <span data-os-label>{t.home.primary}</span>
               <span class="arrow" aria-hidden="true" data-os-arrow>↓</span>
             </a>
-            <a class="btn" href={path(lang, "features")}>{t.home.secondary}</a>
+            <a class="btn" href="#features">{t.home.secondary}</a>
           </div>
         </div>
       </div>
@@ -74,7 +77,7 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
             <span class="status-note">{t.home.versionPrefix}</span>
           </div>
           <div class="status-card">
-            <span class="mono-label">{t.nav.license}</span>
+            <span class="mono-label">{t.home.openLicense}</span>
             <strong class="value mono">{project.license}</strong>
             <span class="status-note">{t.home.openEyebrow}</span>
           </div>
@@ -112,44 +115,90 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="features">
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">{t.home.screenshotsEyebrow}</p>
-          <h2>{t.home.closerTitle}</h2>
+          <p class="eyebrow">{t.features.eyebrow}</p>
+          <h2>{t.features.title}</h2>
         </div>
-        <div>
-          <p class="lede">{t.home.closerLede}</p>
-          <p class="mt-2"><a href={path(lang, "screenshots")}>{t.nav.screenshots} →</a></p>
-        </div>
+        <p class="lede">{t.features.lede}</p>
       </div>
 
-      <div class="grid grid-2">
-        <figure class="figure" data-label={t.screenshotsPage.items.cam.caption}>
-          <Picture
-            file={camShot.file}
-            alt={t.screenshotsPage.items.cam.alt}
-            width={camShot.width}
-            height={camShot.height}
-          />
-          <figcaption>
-            <span class="cap">{t.screenshotsPage.items.cam.caption}</span>
-            <span>{t.screenshotsPage.items.cam.note}</span>
-          </figcaption>
-        </figure>
-        <figure class="figure" data-label={t.screenshotsPage.items.dfm.caption}>
-          <Picture
-            file={dfmShot.file}
-            alt={t.screenshotsPage.items.dfm.alt}
-            width={dfmShot.width}
-            height={dfmShot.height}
-          />
-          <figcaption>
-            <span class="cap">{t.screenshotsPage.items.dfm.caption}</span>
-            <span>{t.screenshotsPage.items.dfm.note}</span>
-          </figcaption>
-        </figure>
+      <div class="summary-grid">
+        {
+          featureIds.map((id, index) => {
+            const item = t.features.items[id];
+            return (
+              <article class="summary-card" id={id}>
+                <span class="summary-head">
+                  <span class="num">{String(index + 1).padStart(2, "0")}</span>
+                  {item.title}
+                </span>
+                <p>{item.body}</p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screenshots">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{t.screenshotsPage.eyebrow}</p>
+          <h2>{t.screenshotsPage.title}</h2>
+        </div>
+        <p class="lede">{t.screenshotsPage.lede}</p>
+      </div>
+
+      <div class="grid grid-2 gallery">
+        {
+          screenshots.map((shot) => {
+            const item = t.screenshotsPage.items[shot.id];
+            return (
+              <figure class="figure" data-label={item.caption}>
+                <a
+                  class="figure-link"
+                  href={asset(`images/${shot.file}-1600.webp`)}
+                  aria-label={`${item.caption} — ${t.screenshotsPage.openFull}`}
+                >
+                  <Picture
+                    file={shot.file}
+                    alt={item.alt}
+                    width={shot.width}
+                    height={shot.height}
+                  />
+                </a>
+                <figcaption>
+                  <span class="cap">{item.caption}</span>
+                  <span>{item.note}</span>
+                </figcaption>
+              </figure>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="container">
+      <div class="cta-panel">
+        <div>
+          <p class="eyebrow">{t.download.eyebrow}</p>
+          <h2>{t.download.title}</h2>
+          <p class="lede mt-1">{t.download.lede}</p>
+        </div>
+        <div class="cta-side">
+          <span class="mono">{project.version}</span>
+          <div class="btn-row">
+            <a class="btn btn-primary" href={path(lang, "download")}>{t.nav.download}</a>
+            <a class="btn" href={path(lang, "docs")}>{t.nav.docs}</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -164,7 +213,7 @@ const dfmShot = screenshots.find((shot) => shot.id === "dfm")!;
         <p class="lede">{t.home.openBody}</p>
         <div class="btn-row mt-3">
           <a class="btn" href={project.repo} rel="noopener">{t.home.openSource}</a>
-          <a class="btn" href={path(lang, "license")}>{t.home.openLicense}</a>
+          <a class="btn" href={path(lang, "legal")}>{t.home.openLicense}</a>
         </div>
       </div>
     </div>

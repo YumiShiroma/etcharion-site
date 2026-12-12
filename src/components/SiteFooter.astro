@@ -13,11 +13,10 @@ const { lang } = Astro.props;
 const t = getCopy(lang);
 
 const links = [
-  { href: path(lang, "features"), label: t.nav.features },
-  { href: path(lang, "screenshots"), label: t.nav.screenshots },
+  { href: path(lang), label: t.nav.home },
   { href: path(lang, "download"), label: t.nav.download },
   { href: path(lang, "docs"), label: t.nav.docs },
-  { href: path(lang, "license"), label: t.nav.license },
+  { href: path(lang, "legal"), label: t.nav.license },
   { href: project.repo, label: t.footer.source, external: true },
   { href: project.issues, label: t.footer.issues, external: true },
 ];

@@ -2,17 +2,17 @@
 
 ## The job
 
-Six content pages — home, features, screenshots, download, docs, license —
-plus third-party notices and a 404. Each has an English and a Russian route.
-The navigation, footer, language switch, theme switch, page metadata and image
-markup are the same on every page. The output must be static, because GitHub
-Pages has no server.
+Four pages — landing, download, docs, legal — plus a 404. The landing carries
+the feature grid and the screenshot gallery. Each page has an English and a
+Russian route. The navigation, footer, language switch, theme switch, page
+metadata and image markup are the same on every page. The output must be static,
+because GitHub Pages has no server.
 
 ## The options
 
 **Pure HTML + CSS.** No build step, no dependency, the smallest possible
-surface. The cost is that the chrome is copied into 16 files. A change to the
-theme switch or the download card is a 16-file edit, and the copies drift.
+surface. The cost is that the chrome is copied into 10 files. A change to the
+theme switch or the download card is a 10-file edit, and the copies drift.
 The download file names still need a generator or a manual update, and
 screenshots still need a separate conversion step. The "no tooling"
 claim only holds while the site is three pages and one language.

@@ -7,7 +7,7 @@ English and Russian.
 ## Stack
 
 **Astro 7, static output.** The one-page decision record is
-[`docs/stack.md`](docs/stack.md). In short: six content pages in two
+[`docs/stack.md`](docs/stack.md). In short: four pages in two
 languages need a shared layout and a data layer, while the output still has to
 be plain HTML/CSS for GitHub Pages. Astro gives that
 without shipping a client framework; the only JavaScript is the theme switch,
@@ -79,8 +79,8 @@ corners, a single amber accent, Ubuntu Light for text and Hack for numbers and
 keys. The main surfaces are panel cards with a mono header strip; the landing
 page pairs the canvas card with a small status inspector for version, license
 and platforms. There are no stock illustrations or soft marketing shadows. Below
-1000 px the rail becomes the compact top bar. The landing page is product-first: one board crop, four jobs, two
-screenshots, one open-source strip. Build and release internals stay out of the
+1000 px the rail becomes the compact top bar. The landing page is product-first: one board crop, four jobs, eight feature
+cards, eight screenshots, a download call to action and an open-source strip. Build and release internals stay out of the
 product pages; the Linux source commands are inside a collapsed block on the
 Download page and the command line is collapsed on Docs.
 
@@ -140,7 +140,7 @@ src/
   i18n/              en.ts, ru.ts, getCopy
   layouts/Base.astro document shell, meta, theme bootstrap
   lib/               paths, inline code
-  pages/             routes; _sections/ holds the shared page bodies
+  pages/             the four routes; _sections/ holds the shared page bodies
   pages/ru/          the Russian routes
   styles/global.css  tokens from crates/ui/src/theme.rs and layout
 scripts/             link, contrast, version checks

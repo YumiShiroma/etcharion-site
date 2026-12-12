@@ -1,0 +1,105 @@
+---
+import type { Lang } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+import { getCopy } from "../../i18n";
+import { project } from "../../data/project";
+import licenseText from "../../content/legal/LICENSE.txt?raw";
+import notices from "../../content/legal/THIRD-PARTY.md?raw";
+import { marked } from "marked";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getCopy(lang);
+const body = notices.replace(/^# Third-party notices\s*\n+/, "");
+const source = body.replaceAll("](LICENSE)", `](${project.repo}/blob/master/LICENSE)`);
+const html = marked.parse(source) as string;
+---
+
+<Base
+  lang={lang}
+  slug="legal"
+  title={t.meta.license.title}
+  description={t.meta.license.description}
+>
+  <div class="container page-head">
+    <p class="eyebrow">{t.legal.eyebrow}</p>
+    <h1>{t.legal.title}</h1>
+    <p class="lede">{t.legal.lede}</p>
+  </div>
+
+  <section class="section-tight">
+    <div class="container split">
+      <div>
+        <h2>{t.license.summaryTitle}</h2>
+        <ul class="bullets mt-2">
+          {t.license.summary.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>{t.license.trademarkTitle}</h3>
+          <p class="muted mt-1">{t.license.trademarkBody}</p>
+          <p class="mt-2">
+            <a href={`${project.repo}/blob/master/TRADEMARK.md`} rel="noopener">
+              {t.license.trademarkLink} →
+            </a>
+          </p>
+        </div>
+        <div class="card">
+          <h3>{t.license.thirdPartyTitle}</h3>
+          <p class="muted mt-1">{t.license.thirdPartyBody}</p>
+          <p class="mt-2">
+            <a href="#third-party">{t.license.thirdPartyLink} →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>{t.license.fullTitle}</h2>
+      <p class="muted mt-1">{t.license.fullNote}</p>
+      <details class="license-details mt-2">
+        <summary>{t.license.fullSummary}</summary>
+        <pre class="license-text"><code>{licenseText}</code></pre>
+      </details>
+    </div>
+  </section>
+
+  <section class="section-tight" id="third-party">
+    <div class="container">
+      <div class="legal-notices">
+        <h2>{t.thirdParty.title}</h2>
+        <p class="lede mt-1">{t.thirdParty.lede}</p>
+        <p class="muted small mt-1">{t.thirdParty.note}</p>
+        <details class="details mt-2">
+          <summary>{t.thirdParty.title}</summary>
+          <div class="details-body prose legal-doc" set:html={html} />
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container split">
+      <div>
+        <h2>{t.license.siteTitle}</h2>
+        <p class="lede mt-1">{t.license.siteBody}</p>
+      </div>
+      <div class="card">
+        <p class="mono-label">{t.license.siteLabel}</p>
+        <p class="mt-1">
+          <a href={project.siteRepo} rel="noopener">{t.license.siteLink} →</a>
+        </p>
+        <p class="mono-label mt-3">{t.license.programLabel}</p>
+        <p class="mt-1">
+          <a href={project.repo} rel="noopener">{t.download.source.link} →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
