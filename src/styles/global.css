@@ -820,8 +820,71 @@ html.reveal-ready [data-reveal].is-visible {
 /* Inner pages */
 
 .page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
   padding: clamp(8rem, 13vw, 12rem) clamp(1rem, 4vw, 4rem) clamp(3rem, 6vw, 5rem);
   border-bottom: 1px solid var(--line);
+}
+
+.page-head-copy {
+  min-width: 0;
+}
+
+.page-head-visual {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.head-shot {
+  width: 100%;
+  margin: 0;
+}
+
+.head-shot img {
+  width: 100%;
+  height: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #070b10;
+}
+
+.head-shot figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  justify-content: space-between;
+  padding-top: 0.6rem;
+  color: var(--faint);
+  font-family: "Hack", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.head-icon-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.2rem;
+  padding-bottom: 0.4rem;
+}
+
+.head-icon {
+  width: clamp(140px, 18vw, 250px);
+  height: auto;
+  color: var(--accent);
+}
+
+.head-icon-label {
+  color: var(--faint);
+  font-family: "Hack", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .page-head .no {
@@ -1686,5 +1749,21 @@ pre {
 
   .support-row > :last-child {
     grid-column: 2;
+  }
+}
+
+
+@media (max-width: 1000px) {
+  .page-head {
+    grid-template-columns: 1fr;
+  }
+
+  .page-head-visual {
+    justify-content: flex-start;
+    margin-top: 2rem;
+  }
+
+  .head-icon-wrap {
+    align-items: flex-start;
   }
 }

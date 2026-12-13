@@ -1,6 +1,8 @@
 ---
 import type { Lang } from "../../i18n";
 import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Picture from "../../components/Picture.astro";
 import { getCopy } from "../../i18n";
 import { project } from "../../data/project";
 
@@ -15,11 +17,24 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
 ---
 
 <Base lang={lang} slug="download" title={t.meta.download.title} description={t.meta.download.description}>
-  <div class="page-head">
-    <p class="no">{t.download.eyebrow} / 01</p>
-    <h1>{t.download.title}</h1>
-    <p class="lede">{t.download.lede}</p>
-  </div>
+  <PageHead no={`${t.download.eyebrow} / 01`} title={t.download.title} lede={t.download.lede}>
+    <Fragment slot="visual">
+      <figure class="head-shot">
+        <Picture
+          file="cam-overview"
+          alt={`CAM view of the ${t.v12.credit} sample board`}
+          width={1600}
+          height={858}
+          loading="eager"
+          sizes="(max-width: 1000px) 100vw, 42vw"
+        />
+        <figcaption>
+          <span>CAM view</span>
+          <span>{t.v12.credit}</span>
+        </figcaption>
+      </figure>
+    </Fragment>
+  </PageHead>
 
   <section class="page-body">
     <div class="section-head">

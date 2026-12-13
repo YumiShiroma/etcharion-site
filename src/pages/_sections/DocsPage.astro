@@ -1,6 +1,8 @@
 ---
 import type { Lang } from "../../i18n";
 import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Picture from "../../components/Picture.astro";
 import { getCopy } from "../../i18n";
 import { project } from "../../data/project";
 import { inline } from "../../lib/text";
@@ -25,11 +27,24 @@ const moreLinks = t.docs.more.links.slice(0, 4);
 ---
 
 <Base lang={lang} slug="docs" title={t.meta.docs.title} description={t.meta.docs.description}>
-  <div class="page-head">
-    <p class="no">02 / {t.docs.eyebrow}</p>
-    <h1>{t.docs.title}</h1>
-    <p class="lede">{t.docs.lede}</p>
-  </div>
+  <PageHead no={`02 / ${t.docs.eyebrow}`} title={t.docs.title} lede={t.docs.lede}>
+    <Fragment slot="visual">
+      <figure class="head-shot">
+        <Picture
+          file="help"
+          alt={`Help and shortcuts window on the ${t.v12.credit} sample board`}
+          width={1600}
+          height={858}
+          loading="eager"
+          sizes="(max-width: 1000px) 100vw, 42vw"
+        />
+        <figcaption>
+          <span>F1 · Help</span>
+          <span>{t.v12.credit}</span>
+        </figcaption>
+      </figure>
+    </Fragment>
+  </PageHead>
 
   <section class="page-body">
     <div class="split">

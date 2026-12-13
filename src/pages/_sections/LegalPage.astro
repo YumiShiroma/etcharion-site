@@ -1,6 +1,7 @@
 ---
 import type { Lang } from "../../i18n";
 import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
 import { getCopy } from "../../i18n";
 import { project } from "../../data/project";
 import licenseText from "../../content/legal/LICENSE.txt?raw";
@@ -44,11 +45,16 @@ const licenseBlocks = licenseRaw.slice(1).map((block) => {
   title={t.meta.license.title}
   description={t.meta.license.description}
 >
-  <div class="page-head">
-    <p class="no">03 / {t.legal.eyebrow}</p>
-    <h1>{t.legal.title}</h1>
-    <p class="lede">{t.legal.lede}</p>
-  </div>
+  <PageHead no={`03 / ${t.legal.eyebrow}`} title={t.legal.title} lede={t.legal.lede}>
+    <span slot="visual" class="head-icon-wrap">
+      <svg class="head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6.5 3.5h7l4 4v13h-11z"></path>
+        <path d="M13.5 3.5v4h4"></path>
+        <path d="M9 12h6M9 15h6M9 18h4"></path>
+      </svg>
+      <span class="head-icon-label">{project.license}</span>
+    </span>
+  </PageHead>
 
   <section class="page-body">
     <div class="split">

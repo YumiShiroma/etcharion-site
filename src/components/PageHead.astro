@@ -1,0 +1,18 @@
+---
+interface Props {
+  no: string;
+  title: string;
+  lede: string;
+}
+
+const { no, title, lede } = Astro.props;
+---
+
+<div class="page-head">
+  <div class="page-head-copy">
+    <p class="no">{no}</p>
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+  </div>
+  <div class="page-head-visual"><slot name="visual" /></div>
+</div>

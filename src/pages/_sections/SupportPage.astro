@@ -1,6 +1,7 @@
 ---
 import type { Lang } from "../../i18n";
 import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
 import { getCopy } from "../../i18n";
 import { project } from "../../data/project";
 
@@ -33,11 +34,15 @@ const ways = [
   title={t.meta.support.title}
   description={t.meta.support.description}
 >
-  <div class="page-head">
-    <p class="no">04 / {t.support.eyebrow}</p>
-    <h1>{t.support.title}</h1>
-    <p class="lede">{t.support.lede}</p>
-  </div>
+  <PageHead no={`04 / ${t.support.eyebrow}`} title={t.support.title} lede={t.support.lede}>
+    <span slot="visual" class="head-icon-wrap">
+      <svg class="head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20.2S4.5 15.5 4.5 10.1A4.1 4.1 0 0 1 12 7.3a4.1 4.1 0 0 1 7.5 2.8c0 5.4-7.5 10.1-7.5 10.1Z"></path>
+        <path d="M12 10.5v4M10 12.5h4"></path>
+      </svg>
+      <span class="head-icon-label">Boosty · DonationAlerts</span>
+    </span>
+  </PageHead>
 
   <section class="page-body">
     <div class="split">
