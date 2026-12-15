@@ -125,7 +125,7 @@ export const en = {
     screenshotsEyebrow: "Screenshots",
     closerTitle: "A closer look.",
     closerLede:
-      "The layer stack and a DFM run on the sample board, drawn from the current interface.",
+      "The layer stack and a DFM run on the sample board. Both are live captures, not mockups.",
     openEyebrow: "Open source",
     platforms: "Platforms",
     openTitle: "Open source. Local by default.",
@@ -190,9 +190,9 @@ export const en = {
     },
     gallery: {
       no: "02 / Gallery",
-      title: "The interface, frame by frame.",
+      title: "Captured from the running program.",
       note:
-        "Every frame is the current interface on the KiCad demos sample board. Click any frame to enlarge it.",
+        "No mockups, no staged renders and no customer boards. The sample board is from KiCad demos; click any frame to enlarge it.",
     },
     help: {
       no: "03 / In the app",
@@ -328,9 +328,9 @@ export const en = {
   screenshotsPage: {
     eyebrow: "Screenshots",
     openFull: "Open the full image",
-    title: "The interface, frame by frame.",
+    title: "Captured from the running program.",
     lede:
-      "The current interface on the sample board, frame by frame. No customer boards are shown.",
+      "No mockups, no staged renders and no customer boards. Every frame is a live capture of the current build on the sample board.",
     note:
       "The sample board is sample_pcb_for_figcraft, the sample used for the project's design work. The checks are real; the profile is a published fabricator table.",
     items: {
@@ -349,8 +349,8 @@ export const en = {
       panel: {
         caption: "Panel",
         alt:
-          "The Panelize dock over the sample board: a 2 by 2 array, V-cut attachment, rails and fiducials, with the workspace layer stack on the right.",
-        note: "A 2 × 2 array with V-cut, rails and fiducials, before the build.",
+          "A 2 by 2 tab-routed panel of the sample board with rails, fiducials and mouse bites, the Panelize controls on the left and the panel's layer stack on the right.",
+        note: "A 2 × 2 panel with tabs, rails and fiducials: 152.40 × 158.40 mm.",
       },
       stencil: {
         caption: "Stencil",
@@ -379,8 +379,8 @@ export const en = {
       apertures: {
         caption: "Apertures",
         alt:
-          "The Aperture library: rounded-rectangle codes on the left, D14 selected, and a preview of its 1.000 by 1.450 mm rounded rectangle.",
-        note: "D14 rounded rectangle, 1.000 × 1.450 mm, in the aperture library.",
+          "The Aperture editor: a D-code selector, shape palette, size field, and a large preview of a 4.50 mm circle on a grid.",
+        note: "A 4.50 mm circle in the aperture editor, with the shape palette and preview.",
       },
     },
   },
@@ -604,7 +604,7 @@ export const en = {
     siteEyebrow: "This site",
     siteHeading: "Static, local, no account.",
     siteBody:
-      "The site is static: no cookies, no analytics, no account. The screenshots show the current interface on the sample board. The site source is separate from the program source.",
+      "The site is static: no cookies, no analytics, no account. The screenshots are live captures of the sample board. The site source is separate from the program source.",
     siteLink: "Site repository",
     programLink: "Program repository",
   },
