@@ -124,10 +124,10 @@ installer and the portable zip; the Download page says so.
 ## Screenshot pipeline
 
 The screenshots are full-window captures at 1920 × 1080 from the running
-program; the bottom status card is cleaned out so no local path appears.
-Gallery frames are stored as 1600 × 900 and 800 × 450 WebP and AVIF; the landing
-hero is a tighter crop at 1600 × 1465 and 800 × 732. The `Picture` component
-serves AVIF first, WebP second, with width, height, `srcset` and `sizes`.
+program, including the bottom-left status card. Gallery frames are stored as
+1600 × 900 and 800 × 450 WebP and AVIF; the landing hero is a tighter crop at
+1600 × 1465 and 800 × 732. The `Picture` component serves AVIF first, WebP
+second, with width, height, `srcset` and `sizes`.
 
 Used in the site:
 
