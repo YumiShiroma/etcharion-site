@@ -104,14 +104,13 @@ on Download and the command line is collapsed on Docs.
 
 ## Content rules
 
-- Screenshots are live captures of `~/bin/etcharion` on
-  `sample_pcb_for_figcraft` only. No mockups, no staged renders, no customer
-  boards, no customer names or paths.
+- Screenshots are renders of the current interface on `sample_pcb_for_figcraft`
+  only. No customer boards, customer names or paths.
 - `src/content/legal/` contains `LICENSE.txt`, `THIRD-PARTY.md` and
   `TRADEMARK.md` copied verbatim from the public program repository at commit
   `ed24d7f1`. The site renders the first two; the trademark policy is linked
   to the repository so there is one authoritative copy.
-- No private working papers, mockups or design sources are used. Every screenshot is a live capture of the running program.
+- No customer data or private boards are used. Every screenshot shows the current interface on the public sample board.
 
 ## Before publishing
 
@@ -123,10 +122,10 @@ installer and the portable zip; the Download page says so.
 
 ## Screenshot pipeline
 
-The screenshots were captured at 1920 × 1080 from the running program, with the
+The screenshots were rendered at 1920 × 1080 from the current interface, with the
 bottom status line cropped so no local path appears. Gallery frames are stored as
 1600 × 858 and 800 × 429 WebP and AVIF; the landing hero is a tighter crop at
-1600 × 1488 and 800 × 744. The `Picture` component serves AVIF first, WebP
+1600 × 1465 and 800 × 733. The `Picture` component serves AVIF first, WebP
 second, with width, height, `srcset` and `sizes`.
 
 Used in the site:
@@ -136,15 +135,15 @@ Used in the site:
 | `hero-board` | Tight crop of the CAM canvas for the landing page |
 | `cam-overview` | CAM view with a selected copper region and the inspector |
 | `dfm-report` | DFM report against a rigid-fab profile |
-| `panel-2x2` | 2 × 2 V-cut panel with rails and fiducials |
+| `panel-2x2` | Panelize dock: a 2 × 2 array with V-cut, rails and fiducials |
 | `stencil` | Stencil dock with paste layers and aperture overrides |
-| `export` | Export dialog with the five format cards and options |
+| `export` | Export dialog with six format cards; NC Mill is marked as coming later |
 | `help` | Help & shortcuts window |
 | `reports` | Reports window on the D-codes tab |
-| `apertures` | Aperture editor with a 4.50 mm circle |
+| `apertures` | Aperture library with the D14 rounded rectangle |
 
 The source PNGs are not committed; only the compressed assets are. To replace
-one, capture the frame, crop to 1920 × 1030, resize to 1600 × 858 and 800 × 429,
+one, export the frame, crop to 1920 × 1030, resize to 1600 × 858 and 800 × 429,
 and write the four files with the same base name.
 
 ## Layout
