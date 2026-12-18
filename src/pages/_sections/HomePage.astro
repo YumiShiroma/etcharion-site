@@ -14,6 +14,16 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getCopy(lang);
+const tickerItems = [
+  "Gerber X2",
+  "Excellon",
+  "ODB++",
+  "IPC-2581",
+  "NC Drill",
+  "DXF",
+  t.v12.credit,
+  "GPL-3.0-or-later",
+];
 ---
 
 <Base lang={lang} slug="" title={t.meta.home.title} description={t.meta.home.description}>
@@ -54,6 +64,18 @@ const t = getCopy(lang);
     </div>
     <span class="corner br">{t.v12.credit}<br />{project.sampleBoard}</span>
   </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {
+        [0, 1].map(() => (
+          <div class="ticker-group">
+            {tickerItems.map((item) => <span>{item}</span>)}
+          </div>
+        ))
+      }
+    </div>
+  </div>
 
   <section class="index" id="workflow">
     {
