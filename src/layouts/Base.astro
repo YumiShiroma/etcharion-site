@@ -73,6 +73,7 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
   </head>
   <body>
     <div class="tech-bg" aria-hidden="true"></div>
+    <div class="cursor-crosshair" aria-hidden="true"><span></span></div>
     <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">{t.common.skip}</a>
     <TopBar lang={lang} slug={slug} />
@@ -149,14 +150,18 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
       }
 
       const pointerQuery = window.matchMedia("(pointer: fine)");
-      if (!reducedMotion && pointerQuery.matches) {
-        window.addEventListener(
-          "pointermove",
-          (event) => {
-            root.style.setProperty("--mx", `${event.clientX}px`);
-            root.style.setProperty("--my", `${event.clientY}px`);
-          },
-          { passive: true },
+      if (pointerQuery.matches) {
+        const movePointer = (event: PointerEvent) => {
+          root.style.setProperty("--mx", `${event.clientX}px`);
+          root.style.setProperty("--my", `${event.clientY}px`);
+          root.style.setProperty("--pointer", "1");
+        };
+        window.addEventListener("pointermove", movePointer, { passive: true });
+        document.addEventListener("pointerleave", () =>
+          root.style.setProperty("--pointer", "0"),
+        );
+        window.addEventListener("blur", () =>
+          root.style.setProperty("--pointer", "0"),
         );
       }
 

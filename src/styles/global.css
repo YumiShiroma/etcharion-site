@@ -24,6 +24,7 @@ html {
   scroll-behavior: smooth;
   --mx: 50%;
   --my: 28%;
+  --pointer: 0;
   --scroll: 0;
 }
 
@@ -1794,30 +1795,72 @@ body {
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(
-    ellipse 90% 80% at var(--mx) var(--my),
+    ellipse 85% 75% at 50% 25%,
     #000 0%,
-    rgba(0, 0, 0, 0.5) 55%,
+    rgba(0, 0, 0, 0.55) 55%,
     transparent 100%
   );
   mask-image: radial-gradient(
-    ellipse 90% 80% at var(--mx) var(--my),
+    ellipse 85% 75% at 50% 25%,
     #000 0%,
-    rgba(0, 0, 0, 0.5) 55%,
+    rgba(0, 0, 0, 0.55) 55%,
     transparent 100%
   );
   opacity: 0.75;
   animation: grid-drift 38s linear infinite;
 }
 
-.tech-bg::after {
+.cursor-crosshair {
+  position: fixed;
+  z-index: 45;
+  top: 0;
+  left: 0;
+  display: none;
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+  opacity: var(--pointer);
+  pointer-events: none;
+  transform: translate3d(var(--mx), var(--my), 0) translate(-50%, -50%);
+  transition: opacity 0.2s ease;
+}
+
+.cursor-crosshair::before,
+.cursor-crosshair::after {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    520px circle at var(--mx) var(--my),
-    var(--spot),
-    transparent 65%
-  );
+  background: currentColor;
+  opacity: 0.8;
   content: "";
+}
+
+.cursor-crosshair::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.cursor-crosshair::after {
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.cursor-crosshair span {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+@media (pointer: fine) {
+  .cursor-crosshair {
+    display: block;
+  }
 }
 
 .scroll-progress {
