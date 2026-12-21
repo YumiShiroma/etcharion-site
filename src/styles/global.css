@@ -2308,3 +2308,139 @@ html.reveal-ready [data-reveal] {
     transform: none !important;
   }
 }
+
+/* Download overview */
+
+.platform-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.platform-index a {
+  display: block;
+  padding: 1.4rem 1.2rem;
+  border-right: 1px solid var(--line);
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.platform-index a:last-child {
+  border-right: 0;
+}
+
+.platform-index a:hover {
+  background: rgba(var(--accent-rgb) / 0.04);
+}
+
+.platform-index .no {
+  color: var(--accent);
+  font-family: "Hack", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.platform-index h3 {
+  margin: 0.7rem 0 0.3rem;
+  font-size: 1.25rem;
+}
+
+.platform-index p {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.platform-release {
+  margin: 0;
+  padding: 0.85rem clamp(1rem, 4vw, 4rem);
+  border-bottom: 1px solid var(--line);
+  color: var(--faint);
+  font-family: "Hack", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.page-body[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.platform-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.platform-notes.single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 72ch;
+}
+
+.platform-notes h3 {
+  margin-bottom: 0.8rem;
+  color: var(--faint);
+  font-family: "Hack", monospace;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.platform-notes h3:not(:first-child) {
+  margin-top: 1.6rem;
+}
+
+.platform-notes p,
+.platform-notes li {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.platform-notes p + p {
+  margin-top: 0.8rem;
+}
+
+.platform-notes .rows-list {
+  margin: 0;
+}
+
+.platform-notes pre {
+  margin-top: 1rem;
+}
+
+@media (max-width: 1000px) {
+  .platform-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .platform-index a:nth-child(2) {
+    border-right: 0;
+  }
+
+  .platform-index a:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .platform-notes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .platform-index {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-index a {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .platform-index a:last-child {
+    border-bottom: 0;
+  }
+}

@@ -394,9 +394,12 @@ export const ru: Copy = {
       "Windows 10/11 x64, macOS arm64 и Linux x86_64. Выберите пакет или соберите из исходников.",
     versionLabel: "Dev-сборка",
     releaseLink: "Открыть GitHub Releases",
+    releaseNoteCommon:
+      "Все пакеты собирает workflow packages на GitHub, а к последнему релизу их прикладывают вручную. Если в релизе пусто, соберите из исходников ниже.",
     windows: {
       eyebrow: "Windows",
       title: "Windows 10/11 x64",
+      indexNote: "Установщик NSIS для x64 · сначала Vulkan, затем DX12",
       body:
         "Пользовательский установщик NSIS содержит программу, LICENSE и THIRD-PARTY.md и создаёт ярлыки в меню «Пуск» и на рабочем столе. Портативного ZIP в текущем пакете нет.",
       installer: "Установщик",
@@ -405,8 +408,6 @@ export const ru: Copy = {
       installerNote:
         "Установка для текущего пользователя; деинсталлятор удаляет программу и ярлыки, но сохраняет настройки.",
       primary: "Открыть GitHub Releases",
-      releaseNote:
-        "Установщик вручную прикладывается к последнему релизу GitHub. Если список пуст, соберите из исходников ниже.",
       requirements: [
         "Windows 10 или 11, x64.",
         "Сначала Vulkan, затем DX12: если ни один бэкенд не нашёл адаптер, окно сообщает об этом и закрывается.",
@@ -421,6 +422,7 @@ export const ru: Copy = {
     macos: {
       eyebrow: "macOS",
       title: "macOS на Apple Silicon",
+      indexNote: "ZIP и DMG для Apple Silicon · Metal",
       homeLabel: "Бандл macOS (arm64)",
       body:
         "arm64-бандл приложения для macOS 12 и новее с рендером на Metal. Скрипт сборки умеет собрать Intel-бандл с TARGET=x86_64-apple-darwin.",
@@ -429,8 +431,6 @@ export const ru: Copy = {
       dmg: "DMG",
       dmgNote: "Тот же бандл в виде образа диска.",
       primary: "Открыть GitHub Releases",
-      releaseNote:
-        "ZIP и DMG собирает workflow packages и вручную прикладывает к последнему релизу GitHub.",
       requirementsTitle: "Требования",
       requirements: [
         "macOS 12 или новее, Apple Silicon (arm64); для Intel — сборка с TARGET=x86_64-apple-darwin.",
@@ -444,15 +444,19 @@ export const ru: Copy = {
     },
     linux: {
       title: "Linux",
+      indexTitle: "Linux x86_64",
+      indexNote: "tar.gz, .deb, RPM, Arch/AUR, AppImage, Flatpak",
       packagesLabel: "Пакеты Linux",
       distroTitle: "Пакеты для основных семейств Linux.",
       distroBody:
         "Тот же бинарник с desktop-файлом, AppStream-метаданными, иконками и документацией. Для окна нужен драйвер Vulkan 1.2; выберите пакет или соберите из исходников ниже.",
-      releaseNote:
-        "Linux-пакеты вручную прикладываются к последнему релизу GitHub; сборка из исходников работает всегда.",
+      runtimeTitle: "Среда выполнения",
+      runtimeNote:
+        "Пакеты не содержат драйверы Vulkan. Для окна нужен драйвер Vulkan 1.2 (mesa-vulkan-drivers, vulkan-intel, vulkan-radeon или vulkan-nvidia); консольные команды работают без GPU. Печать на системный принтер идёт через CUPS lp.",
       body:
         "Сборка из исходников с закреплённым Rust. Тот же код даёт установщик Windows, бандл macOS и все Linux-пакеты.",
       buildLink: "Собрать из исходников на Linux",
+      requirementsTitle: "Требования к сборке",
       requirements: [
         "Linux с X11 или Wayland.",
         "Rust 1.100.1 (закреплён в rust-toolchain.toml; MSRV 1.95).",
@@ -475,11 +479,14 @@ export const ru: Copy = {
     },
     after: {
       title: "Первый запуск",
+      heading: "Открыть плату. Нажать F1.",
+      lede: "Горячие клавиши одинаковы на всех платформах; файлы остаются на компьютере.",
+      stepsTitle: "Шаги",
       steps: [
         "Откройте папку Gerber, отдельный Gerber или файл сверловки, папку или архив ODB++, документ IPC-2581, чертёж DXF или проект .etchio.",
         "Нажмите F, чтобы вписать плату; F1 открывает «Справку и клавиши».",
-        "Если окно не появилось, прочитайте журнал запуска: ~/.local/state/etcharion/startup.log в Linux и macOS, %LOCALAPPDATA%\\etcharion\\startup.log в Windows.",
       ],
+      logTitle: "Если окно не появилось",
     },
     verify: {
       title: "Проверить сборку",
@@ -489,6 +496,8 @@ export const ru: Copy = {
     },
     source: {
       title: "Исходники",
+      indexTitle: "Сборка из исходников",
+      indexNote: "Rust 1.100.1 · X11 или Wayland · Vulkan 1.2",
       body:
         "Etcharion распространяется по GPL-3.0-or-later. Исходники, трекер ошибок и список релизов — в публичном репозитории; у сайта свой репозиторий.",
       link: "Открыть репозиторий",

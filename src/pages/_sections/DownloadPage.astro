@@ -15,6 +15,9 @@ const t = getCopy(lang);
 const setup = `Etcharion-${project.version}-x64-setup.exe`;
 const macZip = `Etcharion-${project.version}-macos-arm64.zip`;
 const macDmg = `Etcharion-${project.version}-macos-arm64.dmg`;
+
+const linuxBody = (body: string) =>
+  body.replaceAll("{version}", project.version).replaceAll("{stage}", project.stage);
 ---
 
 <Base lang={lang} slug="download" title={t.meta.download.title} description={t.meta.download.description}>
@@ -37,6 +40,30 @@ const macDmg = `Etcharion-${project.version}-macos-arm64.dmg`;
     </Fragment>
   </PageHead>
 
+  <nav class="platform-index" aria-label={t.home.platforms}>
+    <a href="#windows">
+      <span class="no">01 / {t.download.windows.eyebrow}</span>
+      <h3>{t.download.windows.title}</h3>
+      <p>{t.download.windows.indexNote}</p>
+    </a>
+    <a href="#macos">
+      <span class="no">02 / {t.download.macos.eyebrow}</span>
+      <h3>{t.download.macos.title}</h3>
+      <p>{t.download.macos.indexNote}</p>
+    </a>
+    <a href="#linux">
+      <span class="no">03 / {t.download.linux.title}</span>
+      <h3>{t.download.linux.indexTitle}</h3>
+      <p>{t.download.linux.indexNote}</p>
+    </a>
+    <a href="#source">
+      <span class="no">04 / {t.download.source.title}</span>
+      <h3>{t.download.source.indexTitle}</h3>
+      <p>{t.download.source.indexNote}</p>
+    </a>
+  </nav>
+  <p class="platform-release">{t.download.releaseNoteCommon}</p>
+
   <section class="page-body" id="windows">
     <div class="section-head">
       <span class="no">01 / {t.download.windows.eyebrow}</span>
@@ -54,14 +81,17 @@ const macDmg = `Etcharion-${project.version}-macos-arm64.dmg`;
         <a href={project.releases} rel="noopener">{t.download.windows.primary} →</a>
       </div>
     </div>
-    <p class="note-line">{t.download.windows.releaseNote}</p>
-    <div class="split" style="margin-top:2.5rem">
-      <span class="no">01a / {t.download.windows.requirementsTitle}</span>
-      <div><h2>{t.download.windows.requirementsTitle}</h2></div>
+    <div class="platform-notes">
       <div>
+        <h3>{t.download.windows.requirementsTitle}</h3>
         <ul class="rows-list">
           {t.download.windows.requirements.map((item) => <li>{item}</li>)}
         </ul>
+      </div>
+      <div>
+        <h3>{t.download.windows.unblockTitle}</h3>
+        <p>{t.download.windows.unblockBody}</p>
+        <pre>{t.download.windows.unblockCommand}</pre>
       </div>
     </div>
   </section>
@@ -92,15 +122,15 @@ const macDmg = `Etcharion-${project.version}-macos-arm64.dmg`;
         <a href={project.releases} rel="noopener">{t.download.macos.primary} →</a>
       </div>
     </div>
-    <p class="note-line">{t.download.macos.releaseNote}</p>
-    <div class="split" style="margin-top:2.5rem">
-      <span class="no">02a / {t.download.macos.requirementsTitle}</span>
-      <div><h2>{t.download.macos.requirementsTitle}</h2></div>
+    <div class="platform-notes">
       <div>
+        <h3>{t.download.macos.requirementsTitle}</h3>
         <ul class="rows-list">
           {t.download.macos.requirements.map((item) => <li>{item}</li>)}
         </ul>
-        <p class="mono-line">{t.download.macos.gatekeeperTitle}</p>
+      </div>
+      <div>
+        <h3>{t.download.macos.gatekeeperTitle}</h3>
         <p>{t.download.macos.gatekeeperBody}</p>
         <pre>{t.download.macos.gatekeeperCommand}</pre>
       </div>
@@ -120,23 +150,31 @@ const macDmg = `Etcharion-${project.version}-macos-arm64.dmg`;
             <span class="no">{row.no}</span>
             <div>
               <h3>{row.name}</h3>
-              <p>{row.body.replaceAll("{version}", project.version).replaceAll("{stage}", project.stage)}</p>
+              <p>{linuxBody(row.body)}</p>
             </div>
             <a href={project.releases} rel="noopener">{t.download.releaseLink} →</a>
           </div>
         ))
       }
     </div>
-    <p class="note-line">{t.download.linux.releaseNote}</p>
+    <div class="platform-notes single">
+      <div>
+        <h3>{t.download.linux.runtimeTitle}</h3>
+        <p>{t.download.linux.runtimeNote}</p>
+      </div>
+    </div>
   </section>
 
   <section class="page-body" id="source">
-    <div class="split">
+    <div class="section-head">
       <span class="no">04 / {t.download.source.title}</span>
+      <h2>{t.download.linux.buildLink}</h2>
+      <p>{t.download.linux.body}</p>
+    </div>
+    <div class="platform-notes">
       <div>
-        <h2>{t.download.linux.buildLink}</h2>
-        <p>{t.download.linux.body}</p>
-        <ul>
+        <h3>{t.download.linux.requirementsTitle}</h3>
+        <ul class="rows-list">
           {t.download.linux.requirements.map((item) => <li>{item}</li>)}
         </ul>
         <p class="mono-line">{t.download.linux.apt}</p>
@@ -145,25 +183,32 @@ const macDmg = `Etcharion-${project.version}-macos-arm64.dmg`;
       <div>
         <p>{t.download.linux.clone}</p>
         <pre>{t.download.linux.commands.join("\n")}</pre>
-        <p class="mono-line">{t.download.linux.openBoard}</p>
+        <h3>{t.download.linux.openBoard}</h3>
         <pre>{t.download.linux.openCommand}</pre>
       </div>
     </div>
   </section>
 
-  <section class="page-body">
-    <div class="split">
+  <section class="page-body" id="first-launch">
+    <div class="section-head">
       <span class="no">05 / {t.download.after.title}</span>
+      <h2>{t.download.after.heading}</h2>
+      <p>{t.download.after.lede}</p>
+    </div>
+    <div class="platform-notes">
       <div>
-        <h2>{t.download.after.title}</h2>
+        <h3>{t.download.after.stepsTitle}</h3>
         <ol class="rows-list">
           {t.download.after.steps.map((step) => <li>{step}</li>)}
         </ol>
       </div>
       <div>
-        <h2>{t.download.windows.unblockTitle}</h2>
-        <p>{t.download.windows.unblockBody}</p>
-        <pre>{t.download.windows.unblockCommand}</pre>
+        <h3>{t.download.verify.title}</h3>
+        <p>{t.download.verify.body}</p>
+        <pre>{t.download.verify.commands.join("\n")}</pre>
+        <h3>{t.download.after.logTitle}</h3>
+        <p>{t.docs.trouble.body}</p>
+        <p class="mono-line">{t.docs.trouble.linux}<br />{t.docs.trouble.windows}</p>
       </div>
     </div>
   </section>

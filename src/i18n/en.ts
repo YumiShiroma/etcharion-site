@@ -392,9 +392,12 @@ export const en = {
       "Windows 10/11 x64, macOS arm64 and Linux x86_64. Choose a package or build from source.",
     versionLabel: "Development build",
     releaseLink: "Open GitHub Releases",
+    releaseNoteCommon:
+      "All packages are built by the GitHub packages workflow and attached to the latest release by hand. If a release has no files, build from source below.",
     windows: {
       eyebrow: "Windows",
       title: "Windows 10/11 x64",
+      indexNote: "NSIS installer for x64 · Vulkan first, DX12 second",
       body:
         "The per-user NSIS installer contains the program, LICENSE and THIRD-PARTY.md, and creates Start Menu and Desktop shortcuts. The current package has no portable zip.",
       installer: "Installer",
@@ -403,8 +406,6 @@ export const en = {
       installerNote:
         "Per-user install; the uninstaller removes the program and shortcuts but keeps your settings.",
       primary: "Open GitHub Releases",
-      releaseNote:
-        "The setup is attached to the latest GitHub release by hand. If the list is empty, build from source below.",
       requirements: [
         "Windows 10 or 11, x64.",
         "Vulkan first and DX12 second: if neither backend reports an adapter, the window names both and exits.",
@@ -419,6 +420,7 @@ export const en = {
     macos: {
       eyebrow: "macOS",
       title: "macOS on Apple Silicon",
+      indexNote: "ZIP and DMG for Apple Silicon · Metal",
       homeLabel: "macOS bundle (arm64)",
       body:
         "An arm64 application bundle for macOS 12 and newer, drawn with Metal. The packaging script also builds an Intel bundle with TARGET=x86_64-apple-darwin.",
@@ -427,8 +429,6 @@ export const en = {
       dmg: "DMG",
       dmgNote: "The same bundle as a disk image.",
       primary: "Open GitHub Releases",
-      releaseNote:
-        "The ZIP and DMG are built by the packages workflow and attached to the latest GitHub release.",
       requirementsTitle: "Requirements",
       requirements: [
         "macOS 12 or newer, Apple Silicon (arm64); an Intel build uses TARGET=x86_64-apple-darwin.",
@@ -442,15 +442,19 @@ export const en = {
     },
     linux: {
       title: "Linux",
+      indexTitle: "Linux x86_64",
+      indexNote: "tar.gz, .deb, RPM, Arch/AUR, AppImage, Flatpak",
       packagesLabel: "Linux packages",
       distroTitle: "Packages for the common Linux families.",
       distroBody:
         "The same binary with desktop entry, AppStream metadata, icons and documentation. The window needs a Vulkan 1.2 driver; pick a package or build from source below.",
-      releaseNote:
-        "Linux packages are attached to the latest GitHub release by hand; the source build always works.",
+      runtimeTitle: "Runtime",
+      runtimeNote:
+        "Packages do not bundle Vulkan drivers. The window needs a Vulkan 1.2 driver such as mesa-vulkan-drivers, vulkan-intel, vulkan-radeon or vulkan-nvidia; the headless commands work without a GPU. Printing to a system printer uses CUPS lp.",
       body:
         "Build from source with the pinned Rust toolchain. The same source produces the Windows installer, the macOS bundle and every Linux package.",
       buildLink: "Build from source on Linux",
+      requirementsTitle: "Build requirements",
       requirements: [
         "Linux on X11 or Wayland.",
         "Rust 1.100.1 (pinned in rust-toolchain.toml; MSRV 1.95).",
@@ -473,11 +477,14 @@ export const en = {
     },
     after: {
       title: "First launch",
+      heading: "Open a board. Press F1.",
+      lede: "The same shortcuts work on every platform; files stay on the machine.",
+      stepsTitle: "Steps",
       steps: [
         "Open a Gerber folder, a single Gerber or drill file, an ODB++ job folder or archive, an IPC-2581 file, a DXF drawing or an .etchio project.",
         "Press F to fit the board; F1 opens Help & shortcuts.",
-        "If no window appears, read the startup log: ~/.local/state/etcharion/startup.log on Linux and macOS, %LOCALAPPDATA%\\etcharion\\startup.log on Windows.",
       ],
+      logTitle: "If no window appears",
     },
     verify: {
       title: "Verify the build",
@@ -487,6 +494,8 @@ export const en = {
     },
     source: {
       title: "Source",
+      indexTitle: "Build from source",
+      indexNote: "Rust 1.100.1 · X11 or Wayland · Vulkan 1.2",
       body:
         "Etcharion is GPL-3.0-or-later. The source, the issue tracker and the release list are in the public repository; the site has its own repository.",
       link: "Open the repository",
