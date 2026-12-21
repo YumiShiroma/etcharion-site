@@ -13,7 +13,7 @@ export const project = {
   releases: "https://github.com/yumi_shiroma/etcharion/releases",
   license: "GPL-3.0-or-later",
   sampleBoard: "sample_pcb_for_figcraft",
-  sourceCommit: "ed24d7f1",
+  sourceCommit: "75752888",
   support: {
     // Fill these when the accounts are ready.
     boosty: "",

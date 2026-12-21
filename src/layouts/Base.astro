@@ -131,9 +131,11 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
         const probe = `${navigator.userAgent} ${platform}`;
         const key = /Windows|Win32|Win64/i.test(probe)
           ? "windows"
-          : /Linux|X11/i.test(probe) && !/Android/i.test(probe)
-            ? "linux"
-            : "other";
+          : /Mac|iPhone|iPad|iPod/i.test(probe)
+            ? "macos"
+            : /Linux|X11/i.test(probe) && !/Android/i.test(probe)
+              ? "linux"
+              : "other";
         const suffix = key[0].toUpperCase() + key.slice(1);
         const label = osButton.dataset[`label${suffix}`];
         const href = osButton.dataset[`href${suffix}`];

@@ -29,7 +29,7 @@ const tickerItems = [
 <Base lang={lang} slug="" title={t.meta.home.title} description={t.meta.home.description}>
   <section class="hero">
     <span class="side-label">Etcharion / CAM-DFM · open source</span>
-    <span class="corner tr">Gerber X2 · Excellon<br />ODB++ · IPC-2581</span>
+    <span class="corner tr">Gerber X2 · Excellon · DXF<br />ODB++ · IPC-2581</span>
     <div class="hero-board">
       <Picture
         file="hero-board-clean"
@@ -52,9 +52,11 @@ const tickerItems = [
           data-os-download
           data-label-windows={t.home.primary}
           data-label-linux={t.home.linuxPrimary}
+          data-label-macos={t.home.macosPrimary}
           data-label-other={t.home.otherPrimary}
-          data-href-windows={project.releases}
+          data-href-windows={`${path(lang, "download")}#windows`}
           data-href-linux={`${path(lang, "download")}#linux`}
+          data-href-macos={`${path(lang, "download")}#macos`}
           data-href-other={path(lang, "download")}
         >
           <span data-os-label>{t.home.primary}</span>
@@ -180,17 +182,17 @@ const tickerItems = [
       <div>
         <h2>{t.download.eyebrow}</h2>
         <p class="lede">{t.v12.releaseLede}</p>
-        <p class="meta">{project.version} · {project.license} · Linux / Windows 10/11 x64</p>
+        <p class="meta">{project.version} · {project.license} · Linux / Windows 10/11 x64 / macOS arm64</p>
       </div>
       <div class="download-actions">
-        <a class="primary" href={path(lang, "download")}>
-          <span>{t.download.windows.installer}</span><span aria-hidden="true">→</span>
+        <a class="primary" href={`${path(lang, "download")}#windows`}>
+          <span>{t.download.windows.homeLabel}</span><span aria-hidden="true">→</span>
         </a>
-        <a href={path(lang, "download")}>
-          <span>{t.download.windows.portable}</span><span aria-hidden="true">→</span>
+        <a href={`${path(lang, "download")}#macos`}>
+          <span>{t.download.macos.homeLabel}</span><span aria-hidden="true">→</span>
         </a>
         <a href={`${path(lang, "download")}#linux`}>
-          <span>{t.download.linux.buildLink}</span><span aria-hidden="true">→</span>
+          <span>{t.download.linux.packagesLabel}</span><span aria-hidden="true">→</span>
         </a>
         <a href={path(lang, "docs")}>
           <span>{t.nav.docs}</span><span aria-hidden="true">→</span>

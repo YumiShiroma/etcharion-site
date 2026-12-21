@@ -4,7 +4,7 @@ export const en = {
     home: {
       title: "Etcharion — open-source CAM/DFM workstation for PCB fabrication",
       description:
-        "Import Gerber, Excellon, ODB++ and IPC-2581. Review the layer stack, run DFM against a fabricator profile, panelize and prepare a stencil. Linux and Windows.",
+        "Import Gerber, Excellon, ODB++, IPC-2581 and DXF. Review the layer stack, run DFM against a fabricator profile, panelize, prepare a stencil and export. Linux, Windows and macOS.",
     },
     features: {
       title: "Features — Etcharion",
@@ -19,12 +19,12 @@ export const en = {
     download: {
       title: "Download — Etcharion",
       description:
-        "Windows 10/11 x64 installer and portable zip, Linux build instructions, requirements and first-launch checks.",
+        "Windows 10/11 x64 installer, macOS arm64 bundle, Linux packages (tar.gz, Debian, RPM, Arch/AUR, AppImage, Flatpak), source build and first-launch checks.",
     },
     docs: {
       title: "Documentation — Etcharion",
       description:
-        "A short quick start, the in-app Help, DFM, panel and stencil workflows, command-line tools and troubleshooting.",
+        "Quick start, the in-app Help with 53 topics, DFM, panel and stencil workflows, libraries, automation, command-line tools and troubleshooting.",
     },
     license: {
       title: "Legal — Etcharion",
@@ -79,7 +79,7 @@ export const en = {
   },
   footer: {
     blurb:
-      "A native CAM/DFM workstation for PCB fabrication. Open source, local, Linux and Windows.",
+      "A native CAM/DFM workstation for PCB fabrication. Open source, local, Linux, Windows and macOS.",
     product: "Product",
     project: "Project",
     legal: "Legal",
@@ -100,11 +100,11 @@ export const en = {
     eyebrow: "Open source · CAM / DFM",
     title: "CAM/DFM workstation for PCB fabrication.",
     lede:
-      "Import, inspect, check and panelize PCB fabrication data. For PCB designers and manufacturing engineers, on Linux and Windows.",
+      "Import, inspect, check, panelize and prepare stencils for PCB fabrication. For PCB designers and manufacturing engineers, on Linux, Windows and macOS.",
     heroEyebrow: "Open source · CAM / DFM",
     heroTitle: "Open-source CAM/DFM workstation for PCB fabrication.",
     heroLede:
-      "Import, inspect, check and panelize PCB fabrication data. For PCB designers and manufacturing engineers, on Linux and Windows.",
+      "Import, inspect, check, panelize and prepare stencils for PCB fabrication. For PCB designers and manufacturing engineers, on Linux, Windows and macOS.",
     heroAlt:
       "The sample PCB on the canvas: copper, silkscreen and the board outline on a dark grid.",
     heroCaption: "sample_pcb_for_figcraft · 15 layers",
@@ -135,7 +135,8 @@ export const en = {
     openLicense: "License",
     versionPrefix: "Development build",
     primary: "Download for Windows",
-    linuxPrimary: "Build on Linux",
+    linuxPrimary: "Download for Linux",
+    macosPrimary: "Download for macOS",
     otherPrimary: "Download",
     secondary: "See features",
     tertiary: "See the workflow",
@@ -148,7 +149,7 @@ export const en = {
         {
           num: "01",
           title: "Open the fabrication data",
-          body: "Gerber X2, Excellon drill and mill, ODB++ and IPC-2581. Layer stack, apertures, drill tools, parts and nets in one scene.",
+          body: "Gerber X2, Excellon drill and mill, ODB++, IPC-2581 and DXF. Layer stack, apertures, drill tools, parts and nets in one scene.",
           link: "Open the layer stack",
         },
         {
@@ -166,7 +167,7 @@ export const en = {
         {
           num: "04",
           title: "Prepare the stencil",
-          body: "Generate paste from the pads, set expansion and thickness, override apertures, choose a frame, and export the stencil layers.",
+          body: "Generate paste from the pads, set expansion and thickness, override apertures, save a recipe, choose a frame, and export the stencil layers.",
           link: "See the stencil",
         },
       ],
@@ -180,13 +181,13 @@ export const en = {
       lede:
         "CAM, DFM, Panel and Stencil are the four places a board stops being a drawing and becomes a fabrication document. Each workspace keeps its own tools and its own document.",
       rows: [
-        { num: "01", title: "CAM", body: "Viewer, layers, apertures, selection, measure, editing, reports, import/export.", meta: "view / edit" },
-        { num: "02", title: "DFM", body: "Profiles, rules, findings, waivers, nets and connectivity.", meta: "check" },
-        { num: "03", title: "Panel", body: "Array, rails, V-cut, tabs, fiducials, vents and routing.", meta: "array" },
+        { num: "01", title: "CAM", body: "Viewer, layers, apertures, selection, measure, editing, libraries, reports, DXF and import/export.", meta: "view / edit" },
+        { num: "02", title: "DFM", body: "Profiles, limits, findings, waivers, nets and connectivity.", meta: "check" },
+        { num: "03", title: "Panel", body: "Array, rails, V-cut, tabs, mouse bites, fiducials, vents and inner rails.", meta: "array" },
         { num: "04", title: "Stencil", body: "Paste, expansion, thickness, recipes, frames, apertures and fiducials.", meta: "paste" },
       ],
       toolsNote:
-        "Ribbon: move, copy, mirror, trim, align, quick part, datum, measure, apertures, reports and more.",
+        "Ribbon: move, copy, mirror, trim, align, draw traces, place flashes, quick part, datum, measure, apertures, libraries, reports and more.",
     },
     gallery: {
       no: "02 / Gallery",
@@ -198,25 +199,25 @@ export const en = {
       no: "03 / In the app",
       title: "F1 is the manual.",
       lede:
-        "Sixteen topics, search and a separate EN/RU reading language. The shortcut reference is one key away.",
+        "53 topics with 38 embedded clips, search and a separate EN/RU reading language. The shortcut reference is one key away.",
       rows: [
-        { num: "F1", title: "Help & shortcuts", body: "Topics, walkthroughs, glossary and search." },
+        { num: "F1", title: "Help & shortcuts", body: "53 topics, 16 walkthroughs with 38 clips, glossary and search." },
         { num: "⇧F1", title: "Shortcut reference", body: "Every binding, straight from the table the program uses." },
         { num: "EN", title: "Reading language", body: "The guide language can differ from the interface language." },
-        { num: "16", title: "Topics", body: "Window, layers, selection, editing, apertures, panels, stencil, DFM, reports, files, origins, preferences, keyboard, limits, troubleshooting." },
+        { num: "53", title: "Topics", body: "Window, layers, selection, editing, apertures, panels, stencil, DFM, reports, files, origins, preferences, keyboard, limits, troubleshooting, plus command and ribbon reference." },
       ],
     },
     distros: [
-      { no: "DEB", name: "Debian / Ubuntu", body: "Debian 12+, Ubuntu 24.04+ and derivatives. x86_64." },
-      { no: "RPM", name: "Fedora / RHEL / openSUSE", body: "Current Fedora, RHEL 9+ and openSUSE Leap / Tumbleweed. x86_64." },
-      { no: "AUR", name: "Arch Linux", body: "Arch and derivatives through the AUR package." },
-      { no: "APP", name: "AppImage", body: "One portable file for any modern x86_64 distribution." },
-      { no: "FLAT", name: "Flatpak", body: "Flatpak from Flathub; the sandbox uses the same Vulkan driver." },
+      { no: "TGZ", name: "Portable tarball", body: "x86_64 /usr tree: etcharion-{stage}-linux-x86_64.tar.gz with the binary, desktop entry, icons and docs." },
+      { no: "DEB", name: "Debian / Ubuntu", body: "amd64 package etcharion_{version}_amd64.deb, built on Ubuntu 24.04." },
+      { no: "RPM", name: "Fedora / RHEL / openSUSE", body: "etcharion-{stage}-1.<dist>.x86_64.rpm from the repository spec when rpmbuild is present." },
+      { no: "ARCH", name: "Arch / CachyOS", body: "etcharion-{stage}-1-x86_64.pkg.tar.zst from makepkg, or the AUR binary recipe etcharion-bin." },
+      { no: "APP", name: "AppImage", body: "Etcharion-{version}-x86_64.AppImage: one file, with the same Vulkan runtime requirement." },
+      { no: "FLAT", name: "Flatpak", body: "Etcharion-{version}-x86_64.flatpak for io.github.yumi_shiroma.Etcharion, built from the repository manifest." },
     ],
     releaseNo: "04 / Release",
     releaseLede:
-      "Windows 10/11 x64 and Linux. Installer, portable archive or a build from source.",
-    firstRelease: "First release · source now",
+      "Linux, Windows 10/11 x64 and macOS arm64. Packages, installer or a source build.",
     credit: "KiCad demos",
   },
 
@@ -317,7 +318,7 @@ export const en = {
           "The program carries its own reference. It is written as a walkthrough, not a list of buttons, and it travels with the build.",
         bullets: [
           "F1 opens Help & shortcuts; Shift+F1 opens the shortcut reference.",
-          "16 topics with search.",
+          "53 topics with 38 embedded clips and search.",
           "The reading language can differ from the interface language with the EN/RU chips.",
           "Topics cover the window, layers, selection, editing, apertures, panels, stencil, DFM, reports, files, origins, preferences, keyboard, limits and troubleshooting.",
           "The long first-run guide is in docs/help-guide.md (Russian).",
@@ -368,7 +369,7 @@ export const en = {
         caption: "Help",
         alt:
           "The Help and shortcuts window: a topic list on the left, the Getting started page in the centre, a search field and EN/RU chips at the top.",
-        note: "16 topics, search and a separate EN/RU reading language.",
+        note: "53 topics, 38 embedded clips, search and a separate EN/RU reading language.",
       },
       reports: {
         caption: "Reports",
@@ -387,38 +388,68 @@ export const en = {
   download: {
     eyebrow: "Download",
     title: "Download Etcharion.",
-    lede: "Windows 10/11 x64 and Linux. Linux packages follow the common distribution families; the current development build is 0.0.1223-dev.",
+    lede:
+      "Windows 10/11 x64, macOS arm64 and Linux x86_64. Choose a package or build from source.",
     versionLabel: "Development build",
+    releaseLink: "Open GitHub Releases",
     windows: {
       eyebrow: "Windows",
       title: "Windows 10/11 x64",
       body:
-        "The installer and the portable zip contain the same program, LICENSE and THIRD-PARTY.md. The installer is for the current user and creates Start Menu and Desktop shortcuts; the portable copy runs from any folder.",
+        "The per-user NSIS installer contains the program, LICENSE and THIRD-PARTY.md, and creates Start Menu and Desktop shortcuts. The current package has no portable zip.",
       installer: "Installer",
-      installerNote: "Installer for the current user.",
-      portable: "Portable",
-      portableNote: "The same program and notices; unpack anywhere.",
+      homeLabel: "Windows installer",
+      requirementsTitle: "Before installing",
+      installerNote:
+        "Per-user install; the uninstaller removes the program and shortcuts but keeps your settings.",
       primary: "Open GitHub Releases",
-      secondary: "Portable ZIP",
       releaseNote:
-        "Both files are on the latest GitHub release. If the list is empty, build from source below.",
+        "The setup is attached to the latest GitHub release by hand. If the list is empty, build from source below.",
       requirements: [
         "Windows 10 or 11, x64.",
-        "A Vulkan-capable GPU driver. The build asks for Vulkan first and DX12 second; without either it reports that no adapter was found.",
+        "Vulkan first and DX12 second: if neither backend reports an adapter, the window names both and exits.",
         "No Visual C++ redistributable is needed: the MSVC runtime is linked statically.",
+        "The installer is not code-signed yet, so SmartScreen may warn on first launch.",
       ],
-      unblockTitle: "Unblock the zip first",
+      unblockTitle: "Unblock the installer first",
       unblockBody:
-        "A downloaded zip carries the Mark of the Web, and Windows can block the extracted exe without a message. Right-click the zip, open Properties, tick Unblock before extracting, or run:",
-      unblockCommand: 'powershell -NoProfile -Command "Unblock-File .\\Etcharion.exe"',
+        "A downloaded setup carries the Mark of the Web, and Windows can block it without a message. Right-click the file, open Properties, tick Unblock before running it, or run:",
+      unblockCommand: 'powershell -NoProfile -Command "Unblock-File .\\Etcharion-*-x64-setup.exe"',
+    },
+    macos: {
+      eyebrow: "macOS",
+      title: "macOS on Apple Silicon",
+      homeLabel: "macOS bundle (arm64)",
+      body:
+        "An arm64 application bundle for macOS 12 and newer, drawn with Metal. The packaging script also builds an Intel bundle with TARGET=x86_64-apple-darwin.",
+      zip: "ZIP",
+      zipNote: "Etcharion.app in an archive for dragging into Applications.",
+      dmg: "DMG",
+      dmgNote: "The same bundle as a disk image.",
+      primary: "Open GitHub Releases",
+      releaseNote:
+        "The ZIP and DMG are built by the packages workflow and attached to the latest GitHub release.",
+      requirementsTitle: "Requirements",
+      requirements: [
+        "macOS 12 or newer, Apple Silicon (arm64); an Intel build uses TARGET=x86_64-apple-darwin.",
+        "A Metal-capable GPU; no Vulkan runtime is needed. Headless commands run without a GPU.",
+        "Ad-hoc signed and not notarized: Gatekeeper asks you to confirm the first launch.",
+      ],
+      gatekeeperTitle: "Open the first download",
+      gatekeeperBody:
+        "In Finder, right-click Etcharion.app and choose Open, or clear the quarantine attribute:",
+      gatekeeperCommand: "xattr -dr com.apple.quarantine /Applications/Etcharion.app",
     },
     linux: {
       title: "Linux",
-      distroTitle: "Packages by distribution family.",
+      packagesLabel: "Linux packages",
+      distroTitle: "Packages for the common Linux families.",
       distroBody:
-        "The same program, built from the same source. Distribution packages ship with the first release; AppImage and Flatpak cover the rest, and the source build works today.",
+        "The same binary with desktop entry, AppStream metadata, icons and documentation. The window needs a Vulkan 1.2 driver; pick a package or build from source below.",
+      releaseNote:
+        "Linux packages are attached to the latest GitHub release by hand; the source build always works.",
       body:
-        "Build from source with the pinned Rust toolchain. The same source produces the Windows package.",
+        "Build from source with the pinned Rust toolchain. The same source produces the Windows installer, the macOS bundle and every Linux package.",
       buildLink: "Build from source on Linux",
       requirements: [
         "Linux on X11 or Wayland.",
@@ -443,16 +474,16 @@ export const en = {
     after: {
       title: "First launch",
       steps: [
-        "Open a Gerber folder, a single Gerber or drill file, an ODB++ job, an IPC-2581 file or an .etchio project.",
+        "Open a Gerber folder, a single Gerber or drill file, an ODB++ job folder or archive, an IPC-2581 file, a DXF drawing or an .etchio project.",
         "Press F to fit the board; F1 opens Help & shortcuts.",
-        "If no window appears, read the startup log: ~/.local/state/etcharion/startup.log on Linux, %LOCALAPPDATA%\\etcharion\\startup.log on Windows.",
+        "If no window appears, read the startup log: ~/.local/state/etcharion/startup.log on Linux and macOS, %LOCALAPPDATA%\\etcharion\\startup.log on Windows.",
       ],
     },
     verify: {
       title: "Verify the build",
       body:
         "The package README names the commit it was built from. The version and the adapters the program sees can be checked without opening a board:",
-      commands: ["Etcharion.exe version", "Etcharion.exe gpu-probe --list"],
+      commands: ["Etcharion version", "Etcharion gpu-probe --list", "Etcharion.exe version > version.txt"],
     },
     source: {
       title: "Source",
@@ -461,11 +492,13 @@ export const en = {
       link: "Open the repository",
     },
   },
+
+
   docs: {
     eyebrow: "Documentation",
     title: "Get to the first board, then read the Help.",
     lede:
-      "The program ships its own reference: 16 topics, search and a separate EN/RU reading language. This page is the short path into it.",
+      "The program ships its own reference: 53 topics, 38 embedded clips, search and a separate EN/RU reading language. This page is the short path into it.",
     quick: {
       eyebrow: "Quick start",
       title: "Open, fit, inspect.",
@@ -473,7 +506,7 @@ export const en = {
         {
           title: "Open the data",
           body:
-            "Use File → Open, or start with `etcharion-app view <path>`. A Gerber folder, a single Gerber or drill file, an ODB++ job, an IPC-2581 file and an .etchio project all open the same way.",
+            "Use File → Open, or start with `etcharion-app view <path>`. A Gerber folder, a single Gerber or drill file, an ODB++ job folder or archive, an IPC-2581 file, a DXF drawing and an .etchio project all open the same way.",
         },
         {
           title: "Fit and look",
@@ -488,7 +521,7 @@ export const en = {
         {
           title: "Open the Help",
           body:
-            "F1 opens Help & shortcuts. Shift+F1 opens the shortcut reference. The EN/RU chips change the reading language of the guide; the interface language stays as set in Preferences → Look.",
+            "F1 opens Help & shortcuts: 53 topics, 16 walkthroughs with 38 embedded clips, search and the shortcut reference (Shift+F1). The EN/RU chips change the reading language of the guide; the interface language stays as set in Preferences → Look.",
         },
       ],
     },
@@ -499,7 +532,7 @@ export const en = {
       title: "DFM in five steps",
       steps: [
         "Switch to DFM.",
-        "Press New profile, choose a template, a service level, a copper foil and an IPC class, then Create.",
+        "Press New profile, choose a template or start empty, set a service level, copper foil and IPC class, then Create.",
         "Run DFM. The dock shows error, warning and info counts; the right column fills with the checklist.",
         "Open a group and click a finding to keep its layer, mark the place and move the camera to it.",
         "Waive a conscious deviation with a reason, then Check Again after an edit.",
@@ -511,8 +544,8 @@ export const en = {
       title: "Panel in four steps",
       steps: [
         "Switch to Panel.",
-        "Set columns, rows, gap, rail width, rail sides, ratio tolerance and rotation.",
-        "Choose the attachment: V-cut, tabs or mixed; set the fiducial side and the vent count.",
+        "Set columns, rows, gap, rail width, rail sides, inner rails, ratio tolerance and rotation.",
+        "Choose V-cut, tabs or mixed attachment; set tab and mouse-bite widths, fiducial side and the vent count.",
         "Press Build panel. The panel is an ordinary board and is stored as a document; edit it and save it with the project.",
       ],
     },
@@ -521,7 +554,7 @@ export const en = {
       steps: [
         "Switch to Stencil and choose the target: the source board or the built panel.",
         "Set the expansion and the stencil thickness; generate the paste.",
-        "Override individual apertures if a pad needs it; save the recipe to repeat the job.",
+        "Override individual apertures if a pad needs it; save the recipe or edit named recipes in Recipes… to repeat the job.",
         "Choose a frame from the library or import a Gerber frame, then export the stencil layers.",
       ],
       note:
@@ -537,11 +570,17 @@ export const en = {
       rows: [
         ["view <path>", "Open a board in the interface."],
         ["info <path> [--json]", "Summarize layers, objects and bounds."],
-        ["dfm <path> [--profile <id>]", "Run the checks and print the report."],
-        ["panel <path> [options]", "Array a board into a panel and write it."],
+        ["dfm <path> --profile <id|file>", "Run the checks and print the report."],
+        ["release <path> -o <dir|zip>", "Write the fabrication package with manifest, BOM, positions and assembly PDF."],
         ["export <path> -o <dir>", "Write Gerber, ODB++, IPC-2581, NC Drill or DXF."],
-        ["release <path> -o <dir|zip>", "Write a fabrication package."],
+        ["panel <path> -o <dir>", "Array a board into a panel and write Gerber and Excellon."],
         ["diff <before> <after>", "Compare two revisions of a board."],
+        ["stackup <path>", "Build and validate the physical stackup."],
+        ["library <path> [--collect]", "List or collect the project library; export and import library packages."],
+        ["build <path> --recipe <file>", "Run automation steps from a JSON recipe."],
+        ["batch <root> --recipe <file> [--jobs N]", "Run one recipe across a folder of boards in parallel."],
+        ["assembly <path> -o <file.pdf>", "Draw the assembly PDF with the frame, parts and notes."],
+        ["accept <path> --profile <id>", "Gate the board on DFM findings."],
         ["bom <path> [-o file.csv]", "Write the bill of materials."],
         ["positions <path> [-o file.csv]", "Write pick-and-place positions."],
         ["testpoints <path>", "List probe candidates and optionally write an IPC-D-356 netlist."],
@@ -555,20 +594,22 @@ export const en = {
         ["README", "Requirements, build, run and the repository layout."],
         ["DFM guide (English)", "A practical guide to the checks and the profile fields."],
         ["DFM guide (Russian)", "The same guide in Russian."],
-        ["Fabricator capability form", "What to ask a shop for, and how to turn the answers into a profile."],
-        ["Windows package", "The cross-build, the GPU backends and the installer."],
-        ["First-run guide (Russian)", "The long Russian first-run guide."],
-        ["Format notes", "Gerber, Excellon, ODB++, IPC-2581, IPC-D-356 and the project archive."],
+        ["Libraries", "Apertures, footprints, symbols, stencil recipes and library packages."],
+        ["Linux packages", "tar.gz, Debian, RPM, Arch/AUR, AppImage, Flatpak and runtime requirements."],
+        ["macOS package", "Apple Silicon bundle, Metal, Gatekeeper and state paths."],
+        ["Format notes", "Gerber, Excellon, ODB++, IPC-2581, DXF, IPC-D-356 and the project archive."],
       ],
     },
     trouble: {
       title: "If no window appears",
       body:
-        "Read the startup log first. It names the step that failed, every GPU adapter the program saw and the full error. If the file does not exist, the process died before main; on Windows that is usually the loader, not the interface.",
-      linux: "Linux: ~/.local/state/etcharion/startup.log",
+        "Read the startup log first. It names the requested backend (Vulkan, DX12 or Metal), every GPU adapter the program saw and the full error. If the file does not exist, the process died before main; on Windows that is usually the loader, not the interface.",
+      linux: "Linux and macOS: ~/.local/state/etcharion/startup.log",
       windows: "Windows: %LOCALAPPDATA%\\etcharion\\startup.log",
     },
   },
+
+
   legal: {
     eyebrow: "Legal",
     title: "License and third-party notices.",

@@ -14,7 +14,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getCopy(lang);
-const body = notices.replace(/^# Third-party notices\s*\n+/, "");
+const body = notices.replace(/^(?:<!--[\s\S]*?-->\s*)?# Third-party notices\s*\n+/, "");
 const source = body.replaceAll("](LICENSE)", `](${project.repo}/blob/master/LICENSE)`);
 const [noticeIntro, ...noticeSections] = source.split(/\n(?=## )/);
 const noticeIntroHtml = marked.parse(noticeIntro) as string;

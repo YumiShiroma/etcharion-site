@@ -7,12 +7,13 @@ English and Russian.
 ## Stack
 
 **Astro 7, static output.** The one-page decision record is
-[`docs/stack.md`](docs/stack.md). In short: four pages in two
-languages need a shared layout and a data layer, while the output still has to
-be plain HTML/CSS for GitHub Pages. Astro gives that
-without shipping a client framework; the only JavaScript is the theme switch,
-the mobile menu, the OS label on the download button and a small
-IntersectionObserver for scroll reveals.
+[`docs/stack.md`](docs/stack.md). In short: Home, Download, Docs, Legal and
+Support in English and Russian need a shared layout and a data layer, while the
+output still has to be plain HTML/CSS for GitHub Pages. Astro gives that without
+shipping a client framework; the only JavaScript is the theme switch, the mobile
+menu, the OS label on the download button, the pointer crosshair, the scroll
+progress line, the screenshot lightbox and a small IntersectionObserver for
+scroll reveals.
 
 ## Mockups
 
@@ -24,8 +25,8 @@ python3 -m http.server 4400
 # http://127.0.0.1:4400/mockups/
 ```
 
-The chosen direction is folded into `src/`; the other nine and the `mockups/`
-folder are then deleted.
+The chosen direction is folded into `src/`; `mockups/` is kept only as a
+reference and is outside the Astro build.
 
 ## Commands
 
@@ -76,31 +77,26 @@ packaging script does:
 - while it is the `0.0.1` placeholder, take the last stage from
   `../Etcharion/docs/metrics-log.md` and append `-dev`.
 
-Set `ETCHARION_REPO` when the program repository is elsewhere. The current
-value is `0.0.1223-dev`.
+Set `ETCHARION_REPO` when the program repository is elsewhere.
 
-The Download page links to **GitHub Releases**. The installer and portable
-file names are generated from the version, so they stay in step with the
-program. The maintainer attaches both files to a release by hand; if the
-release list is empty the page says so and points at the source build. Linux
-has no published package and the page says that too.
+The Download page links to **GitHub Releases**. File names are generated from
+the version: the Windows x64 NSIS installer (no portable zip is built any
+more), the macOS arm64 ZIP and DMG, and the Linux tar.gz, `.deb`, RPM, Arch
+package, AppImage and Flatpak bundle. The manual `packages` workflow builds the
+artifacts on free GitHub runners; the maintainer attaches them to a release by
+hand, and the AUR recipe `etcharion-bin` points at the release tarball. If the
+release list is empty the page says so and points at the source build.
 
 ## Design
 
-The site follows the program's chrome: a fixed left rail like the program's
-dock, a workspace column on the right, near-black canvas, 1 px rules, 4 px
-corners, a single amber accent, Ubuntu Light for text and Hack for numbers and
-keys. The main surfaces are panel cards with a mono header strip; the landing
-page pairs the canvas card with a small status inspector for version, license
-and platforms, and adds format tags and a canvas HUD. Motion is limited to a
-scanning highlight, hover lifts and staggered reveals; there are no stock
-illustrations or soft marketing shadows. Below 1000 px the rail becomes the
-compact top bar. The landing is product-first: one board crop, four jobs, eight
-feature cards, eight screenshots, a download call to action and an open-source
-strip. The hero image is capped at 42 vh and letterboxes on a dark grid, so the
-whole first block fits a 1440 × 950 viewport. Build and release internals stay
-out of the product pages; the Linux source commands are inside a collapsed block
-on Download and the command line is collapsed on Docs.
+The Monolith direction: near-black canvas, 1 px rules, Ubuntu Light text, Hack
+for numbers and keys, one amber accent and no cards. The fixed top bar holds the
+mark, Home/Download/Docs/Legal/Support, EN/RU and the theme switch; the landing
+page pairs a large wordmark with the board, a scrolling format ticker, four
+workspaces, a live-capture gallery, the in-app Help and a release table. A
+drifting grid, pointer crosshair and scroll progress line supply restrained
+motion; `prefers-reduced-motion` turns them off. Inner pages share the split
+page head with a CAM or Help capture, or a line icon for Legal and Support.
 
 ## Content rules
 
@@ -109,17 +105,17 @@ on Download and the command line is collapsed on Docs.
   boards, no customer names or paths.
 - `src/content/legal/` contains `LICENSE.txt`, `THIRD-PARTY.md` and
   `TRADEMARK.md` copied verbatim from the public program repository at commit
-  `ed24d7f1`. The site renders the first two; the trademark policy is linked
-  to the repository so there is one authoritative copy.
+  `75752888`. The site renders the first two; the trademark policy is linked to
+  the repository so there is one authoritative copy.
 - No private working papers, mockups or design sources are used. Every screenshot is a live capture of the running program.
 
 ## Before publishing
 
 The owner and repository in `astro.config.mjs` and `src/data/project.ts` are the
-ones named by the program's About window and packaging script. Replace them
-with the real GitHub account and repository if they differ, then confirm the
-Pages URL. The release page starts empty until the maintainer attaches the
-installer and the portable zip; the Download page says so.
+ones named by the program's About window and packaging script. Replace them with
+the real GitHub account and repository if they differ, then confirm the Pages
+URL. The release page starts empty until the maintainer attaches the Windows
+setup, the macOS ZIP/DMG and the Linux packages; the Download page says so.
 
 ## Screenshot pipeline
 
@@ -152,13 +148,13 @@ and write the four files with the same base name.
 ```text
 src/
   assets/fonts/      Ubuntu Light and Hack subsets (WOFF2)
-  components/        left rail, mobile header, footer, theme switch, wordmark
+  components/        top bar, page head, footer, theme switch, wordmark, picture
   content/legal/     LICENSE.txt, THIRD-PARTY.md, TRADEMARK.md
   data/              project constants, version, screenshots
   i18n/              en.ts, ru.ts, getCopy
   layouts/Base.astro document shell, meta, theme bootstrap
   lib/               paths, inline code
-  pages/             the four routes; _sections/ holds the shared page bodies
+  pages/             the five routes; _sections/ holds the page bodies
   pages/ru/          the Russian routes
   styles/global.css  tokens from crates/ui/src/theme.rs and layout
 scripts/             link, contrast, version checks

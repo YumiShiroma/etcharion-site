@@ -13,7 +13,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = getCopy(lang);
 const setup = `Etcharion-${project.version}-x64-setup.exe`;
-const portable = `Etcharion-${project.version}-x64-portable.zip`;
+const macZip = `Etcharion-${project.version}-macos-arm64.zip`;
+const macDmg = `Etcharion-${project.version}-macos-arm64.dmg`;
 ---
 
 <Base lang={lang} slug="download" title={t.meta.download.title} description={t.meta.download.description}>
@@ -36,7 +37,7 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
     </Fragment>
   </PageHead>
 
-  <section class="page-body">
+  <section class="page-body" id="windows">
     <div class="section-head">
       <span class="no">01 / {t.download.windows.eyebrow}</span>
       <h2>{t.download.windows.title}</h2>
@@ -52,22 +53,63 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
         </div>
         <a href={project.releases} rel="noopener">{t.download.windows.primary} →</a>
       </div>
-      <div class="download-row">
-        <span class="no">{t.download.windows.portable}</span>
-        <div>
-          <h3>{t.download.windows.portable}</h3>
-          <p class="mono">{portable}</p>
-          <p>{t.download.windows.portableNote}</p>
-        </div>
-        <a href={project.releases} rel="noopener">{t.download.windows.secondary} →</a>
-      </div>
     </div>
     <p class="note-line">{t.download.windows.releaseNote}</p>
+    <div class="split" style="margin-top:2.5rem">
+      <span class="no">01a / {t.download.windows.requirementsTitle}</span>
+      <div><h2>{t.download.windows.requirementsTitle}</h2></div>
+      <div>
+        <ul class="rows-list">
+          {t.download.windows.requirements.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body" id="macos">
+    <div class="section-head">
+      <span class="no">02 / {t.download.macos.eyebrow}</span>
+      <h2>{t.download.macos.title}</h2>
+      <p>{t.download.macos.body}</p>
+    </div>
+    <div class="download-list">
+      <div class="download-row">
+        <span class="no">{t.download.macos.zip}</span>
+        <div>
+          <h3>{t.download.macos.zip}</h3>
+          <p class="mono">{macZip}</p>
+          <p>{t.download.macos.zipNote}</p>
+        </div>
+        <a href={project.releases} rel="noopener">{t.download.macos.primary} →</a>
+      </div>
+      <div class="download-row">
+        <span class="no">{t.download.macos.dmg}</span>
+        <div>
+          <h3>{t.download.macos.dmg}</h3>
+          <p class="mono">{macDmg}</p>
+          <p>{t.download.macos.dmgNote}</p>
+        </div>
+        <a href={project.releases} rel="noopener">{t.download.macos.primary} →</a>
+      </div>
+    </div>
+    <p class="note-line">{t.download.macos.releaseNote}</p>
+    <div class="split" style="margin-top:2.5rem">
+      <span class="no">02a / {t.download.macos.requirementsTitle}</span>
+      <div><h2>{t.download.macos.requirementsTitle}</h2></div>
+      <div>
+        <ul class="rows-list">
+          {t.download.macos.requirements.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="mono-line">{t.download.macos.gatekeeperTitle}</p>
+        <p>{t.download.macos.gatekeeperBody}</p>
+        <pre>{t.download.macos.gatekeeperCommand}</pre>
+      </div>
+    </div>
   </section>
 
   <section class="page-body" id="linux">
     <div class="section-head">
-      <span class="no">02 / {t.download.linux.title}</span>
+      <span class="no">03 / {t.download.linux.title}</span>
       <h2>{t.download.linux.distroTitle}</h2>
       <p>{t.download.linux.distroBody}</p>
     </div>
@@ -78,18 +120,19 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
             <span class="no">{row.no}</span>
             <div>
               <h3>{row.name}</h3>
-              <p>{row.body}</p>
+              <p>{row.body.replaceAll("{version}", project.version).replaceAll("{stage}", project.stage)}</p>
             </div>
-            <a href="#source">{t.v12.firstRelease} →</a>
+            <a href={project.releases} rel="noopener">{t.download.releaseLink} →</a>
           </div>
         ))
       }
     </div>
+    <p class="note-line">{t.download.linux.releaseNote}</p>
   </section>
 
   <section class="page-body" id="source">
     <div class="split">
-      <span class="no">03 / {t.download.source.title}</span>
+      <span class="no">04 / {t.download.source.title}</span>
       <div>
         <h2>{t.download.linux.buildLink}</h2>
         <p>{t.download.linux.body}</p>
@@ -110,7 +153,7 @@ const portable = `Etcharion-${project.version}-x64-portable.zip`;
 
   <section class="page-body">
     <div class="split">
-      <span class="no">04 / {t.download.after.title}</span>
+      <span class="no">05 / {t.download.after.title}</span>
       <div>
         <h2>{t.download.after.title}</h2>
         <ol class="rows-list">
