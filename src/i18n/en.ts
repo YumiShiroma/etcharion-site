@@ -425,8 +425,10 @@ export const en = {
       body:
         "An arm64 application bundle for macOS 12 and newer, drawn with Metal. The packaging script also builds an Intel bundle with TARGET=x86_64-apple-darwin.",
       zip: "ZIP",
+      zipTitle: "Application archive",
       zipNote: "Etcharion.app in an archive for dragging into Applications.",
       dmg: "DMG",
+      dmgTitle: "Disk image",
       dmgNote: "The same bundle as a disk image.",
       primary: "Open GitHub Releases",
       requirementsTitle: "Requirements",

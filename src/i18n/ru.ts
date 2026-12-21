@@ -427,8 +427,10 @@ export const ru: Copy = {
       body:
         "arm64-бандл приложения для macOS 12 и новее с рендером на Metal. Скрипт сборки умеет собрать Intel-бандл с TARGET=x86_64-apple-darwin.",
       zip: "ZIP",
+      zipTitle: "Архив приложения",
       zipNote: "Etcharion.app в архиве — перетащите в «Программы».",
       dmg: "DMG",
+      dmgTitle: "Образ диска",
       dmgNote: "Тот же бандл в виде образа диска.",
       primary: "Открыть GitHub Releases",
       requirementsTitle: "Требования",

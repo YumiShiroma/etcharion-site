@@ -70,26 +70,24 @@ const linuxBody = (body: string) =>
       <h2>{t.download.windows.title}</h2>
       <p>{t.download.windows.body}</p>
     </div>
-    <div class="download-list">
-      <div class="download-row">
-        <span class="no">{t.download.windows.installer}</span>
-        <div>
-          <h3>{t.download.windows.installer}</h3>
-          <p class="mono">{setup}</p>
-          <p>{t.download.windows.installerNote}</p>
-        </div>
-        <a href={project.releases} rel="noopener">{t.download.windows.primary} →</a>
-      </div>
-    </div>
-    <div class="platform-notes">
-      <div>
-        <h3>{t.download.windows.requirementsTitle}</h3>
+    <div class="matrix">
+      <a class="cell" href={project.releases} rel="noopener">
+        <span class="cell-kind">{t.download.windows.installer}</span>
+        <h3>{t.download.windows.title}</h3>
+        <p class="file">{setup}</p>
+        <p>{t.download.windows.installerNote}</p>
+        <span class="cell-link">
+          {t.download.windows.primary} <span aria-hidden="true">→</span>
+        </span>
+      </a>
+      <div class="cell note">
+        <span class="cell-kind">{t.download.windows.requirementsTitle}</span>
         <ul class="rows-list">
           {t.download.windows.requirements.map((item) => <li>{item}</li>)}
         </ul>
       </div>
-      <div>
-        <h3>{t.download.windows.unblockTitle}</h3>
+      <div class="cell note">
+        <span class="cell-kind">{t.download.windows.unblockTitle}</span>
         <p>{t.download.windows.unblockBody}</p>
         <pre>{t.download.windows.unblockCommand}</pre>
       </div>
@@ -102,35 +100,33 @@ const linuxBody = (body: string) =>
       <h2>{t.download.macos.title}</h2>
       <p>{t.download.macos.body}</p>
     </div>
-    <div class="download-list">
-      <div class="download-row">
-        <span class="no">{t.download.macos.zip}</span>
-        <div>
-          <h3>{t.download.macos.zip}</h3>
-          <p class="mono">{macZip}</p>
-          <p>{t.download.macos.zipNote}</p>
-        </div>
-        <a href={project.releases} rel="noopener">{t.download.macos.primary} →</a>
-      </div>
-      <div class="download-row">
-        <span class="no">{t.download.macos.dmg}</span>
-        <div>
-          <h3>{t.download.macos.dmg}</h3>
-          <p class="mono">{macDmg}</p>
-          <p>{t.download.macos.dmgNote}</p>
-        </div>
-        <a href={project.releases} rel="noopener">{t.download.macos.primary} →</a>
-      </div>
-    </div>
-    <div class="platform-notes">
-      <div>
-        <h3>{t.download.macos.requirementsTitle}</h3>
+    <div class="matrix two">
+      <a class="cell" href={project.releases} rel="noopener">
+        <span class="cell-kind">{t.download.macos.zip}</span>
+        <h3>{t.download.macos.zipTitle}</h3>
+        <p class="file">{macZip}</p>
+        <p>{t.download.macos.zipNote}</p>
+        <span class="cell-link">
+          {t.download.macos.primary} <span aria-hidden="true">→</span>
+        </span>
+      </a>
+      <a class="cell" href={project.releases} rel="noopener">
+        <span class="cell-kind">{t.download.macos.dmg}</span>
+        <h3>{t.download.macos.dmgTitle}</h3>
+        <p class="file">{macDmg}</p>
+        <p>{t.download.macos.dmgNote}</p>
+        <span class="cell-link">
+          {t.download.macos.primary} <span aria-hidden="true">→</span>
+        </span>
+      </a>
+      <div class="cell note">
+        <span class="cell-kind">{t.download.macos.requirementsTitle}</span>
         <ul class="rows-list">
           {t.download.macos.requirements.map((item) => <li>{item}</li>)}
         </ul>
       </div>
-      <div>
-        <h3>{t.download.macos.gatekeeperTitle}</h3>
+      <div class="cell note">
+        <span class="cell-kind">{t.download.macos.gatekeeperTitle}</span>
         <p>{t.download.macos.gatekeeperBody}</p>
         <pre>{t.download.macos.gatekeeperCommand}</pre>
       </div>
@@ -143,23 +139,21 @@ const linuxBody = (body: string) =>
       <h2>{t.download.linux.distroTitle}</h2>
       <p>{t.download.linux.distroBody}</p>
     </div>
-    <div class="download-list">
+    <div class="matrix">
       {
         t.v12.distros.map((row) => (
-          <div class="download-row">
-            <span class="no">{row.no}</span>
-            <div>
-              <h3>{row.name}</h3>
-              <p>{linuxBody(row.body)}</p>
-            </div>
-            <a href={project.releases} rel="noopener">{t.download.releaseLink} →</a>
-          </div>
+          <a class="cell" href={project.releases} rel="noopener">
+            <span class="cell-kind">{row.no}</span>
+            <h3>{row.name}</h3>
+            <p class="file">{linuxBody(row.body)}</p>
+            <span class="cell-link">
+              {t.download.releaseLink} <span aria-hidden="true">→</span>
+            </span>
+          </a>
         ))
       }
-    </div>
-    <div class="platform-notes single">
-      <div>
-        <h3>{t.download.linux.runtimeTitle}</h3>
+      <div class="cell note wide">
+        <span class="cell-kind">{t.download.linux.runtimeTitle}</span>
         <p>{t.download.linux.runtimeNote}</p>
       </div>
     </div>
@@ -171,19 +165,19 @@ const linuxBody = (body: string) =>
       <h2>{t.download.linux.buildLink}</h2>
       <p>{t.download.linux.body}</p>
     </div>
-    <div class="platform-notes">
-      <div>
-        <h3>{t.download.linux.requirementsTitle}</h3>
+    <div class="matrix two">
+      <div class="cell note">
+        <span class="cell-kind">{t.download.linux.requirementsTitle}</span>
         <ul class="rows-list">
           {t.download.linux.requirements.map((item) => <li>{item}</li>)}
         </ul>
         <p class="mono-line">{t.download.linux.apt}</p>
         <pre>{t.download.linux.aptCommand}</pre>
       </div>
-      <div>
-        <p>{t.download.linux.clone}</p>
+      <div class="cell note">
+        <span class="cell-kind">{t.download.linux.clone}</span>
         <pre>{t.download.linux.commands.join("\n")}</pre>
-        <h3>{t.download.linux.openBoard}</h3>
+        <span class="cell-kind next">{t.download.linux.openBoard}</span>
         <pre>{t.download.linux.openCommand}</pre>
       </div>
     </div>
@@ -195,18 +189,20 @@ const linuxBody = (body: string) =>
       <h2>{t.download.after.heading}</h2>
       <p>{t.download.after.lede}</p>
     </div>
-    <div class="platform-notes">
-      <div>
-        <h3>{t.download.after.stepsTitle}</h3>
+    <div class="matrix">
+      <div class="cell note">
+        <span class="cell-kind">{t.download.after.stepsTitle}</span>
         <ol class="rows-list">
           {t.download.after.steps.map((step) => <li>{step}</li>)}
         </ol>
       </div>
-      <div>
-        <h3>{t.download.verify.title}</h3>
+      <div class="cell note">
+        <span class="cell-kind">{t.download.verify.title}</span>
         <p>{t.download.verify.body}</p>
         <pre>{t.download.verify.commands.join("\n")}</pre>
-        <h3>{t.download.after.logTitle}</h3>
+      </div>
+      <div class="cell note">
+        <span class="cell-kind">{t.download.after.logTitle}</span>
         <p>{t.docs.trouble.body}</p>
         <p class="mono-line">{t.docs.trouble.linux}<br />{t.docs.trouble.windows}</p>
       </div>
