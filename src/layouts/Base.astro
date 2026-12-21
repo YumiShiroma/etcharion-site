@@ -121,22 +121,23 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
       }
       applyTheme(root.dataset.theme || "dark");
 
+      const platform =
+        (navigator as Navigator & { userAgentData?: { platform?: string } })
+          .userAgentData?.platform ??
+        navigator.platform ??
+        "";
+      const probe = `${navigator.userAgent} ${platform}`;
+      const detectedOs = /Windows|Win32|Win64/i.test(probe)
+        ? "windows"
+        : /Mac|iPhone|iPad|iPod/i.test(probe)
+          ? "macos"
+          : /Linux|X11/i.test(probe) && !/Android/i.test(probe)
+            ? "linux"
+            : "other";
+
       const osButton = document.querySelector<HTMLAnchorElement>("[data-os-download]");
       if (osButton) {
-        const platform =
-          (navigator as Navigator & { userAgentData?: { platform?: string } })
-            .userAgentData?.platform ??
-          navigator.platform ??
-          "";
-        const probe = `${navigator.userAgent} ${platform}`;
-        const key = /Windows|Win32|Win64/i.test(probe)
-          ? "windows"
-          : /Mac|iPhone|iPad|iPod/i.test(probe)
-            ? "macos"
-            : /Linux|X11/i.test(probe) && !/Android/i.test(probe)
-              ? "linux"
-              : "other";
-        const suffix = key[0].toUpperCase() + key.slice(1);
+        const suffix = detectedOs[0].toUpperCase() + detectedOs.slice(1);
         const label = osButton.dataset[`label${suffix}`];
         const href = osButton.dataset[`href${suffix}`];
         const labelEl = osButton.querySelector("[data-os-label]");
@@ -144,6 +145,52 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
         if (label && labelEl) labelEl.textContent = label;
         if (href) osButton.href = href;
         if (arrowEl) arrowEl.textContent = "→";
+      }
+
+      const platformBlocks = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-os-block]"),
+      );
+      if (platformBlocks.length) {
+        const osOrder = ["windows", "macos", "linux"];
+        const preferred = osOrder.includes(detectedOs) ? detectedOs : "windows";
+        const sortedOs = [
+          preferred,
+          ...osOrder.filter((key) => key !== preferred),
+        ];
+        const ranked = [...sortedOs, "source"];
+
+        const platformIndex = document.querySelector<HTMLElement>(".platform-index");
+        if (platformIndex) {
+          for (const key of ranked) {
+            const link = platformIndex.querySelector<HTMLElement>(
+              `[data-os-link="${key}"]`,
+            );
+            if (link) platformIndex.appendChild(link);
+          }
+          sortedOs.forEach((key, index) => {
+            const label = platformIndex.querySelector<HTMLElement>(
+              `[data-os-link="${key}"] [data-os-no]`,
+            );
+            if (label) label.textContent = String(index + 1).padStart(2, "0");
+          });
+        }
+
+        const launch = document.querySelector<HTMLElement>("#first-launch");
+        const host = platformBlocks[0]?.parentElement;
+        if (host && launch) {
+          for (const key of ranked) {
+            const block = host.querySelector<HTMLElement>(
+              `[data-os-block="${key}"]`,
+            );
+            if (block) host.insertBefore(block, launch);
+          }
+          sortedOs.forEach((key, index) => {
+            const label = host.querySelector<HTMLElement>(
+              `[data-os-block="${key}"] [data-os-no]`,
+            );
+            if (label) label.textContent = String(index + 1).padStart(2, "0");
+          });
+        }
       }
 
       if (window.location.hash === "#linux-build") {

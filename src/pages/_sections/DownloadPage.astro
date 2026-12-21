@@ -41,22 +41,22 @@ const linuxBody = (body: string) =>
   </PageHead>
 
   <nav class="platform-index" aria-label={t.home.platforms}>
-    <a href="#windows">
-      <span class="no">01 / {t.download.windows.eyebrow}</span>
+    <a href="#windows" data-os-link="windows">
+      <span class="no"><span data-os-no>01</span> / {t.download.windows.eyebrow}</span>
       <h3>{t.download.windows.title}</h3>
       <p>{t.download.windows.indexNote}</p>
     </a>
-    <a href="#macos">
-      <span class="no">02 / {t.download.macos.eyebrow}</span>
+    <a href="#macos" data-os-link="macos">
+      <span class="no"><span data-os-no>02</span> / {t.download.macos.eyebrow}</span>
       <h3>{t.download.macos.title}</h3>
       <p>{t.download.macos.indexNote}</p>
     </a>
-    <a href="#linux">
-      <span class="no">03 / {t.download.linux.title}</span>
+    <a href="#linux" data-os-link="linux">
+      <span class="no"><span data-os-no>03</span> / {t.download.linux.title}</span>
       <h3>{t.download.linux.indexTitle}</h3>
       <p>{t.download.linux.indexNote}</p>
     </a>
-    <a href="#source">
+    <a href="#source" data-os-link="source">
       <span class="no">04 / {t.download.source.title}</span>
       <h3>{t.download.source.indexTitle}</h3>
       <p>{t.download.source.indexNote}</p>
@@ -64,9 +64,9 @@ const linuxBody = (body: string) =>
   </nav>
   <p class="platform-release">{t.download.releaseNoteCommon}</p>
 
-  <section class="page-body" id="windows">
+  <section class="page-body" id="windows" data-os-block="windows">
     <div class="section-head">
-      <span class="no">01 / {t.download.windows.eyebrow}</span>
+      <span class="no"><span data-os-no>01</span> / {t.download.windows.eyebrow}</span>
       <h2>{t.download.windows.title}</h2>
       <p>{t.download.windows.body}</p>
     </div>
@@ -94,9 +94,9 @@ const linuxBody = (body: string) =>
     </div>
   </section>
 
-  <section class="page-body" id="macos">
+  <section class="page-body" id="macos" data-os-block="macos">
     <div class="section-head">
-      <span class="no">02 / {t.download.macos.eyebrow}</span>
+      <span class="no"><span data-os-no>02</span> / {t.download.macos.eyebrow}</span>
       <h2>{t.download.macos.title}</h2>
       <p>{t.download.macos.body}</p>
     </div>
@@ -133,9 +133,9 @@ const linuxBody = (body: string) =>
     </div>
   </section>
 
-  <section class="page-body" id="linux">
+  <section class="page-body" id="linux" data-os-block="linux">
     <div class="section-head">
-      <span class="no">03 / {t.download.linux.title}</span>
+      <span class="no"><span data-os-no>03</span> / {t.download.linux.title}</span>
       <h2>{t.download.linux.distroTitle}</h2>
       <p>{t.download.linux.distroBody}</p>
     </div>
@@ -159,7 +159,7 @@ const linuxBody = (body: string) =>
     </div>
   </section>
 
-  <section class="page-body" id="source">
+  <section class="page-body" id="source" data-os-block="source">
     <div class="section-head">
       <span class="no">04 / {t.download.source.title}</span>
       <h2>{t.download.linux.buildLink}</h2>
