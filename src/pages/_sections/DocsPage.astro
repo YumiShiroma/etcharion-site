@@ -21,6 +21,7 @@ const docLinks = [
   `${project.repo}/blob/master/docs/libraries.md`,
   `${project.repo}/blob/master/docs/linux.md`,
   `${project.repo}/blob/master/docs/macos.md`,
+  `${project.repo}/blob/master/docs/formats/project.md`,
   `${project.repo}/tree/master/docs/formats`,
 ];
 const moreLinks = t.docs.more.links;
@@ -80,6 +81,13 @@ const moreLinks = t.docs.more.links;
       <div><p>{t.docs.dfm.note}</p></div>
     </div>
     <div class="docs-columns">
+      <div>
+        <h2>{t.docs.project.title}</h2>
+        <ol>
+          {t.docs.project.steps.map((step) => <li set:html={inline(step)} />)}
+        </ol>
+        <p class="note-line">{t.docs.project.note}</p>
+      </div>
       <div>
         <h2>{t.docs.dfm.title}</h2>
         <ol>

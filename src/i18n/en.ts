@@ -39,7 +39,7 @@ export const en = {
     support: {
       title: "Support — Etcharion",
       description:
-        "Support Etcharion through Boosty or DonationAlerts, or help by reporting bugs and testing boards.",
+        "Support Etcharion through Boosty or DaLink, or help by reporting bugs and testing boards.",
     },
     notFound: {
       title: "Page not found — Etcharion",
@@ -149,7 +149,7 @@ export const en = {
         {
           num: "01",
           title: "Open the fabrication data",
-          body: "Gerber X2, Excellon drill and mill, ODB++, IPC-2581 and DXF. Layer stack, apertures, drill tools, parts and nets in one scene.",
+          body: "Gerber X2, Excellon drill and mill, ODB++, IPC-2581 and DXF. Layer stack, apertures, drill tools, parts and nets in one scene; saved as an encrypted .etchio project.",
           link: "Open the layer stack",
         },
         {
@@ -181,13 +181,13 @@ export const en = {
       lede:
         "CAM, DFM, Panel and Stencil are the four places a board stops being a drawing and becomes a fabrication document. Each workspace keeps its own tools and its own document.",
       rows: [
-        { num: "01", title: "CAM", body: "Viewer, layers, apertures, selection, measure, editing, libraries, reports, DXF and import/export.", meta: "view / edit" },
+        { num: "01", title: "CAM", body: "Viewer, layers, apertures, selection, measure, editing, encrypted projects, libraries, reports, DXF and import/export.", meta: "view / edit" },
         { num: "02", title: "DFM", body: "Profiles, limits, findings, waivers, nets and connectivity.", meta: "check" },
         { num: "03", title: "Panel", body: "Array, rails, V-cut, tabs, mouse bites, fiducials, vents and inner rails.", meta: "array" },
         { num: "04", title: "Stencil", body: "Paste, expansion, thickness, recipes, frames, apertures and fiducials.", meta: "paste" },
       ],
       toolsNote:
-        "Ribbon: move, copy, mirror, trim, align, draw traces, place flashes, quick part, datum, measure, apertures, libraries, reports and more.",
+        "Ribbon: move, copy, mirror, trim, align, draw traces, place flashes, quick part, datum, measure, apertures, libraries, reports and more. File → Save a copy for sharing writes a password-protected or plain project; Preferences adds a recovery password.",
     },
     gallery: {
       no: "02 / Gallery",
@@ -235,6 +235,7 @@ export const en = {
           "Gerber RS-274X/X2/X3 and Excellon drill and mill open into one board.",
           "ODB++ jobs and IPC-2581 documents carry their own layers and nets.",
           "Layer stack with type, side, colour, visibility and object counts.",
+          "14 layer colour themes in Preferences → Look; hand-coloured layers are kept.",
           "Selection filter across layers, apertures, drill, parts, nets and findings.",
           "Object inspector: type, position, net, layer, side, D-code, shape, size and polarity.",
           "Measure, grid or object snap, D-code labels, part references and fit.",
@@ -305,7 +306,7 @@ export const en = {
         body:
           "The import side accepts the formats a fab receives. The export side writes the same data back with explicit options.",
         bullets: [
-          "Import Gerber, Excellon, ODB++ and IPC-2581; open .etchio projects.",
+          "Import Gerber, Excellon, ODB++ and IPC-2581; open .etchio projects, including by double-click in the file manager.",
           "Export Gerber X2, ODB++, IPC-2581, NC Drill and DXF.",
           "Options: mm/mil, 4:4/4:5/4:6, layer/Protel/KiCad names, X2 attributes; drill zeros, one file, G85 slots; DXF units.",
           "The CLI also writes a release package, revision diff, assembly drawing, BOM, positions, test points and OBJ/STL solids.",
@@ -534,10 +535,26 @@ export const en = {
           body:
             "F1 opens Help & shortcuts: 53 topics, 16 walkthroughs with 38 embedded clips, search and the shortcut reference (Shift+F1). The EN/RU chips change the reading language of the guide; the interface language stays as set in Preferences → Look.",
         },
+        {
+          title: "Save and share",
+          body:
+            "`Ctrl+S` writes an encrypted `.etchio` v7 container. `File → Save a copy for sharing…` creates a password-only copy for another machine; tick `Save without password` for a plain v6 ZIP. `Preferences → Files → Recovery password` adds an optional recovery slot to ordinary saves.",
+        },
       ],
     },
+    project: {
+      title: "Project in four steps",
+      steps: [
+        "Open or import a board and save it with Ctrl+S: every save is an encrypted .etchio v7 container.",
+        "The installation key lives outside the project: ~/.config/etcharion/project.key on Linux and macOS, %APPDATA%\\etcharion\\project.key on Windows. Copy it to open the same projects on another installation.",
+        "Use File → Save a copy for sharing… for a password-only copy; tick Save without password for a plain v6 .etchio anyone can read.",
+        "Set Preferences → Files → Recovery password to add a recovery slot; it opens ordinary saves if the installation key is lost.",
+      ],
+      note:
+        "A forgotten password cannot be recovered. A copy saved without a password has no encryption.",
+    },
     workflows: {
-      title: "Three jobs, five steps or less.",
+      title: "Four jobs, five steps or less.",
     },
     dfm: {
       title: "DFM in five steps",
@@ -587,6 +604,7 @@ export const en = {
         ["panel <path> -o <dir>", "Array a board into a panel and write Gerber and Excellon."],
         ["diff <before> <after>", "Compare two revisions of a board."],
         ["stackup <path>", "Build and validate the physical stackup."],
+        ["project share|read|recovery", "Make or read a password-protected copy; set or clear the recovery password."],
         ["library <path> [--collect]", "List or collect the project library; export and import library packages."],
         ["build <path> --recipe <file>", "Run automation steps from a JSON recipe."],
         ["batch <root> --recipe <file> [--jobs N]", "Run one recipe across a folder of boards in parallel."],
@@ -608,6 +626,7 @@ export const en = {
         ["Libraries", "Apertures, footprints, symbols, stencil recipes and library packages."],
         ["Linux packages", "tar.gz, Debian, RPM, Arch/AUR, AppImage, Flatpak and runtime requirements."],
         ["macOS package", "Apple Silicon bundle, Metal, Gatekeeper and state paths."],
+        ["Project files", "Encrypted .etchio v7 containers, installation keys, sharing and recovery."],
         ["Format notes", "Gerber, Excellon, ODB++, IPC-2581, DXF, IPC-D-356 and the project archive."],
       ],
     },
@@ -673,26 +692,25 @@ export const en = {
     eyebrow: "Support",
     title: "Keep the project moving.",
     lede:
-      "Etcharion is free software with no paid tier. Support helps cover development time and the hardware used to test the program.",
+      "Etcharion is maintained by one author. The program is free software with no paid tier; support helps cover development time and the hardware used to test it.",
     whyNo: "01 / Why",
     whyTitle: "Free software, funded by people.",
     whyBody: [
-      "The program is GPL-3.0-or-later. There is no subscription, no account and no feature held back for a paid build.",
+      "The program is GPL-3.0-or-later. There is no account, no telemetry and no feature held back for a paid build.",
       "Support is voluntary. It pays for the hours behind the viewer, the checks, the panel and the stencil tools, and for the machines they run on.",
     ],
     waysNo: "02 / Ways to help",
-    waysTitle: "Two places to support.",
-    waysLede: "Both services are external. Use whichever is easier.",
+    waysTitle: "Two official ways to support.",
+    waysLede: "Use whichever is easier; the same links live in the app's About window.",
     boosty: {
       title: "Boosty",
-      body: "Recurring support and one-time payments.",
+      body: "Monthly subscription for ongoing development and releases.",
     },
-    donationAlerts: {
-      title: "DonationAlerts",
-      body: "One-time donations, with an optional alert on stream.",
+    dalink: {
+      title: "DaLink",
+      body: "One-off donation for a single contribution.",
     },
     open: "Open",
-    pending: "Link coming soon",
     otherNo: "03 / Other ways",
     otherTitle: "No money? Still useful.",
     otherBody:

@@ -21,9 +21,9 @@ const ways = [
   },
   {
     no: "02",
-    title: t.support.donationAlerts.title,
-    body: t.support.donationAlerts.body,
-    href: project.support.donationAlerts,
+    title: t.support.dalink.title,
+    body: t.support.dalink.body,
+    href: project.support.dalink,
   },
 ];
 ---
@@ -40,7 +40,7 @@ const ways = [
         <path d="M12 20.2S4.5 15.5 4.5 10.1A4.1 4.1 0 0 1 12 7.3a4.1 4.1 0 0 1 7.5 2.8c0 5.4-7.5 10.1-7.5 10.1Z"></path>
         <path d="M12 10.5v4M10 12.5h4"></path>
       </svg>
-      <span class="head-icon-label">Boosty · DonationAlerts</span>
+      <span class="head-icon-label">Boosty · DaLink</span>
     </span>
   </PageHead>
 
@@ -69,13 +69,9 @@ const ways = [
               <h3>{way.title}</h3>
               <p>{way.body}</p>
             </div>
-            {way.href ? (
-              <a class="cta" href={way.href} rel="noopener">
-                {t.support.open} <span>→</span>
-              </a>
-            ) : (
-              <span class="support-soon">{t.support.pending}</span>
-            )}
+            <a class="cta" href={way.href} rel="noopener">
+              {t.support.open} <span>→</span>
+            </a>
           </div>
         ))
       }

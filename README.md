@@ -105,7 +105,7 @@ page head with a CAM or Help capture, or a line icon for Legal and Support.
   boards, no customer names or paths.
 - `src/content/legal/` contains `LICENSE.txt`, `THIRD-PARTY.md` and
   `TRADEMARK.md` copied verbatim from the public program repository at commit
-  `75752888`. The site renders the first two; the trademark policy is linked to
+  `7a688d0f`. The site renders the first two; the trademark policy is linked to
   the repository so there is one authoritative copy.
 - No private working papers, mockups or design sources are used. Every screenshot is a live capture of the running program.
 
