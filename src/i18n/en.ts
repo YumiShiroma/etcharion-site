@@ -469,7 +469,7 @@ export const en = {
         "sudo apt install build-essential pkg-config libxkbcommon-dev libwayland-dev libvulkan-dev mesa-vulkan-drivers",
       clone: "Clone and run:",
       commands: [
-        "git clone https://github.com/yumi_shiroma/etcharion.git",
+        "git clone https://github.com/YumiShiroma/Etcharion.git",
         "cd etcharion",
         "cargo run --release --package etcharion-app",
       ],

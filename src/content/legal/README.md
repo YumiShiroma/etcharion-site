@@ -1,6 +1,6 @@
 # Legal texts
 
-Copied verbatim from the public program repository at commit `7a688d0f`
+Copied verbatim from the public program repository at commit `3402beba`
 (2026-12-22):
 
 - `LICENSE.txt` — `LICENSE`
