@@ -2570,3 +2570,15 @@ a.cell:hover .cell-link span {
     grid-template-columns: 1fr;
   }
 }
+
+@media (min-width: 1001px) {
+  .hero-board picture {
+    display: flex;
+    max-width: 84%;
+    justify-content: flex-end;
+  }
+
+  .hero-board img {
+    max-height: 64vh;
+  }
+}
