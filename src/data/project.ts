@@ -12,7 +12,7 @@ export const project = {
   issues: "https://github.com/YumiShiroma/Etcharion/issues",
   releases: "https://github.com/YumiShiroma/Etcharion/releases",
   license: "GPL-3.0-or-later",
-  sampleBoard: "sample_pcb_for_figcraft",
+  sampleBoard: "cm5_minima",
   sourceCommit: "3402beba",
   support: {
     boosty: "https://boosty.to/etcharion",

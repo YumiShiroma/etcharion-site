@@ -100,9 +100,9 @@ page head with a CAM or Help capture, or a line icon for Legal and Support.
 
 ## Content rules
 
-- Screenshots are live captures of `~/bin/etcharion` on
-  `sample_pcb_for_figcraft` only. No mockups, no staged renders, no customer
-  boards, no customer names or paths.
+- Screenshots are live captures of `~/bin/etcharion` on the CM5 Minima board
+  from KiCad demos (`/usr/share/kicad/demos/cm5_minima`) only. No mockups, no
+  staged renders, no customer boards, no customer names or paths.
 - `src/content/legal/` contains `LICENSE.txt`, `THIRD-PARTY.md` and
   `TRADEMARK.md` copied verbatim from the public program repository at commit
   `3402beba`. The site renders the first two; the trademark policy is linked to

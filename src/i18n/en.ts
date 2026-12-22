@@ -14,7 +14,7 @@ export const en = {
     screenshots: {
       title: "Screenshots — Etcharion",
       description:
-        "Live captures of Etcharion on the sample PCB: CAM view, DFM report, panel, stencil, export, reports, apertures and Help.",
+        "Live captures of Etcharion on the CM5 Minima board from KiCad demos: CAM view, DFM report, panel, stencil, export, reports, apertures and Help.",
     },
     download: {
       title: "Download — Etcharion",
@@ -94,7 +94,7 @@ export const en = {
     trademark: "Trademark policy",
     copyright: "© 2026 Etcharion project.",
     local: "No account, no telemetry. Boards are opened and checked locally.",
-    sample: "Screenshots use the sample board only.",
+    sample: "Screenshots use the CM5 Minima board from KiCad demos only.",
   },
   home: {
     eyebrow: "Open source · CAM / DFM",
@@ -106,8 +106,8 @@ export const en = {
     heroLede:
       "Import, inspect, check, panelize and prepare stencils for PCB fabrication. For PCB designers and manufacturing engineers, on Linux, Windows and macOS.",
     heroAlt:
-      "The sample PCB on the canvas: copper, silkscreen and the board outline on a dark grid.",
-    heroCaption: "sample_pcb_for_figcraft · 15 layers",
+      "The CM5 Minima board from KiCad demos on the canvas: copper, silkscreen and the board outline.",
+    heroCaption: "cm5_minima · 15 layers",
     canvasLayers: "15 layers",
     heroTags: [
       "Gerber X2",
@@ -125,7 +125,7 @@ export const en = {
     screenshotsEyebrow: "Screenshots",
     closerTitle: "A closer look.",
     closerLede:
-      "The layer stack and a DFM run on the sample board. Both are live captures, not mockups.",
+      "The layer stack and a DFM run on the CM5 Minima board from KiCad demos. Both are live captures, not mockups.",
     openEyebrow: "Open source",
     platforms: "Platforms",
     openTitle: "Open source. Local by default.",
@@ -193,7 +193,7 @@ export const en = {
       no: "02 / Gallery",
       title: "Captured from the running program.",
       note:
-        "No mockups, no staged renders and no customer boards. The sample board is from KiCad demos; click any frame to enlarge it.",
+        "No mockups, no staged renders and no customer boards. The board is CM5 Minima from KiCad demos (/usr/share/kicad/demos/cm5_minima); click any frame to enlarge it.",
     },
     help: {
       no: "03 / In the app",
@@ -332,14 +332,14 @@ export const en = {
     openFull: "Open the full image",
     title: "Captured from the running program.",
     lede:
-      "No mockups, no staged renders and no customer boards. Every frame is a live capture of the current build on the sample board.",
+      "No mockups, no staged renders and no customer boards. Every frame is a live capture of the current build on the CM5 Minima board from KiCad demos.",
     note:
-      "The sample board is sample_pcb_for_figcraft, the sample used for the project's design work. The checks are real; the profile is a published fabricator table.",
+      "The board is CM5 Minima from KiCad demos (/usr/share/kicad/demos/cm5_minima). The checks are real; the profile is a published fabricator table.",
     items: {
       cam: {
         caption: "CAM view",
         alt:
-          "The CAM workspace: a 15-layer stack on the left, the sample board in the centre with one copper region selected, and an inspector on the right listing the region's layer, side and position.",
+          "The CAM workspace: a 15-layer stack on the left, the CM5 Minima board in the centre with one copper region selected, and an inspector on the right listing the region's layer, side and position.",
         note: "15 layers, a selected copper region and the object inspector.",
       },
       dfm: {
@@ -351,7 +351,7 @@ export const en = {
       panel: {
         caption: "Panel",
         alt:
-          "A 2 by 2 tab-routed panel of the sample board with rails, fiducials and mouse bites, the Panelize controls on the left and the panel's layer stack on the right.",
+          "A 2 by 2 tab-routed panel of the CM5 Minima board with rails, fiducials and mouse bites, the Panelize controls on the left and the panel's layer stack on the right.",
         note: "A 2 × 2 panel with tabs, rails and fiducials: 152.40 × 158.40 mm.",
       },
       stencil: {
@@ -675,7 +675,7 @@ export const en = {
     siteEyebrow: "This site",
     siteHeading: "Static, local, no account.",
     siteBody:
-      "The site is static: no cookies, no analytics, no account. The screenshots are live captures of the sample board. The site source is separate from the program source.",
+      "The site is static: no cookies, no analytics, no account. The screenshots are live captures of the CM5 Minima board from KiCad demos. The site source is separate from the program source.",
     siteLink: "Site repository",
     programLink: "Program repository",
   },
