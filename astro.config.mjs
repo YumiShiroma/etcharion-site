@@ -11,4 +11,7 @@ export default defineConfig({
     format: "directory",
   },
   compressHTML: true,
+  devToolbar: {
+    enabled: false,
+  },
 });
