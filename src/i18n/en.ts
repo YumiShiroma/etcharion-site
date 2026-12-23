@@ -193,7 +193,7 @@ export const en = {
       no: "02 / Gallery",
       title: "Captured from the running program.",
       note:
-        "No mockups, no staged renders and no customer boards. The board is CM5 Minima from KiCad demos (/usr/share/kicad/demos/cm5_minima); click any frame to enlarge it.",
+        "No mockups, no staged renders and no customer boards. The board is CM5 Minima from KiCad demos; click any frame to enlarge it.",
     },
     help: {
       no: "03 / In the app",
@@ -334,7 +334,7 @@ export const en = {
     lede:
       "No mockups, no staged renders and no customer boards. Every frame is a live capture of the current build on the CM5 Minima board from KiCad demos.",
     note:
-      "The board is CM5 Minima from KiCad demos (/usr/share/kicad/demos/cm5_minima). The checks are real; the profile is a published fabricator table.",
+      "The board is CM5 Minima from KiCad demos. The checks are real; the profile is a published fabricator table.",
     items: {
       cam: {
         caption: "CAM view",
