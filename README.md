@@ -34,7 +34,7 @@ Node 22 or newer; the lockfile is committed.
 
 ```bash
 npm ci
-npm run dev       # http://127.0.0.1:4321/etcharion-site/
+npm run dev       # http://127.0.0.1:4321/
 npm run serve     # build, then preview in one command
 npm run build     # static dist/
 npm run check     # types, build, links, spelling, contrast
@@ -53,19 +53,19 @@ npm run check     # types, build, links, spelling, contrast
 
 ## Deployment
 
-GitHub Pages, project path:
+GitHub Pages at the custom domain `etcharion.tech`:
 
-- `astro.config.mjs` sets `site: https://yumishiroma.github.io` and
-  `base: /etcharion-site`.
+- `astro.config.mjs` sets `site: https://etcharion.tech` and `base: /`;
+  `public/CNAME` carries `etcharion.tech`.
 - `.github/workflows/pages.yml` builds and deploys on every push to `main`.
-- The repository must be named `etcharion-site` for the project path to match.
-  If the owner or repository changes, update `astro.config.mjs`,
-  `src/data/project.ts` and the workflow together. `npm run check:links` reads
-  the built output, so a wrong base fails before deployment.
-
-For a custom domain, add `public/CNAME`, change `site` and `base` to the
-domain root (`base: /`), and update the same links. The base is used by every
-page and asset, so one value is enough.
+- DNS for the apex: four `A` records to `185.199.108.153`, `.109.153`,
+  `.110.153`, `.111.153` (and optionally the matching `AAAA` records
+  `2606:50c0:8000::153` … `8003::153`); `www` is a `CNAME` to
+  `yumishiroma.github.io`.
+- In the repository, Settings → Pages → Custom domain must be `etcharion.tech`
+  and HTTPS enabled.
+- If the domain changes, update `astro.config.mjs`, `public/CNAME` and the
+  Pages custom domain together; `npm run check:links` checks the built output.
 
 ## Version and downloads
 

@@ -171,6 +171,7 @@
     "xattr",
     "xkbcommon",
     "xtask",
-    "yumi"
+    "yumi",
+    "yumishiroma"
   ]
 }
