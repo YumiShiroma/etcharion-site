@@ -208,12 +208,12 @@ export const en = {
       ],
     },
     distros: [
-      { no: "TGZ", name: "Portable tarball", body: "x86_64 /usr tree: etcharion-{stage}-linux-x86_64.tar.gz with the binary, desktop entry, icons and docs." },
-      { no: "DEB", name: "Debian / Ubuntu", body: "amd64 package etcharion_{version}_amd64.deb, built on Ubuntu 24.04." },
-      { no: "RPM", name: "Fedora / RHEL / openSUSE", body: "etcharion-{stage}-1.<dist>.x86_64.rpm from the repository spec when rpmbuild is present." },
-      { no: "ARCH", name: "Arch / CachyOS", body: "etcharion-{stage}-1-x86_64.pkg.tar.zst from makepkg, or the AUR binary recipe etcharion-bin." },
-      { no: "APP", name: "AppImage", body: "Etcharion-{version}-x86_64.AppImage: one file, with the same Vulkan runtime requirement." },
-      { no: "FLAT", name: "Flatpak", body: "Etcharion-{version}-x86_64.flatpak for io.github.yumi_shiroma.Etcharion, built from the repository manifest." },
+      { no: "TGZ", name: "Portable tarball", body: "Portable tarball with the binary, desktop entry, icons and docs." },
+      { no: "DEB", name: "Debian / Ubuntu", body: "Debian / Ubuntu package, built on Ubuntu 24.04." },
+      { no: "RPM", name: "Fedora / RHEL / openSUSE", body: "Fedora / RHEL / openSUSE package from the repository spec." },
+      { no: "ARCH", name: "Arch / CachyOS", body: "Arch / CachyOS package; the AUR etcharion-bin recipe is prepared." },
+      { no: "APP", name: "AppImage", body: "One file with the same Vulkan runtime requirement." },
+      { no: "FLAT", name: "Flatpak", body: "Flatpak bundle for io.github.yumi_shiroma.Etcharion." },
     ],
     releaseNo: "04 / Release",
     releaseLede:
@@ -391,10 +391,11 @@ export const en = {
     title: "Download Etcharion.",
     lede:
       "Windows 10/11 x64, macOS arm64 and Linux x86_64. Choose a package or build from source.",
-    versionLabel: "Development build",
-    releaseLink: "Open GitHub Releases",
+    versionLabel: "Release",
+    releaseLink: "Download package",
     releaseNoteCommon:
-      "All packages are built by the GitHub packages workflow and attached to the latest release by hand. If a release has no files, build from source below.",
+      "All files are attached to the GitHub release; verify downloads against",
+    releasePage: "Release page",
     windows: {
       eyebrow: "Windows",
       title: "Windows 10/11 x64",
@@ -406,7 +407,7 @@ export const en = {
       requirementsTitle: "Before installing",
       installerNote:
         "Per-user install; the uninstaller removes the program and shortcuts but keeps your settings.",
-      primary: "Open GitHub Releases",
+      primary: "Download installer",
       requirements: [
         "Windows 10 or 11, x64.",
         "Vulkan first and DX12 second: if neither backend reports an adapter, the window names both and exits.",
@@ -431,7 +432,7 @@ export const en = {
       dmg: "DMG",
       dmgTitle: "Disk image",
       dmgNote: "The same bundle as a disk image.",
-      primary: "Open GitHub Releases",
+      primary: "Download",
       requirementsTitle: "Requirements",
       requirements: [
         "macOS 12 or newer, Apple Silicon (arm64); an Intel build uses TARGET=x86_64-apple-darwin.",

@@ -79,13 +79,16 @@ packaging script does:
 
 Set `ETCHARION_REPO` when the program repository is elsewhere.
 
-The Download page links to **GitHub Releases**. File names are generated from
-the version: the Windows x64 NSIS installer (no portable zip is built any
+The Download page links directly to the release assets under
+`https://github.com/YumiShiroma/Etcharion/releases/download/v<version>/<file>`
+and points at `SHA256SUMS.txt` and the release page. File names are generated
+from the version: the Windows x64 NSIS installer (no portable zip is built any
 more), the macOS arm64 ZIP and DMG, and the Linux tar.gz, `.deb`, RPM, Arch
 package, AppImage and Flatpak bundle. The manual `packages` workflow builds the
 artifacts on free GitHub runners; the maintainer attaches them to a release by
-hand, and the AUR recipe `etcharion-bin` points at the release tarball. If the
-release list is empty the page says so and points at the source build.
+hand, and the AUR recipe `etcharion-bin` points at the release tarball. The
+download tiles assume the tag `v<version>` exists with those exact asset
+names; if a release is missing a file, the link returns GitHub's 404 page.
 
 ## Design
 
@@ -105,7 +108,7 @@ page head with a CAM or Help capture, or a line icon for Legal and Support.
   staged renders, no customer boards, no customer names or paths.
 - `src/content/legal/` contains `LICENSE.txt`, `THIRD-PARTY.md` and
   `TRADEMARK.md` copied verbatim from the public program repository at commit
-  `3402beba`. The site renders the first two; the trademark policy is linked to
+  `a04a4f71`. The site renders the first two; the trademark policy is linked to
   the repository so there is one authoritative copy.
 - No private working papers, mockups or design sources are used. Every screenshot is a live capture of the running program.
 
@@ -114,8 +117,8 @@ page head with a CAM or Help capture, or a line icon for Legal and Support.
 The owner and repository in `astro.config.mjs` and `src/data/project.ts` are the
 ones named by the program's About window and packaging script. Replace them with
 the real GitHub account and repository if they differ, then confirm the Pages
-URL. The release page starts empty until the maintainer attaches the Windows
-setup, the macOS ZIP/DMG and the Linux packages; the Download page says so.
+URL. The Download page expects the release tag `v<version>` with the asset
+names listed above and `SHA256SUMS.txt` attached.
 
 ## Screenshot pipeline
 

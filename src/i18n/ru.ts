@@ -210,12 +210,12 @@ export const ru: Copy = {
       ],
     },
     distros: [
-      { no: "TGZ", name: "Переносимый архив", body: "Дерево /usr для x86_64: etcharion-{stage}-linux-x86_64.tar.gz с бинарником, desktop-файлом, иконками и документацией." },
-      { no: "DEB", name: "Debian / Ubuntu", body: "Пакет amd64 etcharion_{version}_amd64.deb, собран на Ubuntu 24.04." },
-      { no: "RPM", name: "Fedora / RHEL / openSUSE", body: "etcharion-{stage}-1.<dist>.x86_64.rpm из spec-файла репозитория, если доступен rpmbuild." },
-      { no: "ARCH", name: "Arch / CachyOS", body: "etcharion-{stage}-1-x86_64.pkg.tar.zst через makepkg или бинарный рецепт AUR etcharion-bin." },
-      { no: "APP", name: "AppImage", body: "Etcharion-{version}-x86_64.AppImage: один файл с тем же требованием к Vulkan." },
-      { no: "FLAT", name: "Flatpak", body: "Etcharion-{version}-x86_64.flatpak для io.github.yumi_shiroma.Etcharion, собран из манифеста репозитория." },
+      { no: "TGZ", name: "Переносимый архив", body: "Переносимый архив с бинарником, desktop-файлом, иконками и документацией." },
+      { no: "DEB", name: "Debian / Ubuntu", body: "Пакет Debian / Ubuntu, собран на Ubuntu 24.04." },
+      { no: "RPM", name: "Fedora / RHEL / openSUSE", body: "Пакет Fedora / RHEL / openSUSE из spec-файла репозитория." },
+      { no: "ARCH", name: "Arch / CachyOS", body: "Пакет Arch / CachyOS; рецепт etcharion-bin для AUR подготовлен." },
+      { no: "APP", name: "AppImage", body: "Один файл с тем же требованием к Vulkan." },
+      { no: "FLAT", name: "Flatpak", body: "Flatpak-бандл для io.github.yumi_shiroma.Etcharion." },
     ],
     releaseNo: "04 / Релиз",
     releaseLede:
@@ -393,10 +393,11 @@ export const ru: Copy = {
     title: "Скачать Etcharion.",
     lede:
       "Windows 10/11 x64, macOS arm64 и Linux x86_64. Выберите пакет или соберите из исходников.",
-    versionLabel: "Dev-сборка",
-    releaseLink: "Открыть GitHub Releases",
+    versionLabel: "Релиз",
+    releaseLink: "Скачать пакет",
     releaseNoteCommon:
-      "Все пакеты собирает workflow packages на GitHub, а к последнему релизу их прикладывают вручную. Если в релизе пусто, соберите из исходников ниже.",
+      "Все файлы приложены к релизу на GitHub; сверяйте загрузки с",
+    releasePage: "Страница релиза",
     windows: {
       eyebrow: "Windows",
       title: "Windows 10/11 x64",
@@ -408,7 +409,7 @@ export const ru: Copy = {
       requirementsTitle: "Перед установкой",
       installerNote:
         "Установка для текущего пользователя; деинсталлятор удаляет программу и ярлыки, но сохраняет настройки.",
-      primary: "Открыть GitHub Releases",
+      primary: "Скачать установщик",
       requirements: [
         "Windows 10 или 11, x64.",
         "Сначала Vulkan, затем DX12: если ни один бэкенд не нашёл адаптер, окно сообщает об этом и закрывается.",
@@ -433,7 +434,7 @@ export const ru: Copy = {
       dmg: "DMG",
       dmgTitle: "Образ диска",
       dmgNote: "Тот же бандл в виде образа диска.",
-      primary: "Открыть GitHub Releases",
+      primary: "Скачать",
       requirementsTitle: "Требования",
       requirements: [
         "macOS 12 или новее, Apple Silicon (arm64); для Intel — сборка с TARGET=x86_64-apple-darwin.",

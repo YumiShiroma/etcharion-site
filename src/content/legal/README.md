@@ -1,7 +1,7 @@
 # Legal texts
 
-Copied verbatim from the public program repository at commit `3402beba`
-(2026-12-22):
+Copied verbatim from the public program repository at commit `a04a4f71`
+(2026-12-23):
 
 - `LICENSE.txt` — `LICENSE`
 - `THIRD-PARTY.md` — `THIRD-PARTY.md`

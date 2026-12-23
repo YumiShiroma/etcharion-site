@@ -16,8 +16,14 @@ const setup = `Etcharion-${project.version}-x64-setup.exe`;
 const macZip = `Etcharion-${project.version}-macos-arm64.zip`;
 const macDmg = `Etcharion-${project.version}-macos-arm64.dmg`;
 
-const linuxBody = (body: string) =>
-  body.replaceAll("{version}", project.version).replaceAll("{stage}", project.stage);
+const distroFiles: Record<string, string> = {
+  TGZ: `etcharion-${project.version}-linux-x86_64.tar.gz`,
+  DEB: `etcharion_${project.version}_amd64.deb`,
+  RPM: `etcharion-${project.version}.x86_64.rpm`,
+  ARCH: `etcharion-bin-${project.version}-x86_64.pkg.tar.zst`,
+  APP: `Etcharion-${project.version}-x86_64.AppImage`,
+  FLAT: `Etcharion-${project.version}-x86_64.flatpak`,
+};
 ---
 
 <Base lang={lang} slug="download" title={t.meta.download.title} description={t.meta.download.description}>
@@ -62,7 +68,11 @@ const linuxBody = (body: string) =>
       <p>{t.download.source.indexNote}</p>
     </a>
   </nav>
-  <p class="platform-release">{t.download.releaseNoteCommon}</p>
+  <p class="platform-release">
+    {project.version} · {t.download.releaseNoteCommon}
+    <a href={project.releaseDownload("SHA256SUMS.txt")} rel="noopener">SHA256SUMS.txt</a>
+    · <a href={project.releaseUrl} rel="noopener">{t.download.releasePage}</a>
+  </p>
 
   <section class="page-body" id="windows" data-os-block="windows">
     <div class="section-head">
@@ -71,7 +81,7 @@ const linuxBody = (body: string) =>
       <p>{t.download.windows.body}</p>
     </div>
     <div class="matrix">
-      <a class="cell" href={project.releases} rel="noopener">
+      <a class="cell" href={project.releaseDownload(setup)} rel="noopener">
         <span class="cell-kind">{t.download.windows.installer}</span>
         <h3>{t.download.windows.title}</h3>
         <p class="file">{setup}</p>
@@ -101,7 +111,7 @@ const linuxBody = (body: string) =>
       <p>{t.download.macos.body}</p>
     </div>
     <div class="matrix two">
-      <a class="cell" href={project.releases} rel="noopener">
+      <a class="cell" href={project.releaseDownload(macZip)} rel="noopener">
         <span class="cell-kind">{t.download.macos.zip}</span>
         <h3>{t.download.macos.zipTitle}</h3>
         <p class="file">{macZip}</p>
@@ -110,7 +120,7 @@ const linuxBody = (body: string) =>
           {t.download.macos.primary} <span aria-hidden="true">→</span>
         </span>
       </a>
-      <a class="cell" href={project.releases} rel="noopener">
+      <a class="cell" href={project.releaseDownload(macDmg)} rel="noopener">
         <span class="cell-kind">{t.download.macos.dmg}</span>
         <h3>{t.download.macos.dmgTitle}</h3>
         <p class="file">{macDmg}</p>
@@ -142,10 +152,11 @@ const linuxBody = (body: string) =>
     <div class="matrix">
       {
         t.v12.distros.map((row) => (
-          <a class="cell" href={project.releases} rel="noopener">
+          <a class="cell" href={project.releaseDownload(distroFiles[row.no])} rel="noopener">
             <span class="cell-kind">{row.no}</span>
             <h3>{row.name}</h3>
-            <p class="file">{linuxBody(row.body)}</p>
+            <p class="file">{distroFiles[row.no]}</p>
+            <p>{row.body}</p>
             <span class="cell-link">
               {t.download.releaseLink} <span aria-hidden="true">→</span>
             </span>
