@@ -36,7 +36,11 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
     <link rel="alternate" hreflang="en" href={absolute("en", slug)} />
     <link rel="alternate" hreflang="ru" href={absolute("ru", slug)} />
     <link rel="alternate" hreflang="x-default" href={absolute("en", slug)} />
+    <link rel="icon" href={asset("favicon.ico")} sizes="any" />
     <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
+    <link rel="icon" href={asset("favicon-48.png")} type="image/png" sizes="48x48" />
+    <link rel="icon" href={asset("favicon-96.png")} type="image/png" sizes="96x96" />
+    <link rel="icon" href={asset("favicon-144.png")} type="image/png" sizes="144x144" />
     <link rel="alternate icon" href={asset("favicon-32.png")} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={asset("logo/mark-128.png")} />
     <link rel="preload" href={ubuntuUrl} as="font" type="font/woff2" crossorigin />
