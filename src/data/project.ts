@@ -18,7 +18,7 @@ export const project = {
     `https://github.com/YumiShiroma/Etcharion/releases/download/${releaseTag}/${file}`,
   license: "GPL-3.0-or-later",
   sampleBoard: "cm5_minima",
-  sourceCommit: "2f88f5c0",
+  sourceCommit: "620f0a2c",
   support: {
     boosty: "https://boosty.to/etcharion",
     dalink: "https://dalink.to/etcharion",
