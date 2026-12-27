@@ -2,9 +2,9 @@ export const en = {
   meta: {
     siteName: "Etcharion",
     home: {
-      title: "Etcharion — open-source CAM/DFM workstation for PCB fabrication",
+      title: "Etcharion — open-source CAM/DFM software for PCB fabrication",
       description:
-        "Import Gerber, Excellon, ODB++, IPC-2581 and DXF. Review the layer stack, run DFM against a fabricator profile, panelize, prepare a stencil and export. Linux, Windows and macOS.",
+        "Open-source CAM/DFM software for PCB fabrication: import Gerber, Excellon, ODB++, IPC-2581 and DXF, check DFM against a fabricator profile, panelize, prepare a stencil and export. Free on Linux, Windows and macOS.",
     },
     features: {
       title: "Features — Etcharion",

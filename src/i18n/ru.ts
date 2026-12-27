@@ -6,7 +6,7 @@ export const ru: Copy = {
     home: {
       title: "Etcharion — открытая CAM/DFM-система для производства печатных плат",
       description:
-        "Импорт Gerber, Excellon, ODB++, IPC-2581 и DXF. Просмотр слоёв, DFM по профилю производства, панелизация, трафарет и экспорт. Linux, Windows и macOS.",
+        "Открытое ПО CAM/DFM для производства печатных плат: импорт Gerber, Excellon, ODB++, IPC-2581 и DXF, проверка DFM по профилю производителя, панелизация, трафарет и экспорт. Бесплатно для Linux, Windows и macOS.",
     },
     features: {
       title: "Возможности — Etcharion",

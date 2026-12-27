@@ -2,6 +2,7 @@
 import type { Lang } from "../i18n";
 import { getCopy } from "../i18n";
 import { absolute, absoluteAsset, asset } from "../lib/paths";
+import { project } from "../data/project";
 import TopBar from "../components/TopBar.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import ubuntuUrl from "../assets/fonts/Ubuntu-Light-subset.woff2?url";
@@ -22,6 +23,41 @@ const t = getCopy(lang);
 const canonical = absolute(lang, slug);
 const imageUrl = absoluteAsset(image);
 const locale = lang === "en" ? "en_US" : "ru_RU";
+const jsonLd =
+  slug === ""
+    ? JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://etcharion.tech/#website",
+            url: "https://etcharion.tech/",
+            name: "Etcharion",
+            inLanguage: ["en", "ru"],
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://etcharion.tech/#software",
+            name: "Etcharion",
+            description: t.meta.home.description,
+            url: canonical,
+            downloadUrl: project.releaseUrl,
+            softwareVersion: project.version,
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Linux, Windows 10/11, macOS 12+",
+            isAccessibleForFree: true,
+            license: "https://www.gnu.org/licenses/gpl-3.0.html",
+            inLanguage: lang,
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "USD",
+            },
+            sameAs: [project.repo],
+          },
+        ],
+      })
+    : "";
 ---
 
 <!doctype html>
@@ -58,6 +94,7 @@ const locale = lang === "en" ? "en_US" : "ru_RU";
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
     <meta name="theme-color" content="#070b10" />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
     <script is:inline>
       (function () {
         document.documentElement.classList.add("js");
