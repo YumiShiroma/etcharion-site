@@ -18,6 +18,12 @@ const docLinks = [
   `${project.repo}#readme`,
   `${project.repo}/blob/master/docs/dfm-guide.md`,
   `${project.repo}/blob/master/docs/dfm-guide.ru.md`,
+  `${project.repo}/blob/master/docs/film.md`,
+  `${project.repo}/blob/master/docs/netlist.md`,
+  `${project.repo}/blob/master/docs/panelization.md`,
+  `${project.repo}/blob/master/docs/stencil.md`,
+  `${project.repo}/blob/master/docs/updates.md`,
+  `${project.repo}/blob/master/docs/automation.md`,
   `${project.repo}/blob/master/docs/libraries.md`,
   `${project.repo}/blob/master/docs/linux.md`,
   `${project.repo}/blob/master/docs/macos.md`,
@@ -76,7 +82,7 @@ const moreLinks = t.docs.more.links;
 
   <section class="page-body">
     <div class="split" style="margin-bottom: 2.5rem">
-      <span class="no">02 / Workflows</span>
+      <span class="no">02 / {t.docs.workflows.eyebrow}</span>
       <div><h2>{t.docs.workflows.title}</h2></div>
       <div><p>{t.docs.dfm.note}</p></div>
     </div>
@@ -107,12 +113,54 @@ const moreLinks = t.docs.more.links;
         </ol>
         <p class="note-line">{t.docs.stencil.note}</p>
       </div>
+      <div>
+        <h2>{t.docs.film.title}</h2>
+        <ol>
+          {t.docs.film.steps.map((step) => <li set:html={inline(step)} />)}
+        </ol>
+        <p class="note-line">{t.docs.film.note}</p>
+      </div>
+      <div>
+        <h2>{t.docs.netlist.title}</h2>
+        <ol>
+          {t.docs.netlist.steps.map((step) => <li set:html={inline(step)} />)}
+        </ol>
+        <p class="note-line">{t.docs.netlist.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body" id="formats">
+    <div class="section-head">
+      <span class="no">03 / {t.docs.formats.eyebrow}</span>
+      <h2>{t.docs.formats.title}</h2>
+      <p>{t.docs.formats.lede}</p>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="doc-table">
+        <thead>
+          <tr>
+            {t.docs.formats.head.map((cell) => <th scope="col">{cell}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            t.docs.formats.rows.map((row) => (
+              <tr>
+                <td class="mono">{row[0]}</td>
+                <td>{row[1]}</td>
+                <td>{row[2]}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section class="page-body">
     <div class="split">
-      <span class="no">03 / {t.docs.cli.eyebrow}</span>
+      <span class="no">04 / {t.docs.cli.eyebrow}</span>
       <div>
         <h2>{t.docs.cli.title}</h2>
         <p>{t.docs.cli.body}</p>
@@ -145,9 +193,32 @@ const moreLinks = t.docs.more.links;
     </div>
   </section>
 
+  <section class="page-body" id="limits">
+    <div class="split">
+      <span class="no">05 / {t.docs.limits.eyebrow}</span>
+      <div>
+        <h2>{t.docs.limits.title}</h2>
+        <p>{t.docs.limits.lede}</p>
+      </div>
+      <div class="rows">
+        {
+          t.docs.limits.items.map(([title, body], index) => (
+            <div class="row">
+              <span class="num">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <b>{title}</b>
+                <span>{body}</span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <section class="page-body">
     <div class="split">
-      <span class="no">04 / {t.docs.more.eyebrow}</span>
+      <span class="no">06 / {t.docs.more.eyebrow}</span>
       <div>
         <h2>{t.docs.more.title}</h2>
         <div class="rows">
