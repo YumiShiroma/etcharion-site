@@ -104,12 +104,22 @@ const tickerItems = [
     <div class="tool-list">
       {
         t.v12.workspaces.rows.map((row) => (
-          <div class="tool-row">
-            <span class="num">{row.num}</span>
-            <h3>{row.title}</h3>
-            <p>{row.body}</p>
-            <span class="meta">{row.meta}</span>
-          </div>
+          <details class="tool-row" name="workspace">
+            <summary>
+              <span class="tool-head">
+                <span class="num">{row.num}</span>
+                <span class="title">{row.title}</span>
+                <span class="body">{row.body}</span>
+                <span class="meta">
+                  {row.meta}
+                  <span class="tool-marker" aria-hidden="true" />
+                </span>
+              </span>
+            </summary>
+            <ul class="tool-points">
+              {row.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </details>
         ))
       }
     </div>

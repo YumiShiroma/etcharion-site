@@ -525,12 +525,36 @@ h1 {
 }
 
 .tool-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.tool-row summary {
+  display: block;
+  padding: 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tool-row summary::-webkit-details-marker,
+.tool-list .tool-row summary::marker,
+.tool-list .tool-row summary::before,
+.tool-list .tool-row[open] summary::before {
+  display: none;
+  margin: 0;
+  content: "";
+}
+
+.tool-head {
   display: grid;
   grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 0.85fr) 12rem;
   gap: 1.5rem;
   align-items: baseline;
   padding: 1.2rem 0;
-  border-bottom: 1px solid var(--line);
+}
+
+.tool-row summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .tool-row .num {
@@ -539,22 +563,88 @@ h1 {
   font-size: 0.6rem;
 }
 
-.tool-row h3 {
+.tool-row .title {
   font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+  line-height: 1.15;
   letter-spacing: -0.02em;
+  transition: color 0.25s ease;
 }
 
-.tool-row p {
+.tool-row summary:hover .title,
+.tool-row[open] .title {
+  color: var(--accent);
+}
+
+.tool-row p,
+.tool-row .body {
   color: var(--muted);
   font-size: 0.86rem;
 }
 
 .tool-row .meta {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: flex-end;
   color: var(--faint);
   font-family: "Hack", monospace;
   font-size: 0.6rem;
   text-align: right;
   text-transform: uppercase;
+}
+
+.tool-marker {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  color: var(--accent);
+}
+
+.tool-marker::before,
+.tool-marker::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transition: transform 0.25s ease;
+}
+
+.tool-marker::after {
+  transform: rotate(90deg);
+}
+
+.tool-row[open] .tool-marker::after {
+  transform: rotate(0deg);
+}
+
+.tool-points {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.1rem 0 1.6rem calc(4rem + 1.5rem);
+  color: var(--muted);
+  font-size: 0.86rem;
+  list-style: none;
+}
+
+.tool-points li {
+  position: relative;
+  max-width: 82ch;
+  padding-left: 1.15rem;
+}
+
+.tool-points li::before {
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 6px;
+  height: 1px;
+  background: var(--accent);
+  content: "";
 }
 
 .plates {
@@ -1232,12 +1322,18 @@ footer {
   .download .no {
     margin-bottom: 0.5rem;
   }
-  .tool-row {
+  .tool-head {
     grid-template-columns: 3rem 1fr;
+    gap: 0.5rem 1rem;
   }
-  .tool-row p,
-  .tool-row .meta {
+  .tool-head .body,
+  .tool-head .meta {
     grid-column: 2;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .tool-points {
+    padding-left: calc(3rem + 1rem);
   }
   .plate,
   .plate:nth-child(even) {
