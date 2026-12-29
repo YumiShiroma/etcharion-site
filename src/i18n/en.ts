@@ -1,6 +1,13 @@
 export const en = {
   meta: {
     siteName: "Etcharion",
+    keywords: {
+      home: "open source CAM, DFM software, PCB fabrication, Gerber viewer, ODB++ viewer, IPC-2581, Excellon, DXF, IPC-D-356A, PCB panelization, solder stencil, etch compensation, film compensation, Linux, Windows, macOS",
+      download: "Etcharion download, open source CAM, DFM software, Windows installer, macOS arm64, Linux packages, AppImage, Flatpak, Debian, RPM, Arch",
+      docs: "Etcharion documentation, Gerber import, ODB++ import, IPC-2581, DFM rules, etch compensation, film compensation, panelization, stencil, netlist, CLI, JSON recipes",
+      legal: "GPL-3.0-or-later, open source license, Etcharion trademark",
+      support: "support Etcharion, Boosty, DaLink, open source PCB software",
+    },
     home: {
       title: "Etcharion — open-source CAM/DFM software for PCB fabrication",
       description:
@@ -746,6 +753,21 @@ export const en = {
         ["macOS package", "Apple Silicon bundle, Metal, Gatekeeper and state paths."],
         ["Project files", "Encrypted .etchio v7 containers, installation keys, sharing and recovery."],
         ["Format notes", "Gerber, Excellon, ODB++, IPC-2581, DXF, IPC-D-356 and the project archive."],
+      ],
+    },
+    faq: {
+      eyebrow: "FAQ",
+      title: "Questions people ask before trying it.",
+      lede: "Short answers about formats, offline work, platforms, the license and the scope of the current release.",
+      items: [
+        ["What is Etcharion?", "Etcharion is local open-source CAM/DFM software for PCB fabrication. It imports Gerber, Excellon, ODB++, IPC-2581, DXF, IPC-D-356A and .etchio projects, edits geometry, runs DFM checks, compensates etch and film, panelizes boards, prepares stencils and checks netlists."],
+        ["Which file formats does it read and write?", "Gerber RS-274X/X2/X3, Excellon drill and routed data, ODB++ job directories, ZIP and .tgz, IPC-2581 XML, DXF, IPC-D-356A netlists and .etchio v6/v7 projects. It writes Gerber, NC drill, ODB++, IPC-2581, R12 DXF, assembly PDF, BOM and positions CSV, OBJ/STL solids and JSON or Markdown reports."],
+        ["Does it work offline?", "Yes. Boards, projects and checks stay on your machine; there is no account, server or telemetry. An optional update-check helper is off by default and only checks the GitHub releases list when enabled."],
+        ["Which operating systems are supported?", "Linux x86_64 (tar.gz, .deb, RPM, Arch/AUR, AppImage, Flatpak), Windows 10/11 x64 and macOS 12+ on Apple Silicon. Linux needs a Vulkan 1.2 driver; Windows uses Vulkan or DX12; macOS uses Metal."],
+        ["Is it free software?", "Yes. Etcharion is released under GPL-3.0-or-later with no paid tier. The Etcharion name and logo are covered by a separate trademark policy."],
+        ["Can it check a board against a fabricator profile?", "Yes. Build a rigid, flex, rigid-flex or HDI profile from a published capability table or a blank form, run 30+ rules over copper, drill, mask, paste, silkscreen, assembly, stackup and panel features, waive findings with reasons and gate release on the result."],
+        ["How does it relate to KiCad or a full CAM suite?", "KiCad is a schematic and PCB design tool; Etcharion picks up fabrication data after design and prepares it for production. It is not a full CAM350-class NC, thieving or HDI suite yet; the Docs page lists the current limits."],
+        ["Can I use it from scripts or CI?", "Yes. The headless CLI covers DFM, accept and release gates, export, panel, stencil, film compensation, stackup, netlist checks, test points, diff, JSON recipes and parallel batch runs, with JSON schemas for reports."],
       ],
     },
     trouble: {

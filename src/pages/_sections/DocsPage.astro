@@ -31,9 +31,24 @@ const docLinks = [
   `${project.repo}/tree/master/docs/formats`,
 ];
 const moreLinks = t.docs.more.links;
+const faqJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: t.docs.faq.items.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+});
 ---
 
-<Base lang={lang} slug="docs" title={t.meta.docs.title} description={t.meta.docs.description}>
+<Base
+  lang={lang}
+  slug="docs"
+  title={t.meta.docs.title}
+  description={t.meta.docs.description}
+  extraJsonLd={faqJsonLd}
+>
   <PageHead no={`02 / ${t.docs.eyebrow}`} title={t.docs.title} lede={t.docs.lede}>
     <Fragment slot="visual">
       <figure class="head-shot">
@@ -216,9 +231,30 @@ const moreLinks = t.docs.more.links;
     </div>
   </section>
 
+  <section class="page-body" id="faq">
+    <div class="section-head">
+      <span class="no">06 / {t.docs.faq.eyebrow}</span>
+      <h2>{t.docs.faq.title}</h2>
+      <p>{t.docs.faq.lede}</p>
+    </div>
+    <div class="rows">
+      {
+        t.docs.faq.items.map(([question, answer], index) => (
+          <div class="row">
+            <span class="num">{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <b>{question}</b>
+              <span>{answer}</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
   <section class="page-body">
     <div class="split">
-      <span class="no">06 / {t.docs.more.eyebrow}</span>
+      <span class="no">07 / {t.docs.more.eyebrow}</span>
       <div>
         <h2>{t.docs.more.title}</h2>
         <div class="rows">

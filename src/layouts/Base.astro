@@ -16,13 +16,16 @@ interface Props {
   description: string;
   image?: string;
   noindex?: boolean;
+  extraJsonLd?: string;
 }
 
-const { lang, slug, title, description, image = "og.jpg", noindex = false } = Astro.props;
+const { lang, slug, title, description, image = "og.jpg", noindex = false, extraJsonLd = "" } = Astro.props;
 const t = getCopy(lang);
 const canonical = absolute(lang, slug);
 const imageUrl = absoluteAsset(image);
 const locale = lang === "en" ? "en_US" : "ru_RU";
+const keywordKey = slug === "" ? "home" : slug;
+const keywords = t.meta.keywords[keywordKey as keyof typeof t.meta.keywords] ?? t.meta.keywords.home;
 const jsonLd =
   slug === ""
     ? JSON.stringify({
@@ -67,6 +70,7 @@ const jsonLd =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={absolute("en", slug)} />
@@ -95,6 +99,7 @@ const jsonLd =
     <meta name="twitter:image" content={imageUrl} />
     <meta name="theme-color" content="#070b10" />
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+    {extraJsonLd && <script type="application/ld+json" set:html={extraJsonLd} />}
     <script is:inline>
       (function () {
         document.documentElement.classList.add("js");
